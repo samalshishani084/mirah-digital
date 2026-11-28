@@ -2,5 +2,22 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://mirahdigital.com/</loc>
+    <lastmod>2026-11-28</lastmod>
+  </url>
+  <url>
+    <loc>https://mirahdigital.com/services/website-design/</loc>
+    <lastmod>2026-11-28</lastmod>
+  </url>
+  <url>
+    <loc>https://mirahdigital.com/services/website-improvement/</loc>
+    <lastmod>2026-11-28</lastmod>
+  </url>
+  <url>
+    <loc>https://mirahdigital.com/services/local-seo/</loc>
+    <lastmod>2026-11-28</lastmod>
+  </url>
+  <url>
+    <loc>https://mirahdigital.com/services/ai-workflow-automation/</loc>
+    <lastmod>2026-11-28</lastmod>
   </url>
 </urlset>
