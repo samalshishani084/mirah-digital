@@ -217,6 +217,9 @@ h1{font:800 clamp(44px,5.6vw,72px)/1.03 Manrope,sans-serif;letter-spacing:-.06em
 .field textarea{min-height:84px;resize:vertical}
 .form-note{font-size:10px;color:#82899b;line-height:1.5;margin:10px 0 0}
 .form-status{display:none;padding:10px;border-radius:10px;background:#eaf8f2;color:#247b5e;font-size:12px;margin-top:10px}
+.form-status.error{background:#fff0f0;color:#a12b35}
+.form-status[role="status"]{line-height:1.55}
+.honeypot{position:absolute!important;left:-10000px!important;top:auto!important;width:1px!important;height:1px!important;overflow:hidden!important}
 
 /* ---------- Footer ---------- */
 footer{padding:34px 0 45px;color:#80889b;font-size:11px}
@@ -341,14 +344,14 @@ footer{padding:34px 0 45px;color:#80889b;font-size:11px}
 <header>
   <div class="container nav">
     <a class="brand" href="#home" aria-label="MIRAH Digital home">
-      <svg viewBox="0 0 110 62" role="img" aria-label="MIRAH fluid M symbol"><defs><linearGradient id="fluid" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#258eea"/><stop offset=".42" stop-color="#7046ed"/><stop offset=".76" stop-color="#df39a7"/><stop offset="1" stop-color="#ff8a32"/></linearGradient></defs><path d="M7 50 C18 18 26 5 37 13 C45 19 49 42 59 42 C69 42 76 7 88 10 C98 12 100 26 101 34" fill="none" stroke="url(#fluid)" stroke-width="10" stroke-linecap="round"/><circle cx="102" cy="49" r="5" fill="#ff8a32"/></svg>
+      <svg viewBox="0 0 110 62" aria-hidden="true" focusable="false"><defs><linearGradient id="fluid" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#258eea"/><stop offset=".42" stop-color="#7046ed"/><stop offset=".76" stop-color="#df39a7"/><stop offset="1" stop-color="#ff8a32"/></linearGradient></defs><path d="M7 50 C18 18 26 5 37 13 C45 19 49 42 59 42 C69 42 76 7 88 10 C98 12 100 26 101 34" fill="none" stroke="url(#fluid)" stroke-width="10" stroke-linecap="round"/><circle cx="102" cy="49" r="5" fill="#ff8a32"/></svg>
       <span class="brandname">MIRAH<small>D I G I T A L</small></span>
     </a>
     <nav class="navlinks" id="navlinks" aria-label="Main navigation">
       <a href="#services">Services</a><a href="#industries">Industries</a><a href="#portfolio">Portfolio</a><a href="#approach">Our process</a><a href="#contact">Contact</a>
     </nav>
     <a class="btn small" href="#contact">Start a project <span aria-hidden="true">↗</span></a>
-    <button class="menu" id="menu" type="button" aria-label="Toggle navigation" aria-controls="navlinks" aria-expanded="false">☰</button>
+    <button class="menu" id="menu" type="button" aria-label="Toggle navigation" aria-controls="navlinks" aria-expanded="false"><span id="menuIcon" aria-hidden="true">☰</span></button>
   </div>
 </header>
 
@@ -364,7 +367,7 @@ footer{padding:34px 0 45px;color:#80889b;font-size:11px}
     </div>
     <div class="proofline"><span>Human-led, AI-assisted</span><span>Built for real customers</span><span>Mobile-first</span></div>
   </div>
-  <div class="hero-visual" aria-label="What a MIRAH project covers">
+  <div class="hero-visual">
     <div class="hero-visual-bar" aria-hidden="true"><i></i><i></i><i></i><span>yourbusiness.com</span></div>
     <div class="hero-visual-body">
       <h2>Your business,<br>clearly presented.</h2>
@@ -383,7 +386,7 @@ footer{padding:34px 0 45px;color:#80889b;font-size:11px}
   <div class="strip-point"><span class="strip-icon" aria-hidden="true">◎</span><b>Meaningful motion</b><small>Details guide people toward useful action.</small></div>
 </section>
 
-<div class="motion-ticker" aria-label="MIRAH capabilities">
+<div class="motion-ticker" aria-hidden="true">
   <div class="motion-track">
     <span>Digital strategy</span><b aria-hidden="true">✳</b><span>Website experiences</span><b aria-hidden="true">✳</b><span>Local visibility</span><b aria-hidden="true">✳</b><span>AI workflows</span><b aria-hidden="true">✳</b><span>Brand identity</span><b aria-hidden="true">✳</b><span>Ongoing improvement</span><b aria-hidden="true">✳</b>
     <span aria-hidden="true">Digital strategy</span><b aria-hidden="true">✳</b><span aria-hidden="true">Website experiences</span><b aria-hidden="true">✳</b><span aria-hidden="true">Local visibility</span><b aria-hidden="true">✳</b><span aria-hidden="true">AI workflows</span><b aria-hidden="true">✳</b><span aria-hidden="true">Brand identity</span><b aria-hidden="true">✳</b><span aria-hidden="true">Ongoing improvement</span><b aria-hidden="true">✳</b>
@@ -417,7 +420,7 @@ footer{padding:34px 0 45px;color:#80889b;font-size:11px}
           </div>
         </div>
       </div>
-      <div class="exp-bubble"><b id="expBubble">Made for people ✦</b><span id="expBubbleText">Beautiful and useful on every screen</span></div>
+      <div class="exp-bubble"><b><span id="expBubble">Made for people</span><span id="expBubbleIcon" aria-hidden="true">✦</span></b><span id="expBubbleText">Beautiful and useful on every screen</span></div>
       <div class="experience-caption">MIRAH DIGITAL / INTERACTIVE STUDIO</div>
     </div>
   </div>
@@ -487,15 +490,16 @@ footer{padding:34px 0 45px;color:#80889b;font-size:11px}
 <section class="container section" id="contact">
   <div class="contact reveal">
     <div><span class="kicker">Start with a conversation</span><h2>What should your<br><span class="gradient">website do better?</span></h2><p>Tell us what your business does and what you need. This short project brief helps us understand the right next step — without pressure or a complicated sales process.</p><p style="font-size:12px">MIRAH DIGITAL · Serving businesses across the United States</p></div>
-    <form class="brief-form" id="briefForm">
-      <div class="field"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" placeholder="Name" required></div>
-      <div class="field"><label for="business">Business name</label><input id="business" name="business" placeholder="Your company" required></div>
+    <form class="brief-form" id="briefForm" aria-label="Project enquiry form">
+      <div class="field"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" maxlength="100" placeholder="Name" required></div>
+      <div class="field"><label for="email">Your email</label><input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required></div>
+      <div class="field"><label for="business">Business name</label><input id="business" name="business" autocomplete="organization" maxlength="120" placeholder="Your company" required></div>
       <div class="field"><label for="need">What do you need?</label><select id="need" name="need"><option>New website</option><option>Improve an existing website</option><option>Local SEO</option><option>AI / workflow solution</option><option>Website care and support</option><option>Not sure yet</option></select></div>
-      <div class="field"><label for="details">A little about your project</label><textarea id="details" name="details" placeholder="What would you like to improve?"></textarea></div>
-      <button class="btn" type="submit" style="width:100%">Create my project brief ↗</button>
-      <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
-      <div class="field" id="briefFallback" hidden><label for="briefOutput">Your project brief — copy it below</label><textarea id="briefOutput" readonly rows="7"></textarea><button class="btn secondary" type="button" id="copyBriefBtn" style="width:100%">Copy brief</button></div>
-      <p class="form-note">Prototype form: your brief is prepared in this browser and shown below. It is not submitted to MIRAH. Do not enter sensitive or confidential information.</p>
+      <div class="field"><label for="details">A little about your project</label><textarea id="details" name="details" maxlength="2000" placeholder="What would you like to improve?"></textarea></div>
+      <div class="honeypot" aria-hidden="true"><label for="website">Leave this field empty</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+      <button class="btn" type="submit" style="width:100%">Send project enquiry <span aria-hidden="true">↗</span></button>
+      <div class="form-status" id="formStatus" role="status" aria-live="polite" aria-atomic="true"></div>
+      <p class="form-note">Your enquiry will be sent to MIRAH Digital so we can respond. Please do not include passwords, payment details, or other sensitive information.</p>
     </form>
   </div>
 </section>
@@ -518,7 +522,7 @@ footer{padding:34px 0 45px;color:#80889b;font-size:11px}
   function setNav(open){
     nav.classList.toggle('open',open);
     menu.setAttribute('aria-expanded',String(open));
-    menu.textContent=open?'×':'☰';
+    document.getElementById('menuIcon').textContent=open?'×':'☰';
   }
   menu.addEventListener('click',function(){setNav(!nav.classList.contains('open'));});
   nav.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){setNav(false);});});
@@ -582,16 +586,16 @@ footer{padding:34px 0 45px;color:#80889b;font-size:11px}
 
   /* Experience tabs. */
   var expPanels={
-    design:{kicker:"THE FIRST IMPRESSION",title:"Make every visit feel effortless.",text:"A confident visual system, thoughtful spacing, and clear content help customers understand your business from the first scroll.",action:"Explore the experience ↗",one:"A clear message",subOne:"Know what you offer",two:"A confident look",subTwo:"Feel the difference",bubble:"Made for people ✦",bubbleText:"Beautiful and useful on every screen"},
-    growth:{kicker:"THE CUSTOMER JOURNEY",title:"Turn attention into a next step.",text:"Clear service information, useful proof, and focused calls to action guide visitors toward calling, booking, or requesting a quote.",action:"Make the next step clear ↗",one:"Useful information",subOne:"Answer real questions",two:"Easy actions",subTwo:"Call, book, enquire",bubble:"Clarity creates action ↗",bubbleText:"A smoother path from visit to enquiry"},
-    systems:{kicker:"THE SMARTER WORKFLOW",title:"Let technology take care of the repeatable.",text:"Practical automations can organize enquiries, support follow-ups, and reduce repetitive admin — with people in control of important decisions.",action:"Explore practical AI ↗",one:"Less repetition",subOne:"Organize everyday tasks",two:"Human oversight",subTwo:"Keep decisions thoughtful",bubble:"Human-led, AI-assisted ✦",bubbleText:"Technology with a clear purpose"},
-    care:{kicker:"THE LONG-TERM EXPERIENCE",title:"Launch is the beginning, not the finish.",text:"Review what works, keep information current, improve the details, and make your digital presence more useful as your business evolves.",action:"Keep moving forward ↗",one:"Ongoing care",subOne:"Keep things up to date",two:"Steady improvement",subTwo:"Learn and refine",bubble:"Always improving ↗",bubbleText:"A digital partner beyond launch"}
+    design:{kicker:"THE FIRST IMPRESSION",title:"Make every visit feel effortless.",text:"A confident visual system, thoughtful spacing, and clear content help customers understand your business from the first scroll.",action:"Explore the experience",one:"A clear message",subOne:"Know what you offer",two:"A confident look",subTwo:"Feel the difference",bubble:"Made for people",bubbleIcon:"✦",bubbleText:"Beautiful and useful on every screen"},
+    growth:{kicker:"THE CUSTOMER JOURNEY",title:"Turn attention into a next step.",text:"Clear service information, useful proof, and focused calls to action guide visitors toward calling, booking, or requesting a quote.",action:"Make the next step clear",one:"Useful information",subOne:"Answer real questions",two:"Easy actions",subTwo:"Call, book, enquire",bubble:"Clarity creates action",bubbleIcon:"↗",bubbleText:"A smoother path from visit to enquiry"},
+    systems:{kicker:"THE SMARTER WORKFLOW",title:"Let technology take care of the repeatable.",text:"Practical automations can organize enquiries, support follow-ups, and reduce repetitive admin — with people in control of important decisions.",action:"Explore practical AI",one:"Less repetition",subOne:"Organize everyday tasks",two:"Human oversight",subTwo:"Keep decisions thoughtful",bubble:"Human-led, AI-assisted",bubbleIcon:"✦",bubbleText:"Technology with a clear purpose"},
+    care:{kicker:"THE LONG-TERM EXPERIENCE",title:"Launch is the beginning, not the finish.",text:"Review what works, keep information current, improve the details, and make your digital presence more useful as your business evolves.",action:"Keep moving forward",one:"Ongoing care",subOne:"Keep things up to date",two:"Steady improvement",subTwo:"Learn and refine",bubble:"Always improving",bubbleIcon:"↗",bubbleText:"A digital partner beyond launch"}
   };
   document.querySelectorAll(".experience-tab").forEach(function(btn){
     btn.addEventListener("click",function(){
       document.querySelectorAll(".experience-tab").forEach(function(b){b.classList.toggle("active",b===btn);b.setAttribute("aria-selected",String(b===btn));});
       var d=expPanels[btn.dataset.exp]; if(!d)return;
-      [["expKicker","kicker"],["expTitle","title"],["expText","text"],["expAction","action"],["expCardOne","one"],["expSubOne","subOne"],["expCardTwo","two"],["expSubTwo","subTwo"],["expBubble","bubble"],["expBubbleText","bubbleText"]].forEach(function(pair){
+      [["expKicker","kicker"],["expTitle","title"],["expText","text"],["expAction","action"],["expCardOne","one"],["expSubOne","subOne"],["expCardTwo","two"],["expSubTwo","subTwo"],["expBubble","bubble"],["expBubbleIcon","bubbleIcon"],["expBubbleText","bubbleText"]].forEach(function(pair){
         var el=document.getElementById(pair[0]); if(el)el.textContent=d[pair[1]];
       });
     });
@@ -616,33 +620,41 @@ footer{padding:34px 0 45px;color:#80889b;font-size:11px}
     });
   });
 
-  /* Project brief form: local only. Never claims submission.
-     The brief is ALWAYS shown in the box below, because some browsers
-     (notably in-app WebViews) report a clipboard write as successful
-     without actually copying. The status message only claims a copy
-     when the Clipboard API call really succeeded. */
-  async function tryCopy(text){
-    if(!navigator.clipboard||!window.isSecureContext) return false;
-    try{await navigator.clipboard.writeText(text);return true;}catch(err){return false;}
-  }
-  document.getElementById('briefForm').addEventListener('submit',async function(e){
+  /* Send project enquiries to the server. Success is announced only after
+     the server confirms that the email provider accepted the message. */
+  var briefForm=document.getElementById('briefForm');
+  briefForm.addEventListener('submit',async function(e){
     e.preventDefault();
-    var f=new FormData(e.currentTarget);
-    var brief=['MIRAH DIGITAL — PROJECT BRIEF','Name: '+f.get('name'),'Business: '+f.get('business'),'Need: '+f.get('need'),'Details: '+(f.get('details')||'Not provided')].join('\n');
-    var status=document.getElementById('formStatus'), fallback=document.getElementById('briefFallback'), output=document.getElementById('briefOutput');
-    output.value=brief;
-    fallback.hidden=false;
-    var copied=await tryCopy(brief);
+    if(!briefForm.reportValidity())return;
+    var button=briefForm.querySelector('button[type="submit"]');
+    var status=document.getElementById('formStatus');
+    var originalLabel=button.textContent.trim();
+    var payload=Object.fromEntries(new FormData(briefForm).entries());
+    status.classList.remove('error');
     status.style.display='block';
-    if(copied){status.textContent='Your project brief is shown below and was copied to your clipboard. It has not been sent to MIRAH.';}
-    else{status.textContent='Your brief is shown below. Copy it manually — automatic copy did not work in this browser. It has not been sent to MIRAH.';}
-  });
-  document.getElementById('copyBriefBtn').addEventListener('click',async function(){
-    var output=document.getElementById('briefOutput'), status=document.getElementById('formStatus');
-    var copied=await tryCopy(output.value);
-    status.style.display='block';
-    if(copied){status.textContent='Copied to your clipboard. It has not been sent to MIRAH.';}
-    else{status.textContent='Copy did not work in this browser. Select the text in the box and copy it manually. It has not been sent to MIRAH.';output.focus();output.select();}
+    status.textContent='Sending your enquiry…';
+    button.disabled=true;
+    button.setAttribute('aria-busy','true');
+    try{
+      var response=await fetch('/api/contact',{
+        method:'POST',
+        headers:{'Content-Type':'application/json','Accept':'application/json'},
+        body:JSON.stringify(payload)
+      });
+      var result=await response.json().catch(function(){return {};});
+      if(!response.ok||!result.ok){
+        throw new Error(result.error||'Your enquiry could not be sent right now.');
+      }
+      status.textContent='Thank you — your enquiry has been sent. MIRAH Digital will reply to the email address you provided.';
+      briefForm.reset();
+    }catch(error){
+      status.classList.add('error');
+      status.textContent='We could not send your enquiry. Please try again in a moment or email sam@mirahdigital.com directly.';
+    }finally{
+      button.disabled=false;
+      button.removeAttribute('aria-busy');
+      button.innerHTML=originalLabel.replace(' ↗',' <span aria-hidden="true">↗</span>');
+    }
   });
 })();
 </script>
