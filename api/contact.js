@@ -74,6 +74,11 @@ module.exports = async function handler(req, res) {
     }
   }
 
+  const contentLength = Number(req.headers["content-length"] || 0);
+  if (contentLength > 12000) {
+    return sendJson(res, 413, { ok: false, error: "The submitted form is too large." });
+  }
+
   const contentType = String(req.headers["content-type"] || "").toLowerCase();
   if (!contentType.includes("application/json")) {
     return sendJson(res, 415, { ok: false, error: "Please submit the form using the website." });
