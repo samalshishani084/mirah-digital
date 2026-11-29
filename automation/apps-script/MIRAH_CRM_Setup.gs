@@ -140,7 +140,7 @@ function ensureSheet_(ss, name, headers) {
     .setVerticalAlignment("middle");
 
   if (!sheet.getFilter()) {
-    sheet.getRange(1, 1, Math.max(sheet.getLastRow(), 2), headers.length).createFilter();
+    sheet.getRange(1, 1, sheet.getMaxRows(), headers.length).createFilter();
   }
 
   for (let col = 1; col <= headers.length; col++) {
@@ -191,20 +191,10 @@ function seedSettings_(ss) {
   sheet.getRange(2, 1, rows.length, 3).setValues(rows);
 }
 
-/** Adds a small custom menu when the workbook is opened. */
-function onOpen() {
-  SpreadsheetApp.getUi()
-    .createMenu("MIRAH CRM")
-    .addItem("Open CRM setup information", "showCRMInfo")
-    .addToUi();
-}
-
-function showCRMInfo() {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
-  SpreadsheetApp.getUi().alert(
-    "MIRAH Digital CRM",
-    "Workbook: " + ss.getName() +
-    "\nPhase 1 foundation only. Live website intake and outbound automations are not enabled.",
-    SpreadsheetApp.getUi().ButtonSet.OK
-  );
+/** Generates a stable human-readable reference for future record workflows. */
+function generateMIRAHId(prefix) {
+  const safePrefix = String(prefix || "REC").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 8);
+  const datePart = Utilities.formatDate(new Date(), MIRAH_CRM.timezone, "yyyyMMdd");
+  const uniquePart = Utilities.getUuid().replace(/-/g, "").slice(0, 8).toUpperCase();
+  return safePrefix + "-" + datePart + "-" + uniquePart;
 }
