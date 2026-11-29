@@ -1,7 +1,7 @@
 # MIRAH Digital — Automation & Business Operating System Architecture
 
 Version: 1.0  
-Status: Proposed foundation — documentation only  
+Status: Phase 1 CRM bootstrap prepared — awaiting authorized Workspace execution and verification  
 Owner: Founder & Managing Director  
 Repository: `samalshishani084/mirah-digital`  
 Base: existing `main` branch  
@@ -216,12 +216,13 @@ Exit: architecture and access plan approved. No public form integration yet.
 
 ### Phase 1 — CRM foundation
 Deliverables:
-- Restricted CRM workbook with Leads, Clients, Projects, Tasks, and AutomationLog.
-- Unique ID strategy and status definitions.
-- Admin-only access and backup process.
-- Data dictionary and retention rules.
+- Prepared `automation/apps-script/MIRAH_CRM_Setup.gs` to create a private Google Sheets workbook with Leads, Clients, Projects, Tasks, AutomationLog, and Settings tabs.
+- Defined workbook headers, lifecycle dropdowns, company identity settings, and a no-duplicate setup guard.
+- Added `docs/MIRAH_CRM_DATA_DICTIONARY_PHASE1.md` with field definitions, operating rules, and acceptance checks.
+- Bootstrap creates structure only: no customer data, no triggers, no outbound email, no public web app, and no website integration.
+- Workbook is created under the Google account that executes the setup script; sharing must remain restricted to authorized administrators.
 
-Exit: test records can be created, updated, searched, and deleted by authorized users; unauthorized access is denied.
+Exit: execute the setup under the authorized MIRAH Workspace administrator; verify tabs, headers, dropdowns, test records, access restrictions, and backup/restore before Phase 1 is accepted.
 
 ### Phase 2 — Live enquiry intake
 Deliverables:
@@ -293,12 +294,13 @@ Exit: every metric traces to an authoritative source and is clearly labelled.
 
 ## 10. Current status
 
-Architecture: PROPOSED  
+Architecture: PHASE 1 BOOTSTRAP PREPARED  
+CRM workbook: NOT YET CREATED — requires authorized Workspace execution of the setup script  
+CRM schema and data dictionary: PREPARED  
 Production website: unchanged  
-Live CRM: NOT BUILT  
 Live intake endpoint: NOT BUILT  
 AI agent: NOT BUILT  
 Paid subscriptions/API: NOT AUTHORIZED  
-Next gate: verify Workspace and Drive account readiness before implementing Phase 1.
+Next gate: run `setupMIRAHCRM()` from the authorized MIRAH Workspace Apps Script account, then verify access, test records, and backup/restore.
 
 This document is an implementation blueprint, not a claim that the described services are already active.
