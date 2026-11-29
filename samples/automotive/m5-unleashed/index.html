@@ -75,6 +75,6 @@ button{touch-action:manipulation}a:focus-visible,button:focus-visible{outline:3p
 </main>
 <footer class="wrap footer"><strong class="wordmark">MIRAH<span>.</span></strong><span>Independent automotive showcase concept · 2014 BMW M5 F10</span></footer>
 <script>
-(function(){var t=document.querySelector('.menu'),m=document.getElementById('mobileNav');if(!t||!m)return;function set(open){m.classList.toggle('open',open);t.setAttribute('aria-expanded',open?'true':'false');t.setAttribute('aria-label',open?'Close menu':'Open menu');t.textContent=open?'×':'☰';}t.addEventListener('click',function(){set(!m.classList.contains('open'));});m.addEventListener('click',function(e){if(e.target.closest('a'))set(false);});document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false);});})();
+(function(){var t=document.querySelector('.menu'),m=document.getElementById('mobileNav');if(!t||!m)return;function set(open){m.classList.toggle('open',open);t.setAttribute('aria-expanded',open?'true':'false');t.setAttribute('aria-label',open?'Close menu':'Open menu');var icon=t.querySelector('span[aria-hidden="true"]');if(icon)icon.textContent=open?'×':'☰';}t.addEventListener('click',function(){set(!m.classList.contains('open'));});m.addEventListener('click',function(e){if(e.target.closest('a'))set(false);});document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false);});})();
 </script>
 </body></html>
