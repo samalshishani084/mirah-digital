@@ -19,6 +19,7 @@ The project remains a simple static HTML site. Vercel serves the root `index.htm
 
 ## Internal delivery standard
 - The mandatory project workflow, approval gates, asset integrity rules, visual quality criteria, QA evidence requirements, and definition of done are documented in [MIRAH Delivery Standard](docs/MIRAH_DELIVERY_STANDARD.md).
+- The contact/SEO/accessibility Preview verification and release blockers are recorded in [QA Contact, SEO & Accessibility](docs/QA_CONTACT_SEO_ACCESSIBILITY.md).
 
 ## Notes
 - Sample businesses are fictional demonstrations.
