@@ -46,11 +46,7 @@ These are source-level checks. A real screen-reader and keyboard-only test has n
 
 The browser form now submits JSON to `/api/contact`. The server validates required fields, checks the request origin, includes a honeypot and lightweight per-instance rate limit, and sends via Resend. The visitor sees success only after Resend accepts the message.
 
-**BLOCKED — live email delivery is not configured.** The existing Vercel project currently has no environment variables. Add:
-- `RESEND_API_KEY` — Sensitive
-- `MIRAH_FROM_EMAIL` — a sender address verified in Resend
-
-Set both in Vercel for Preview and Production. The recipient is fixed to `sam@mirahdigital.com`. Until the sender domain and key are configured, the endpoint intentionally returns HTTP 503 and the form displays a failure message rather than claiming delivery.
+**BLOCKED — live email delivery is not configured.** `MIRAH_FROM_EMAIL` is now configured in the existing Vercel project for Preview and Production as `info@mirahdigital.com`. The remaining blocker is `RESEND_API_KEY` (Sensitive), which must be added securely in Vercel. Also confirm `info@mirahdigital.com` or its domain is verified in Resend. The recipient is fixed to `sam@mirahdigital.com`. Until the API key is configured and the sender is verified, the endpoint intentionally returns HTTP 503 and the form displays a failure message rather than claiming delivery.
 
 A controlled POST test and confirmation of actual inbox receipt are therefore NOT TESTED.
 
