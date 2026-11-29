@@ -19,14 +19,14 @@ The Vercel project `mirah-digital` needs these two variables:
 | `RESEND_API_KEY` | Private Resend API key used by the server function | Sensitive |
 | `MIRAH_FROM_EMAIL` | Sender identity verified in Resend, e.g. a mailbox on the verified MIRAH domain | Encrypted |
 
-Set both for Production and Preview. Never put the API key in HTML, JavaScript, GitHub, or a public issue.
+`MIRAH_FROM_EMAIL` is already configured in the existing Vercel project for Preview and Production as `info@mirahdigital.com`. The remaining required secret is `RESEND_API_KEY`. Confirm the sender is verified in Resend before the live send test. Never put the API key in HTML, JavaScript, GitHub, or a public issue.
 
 ## Resend sender requirement
 
 1. Sign in to Resend using the account that owns MIRAH's email-sending domain.
 2. Verify `mirahdigital.com` (or the intended sending subdomain) in Resend and publish the DNS records Resend provides.
 3. Create an API key with permission to send email.
-4. Choose a From address on the verified domain and set that exact address as `MIRAH_FROM_EMAIL`.
+4. Verify `info@mirahdigital.com` (or its sending domain) in Resend, then use `info@mirahdigital.com` as `MIRAH_FROM_EMAIL`.
 5. Add both environment variables to the existing Vercel project `mirah-digital`.
 6. Redeploy the Preview/Production environment after the variables are added.
 
