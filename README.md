@@ -12,7 +12,7 @@ The project remains a simple static HTML site. Vercel serves the root `index.htm
 ## MIRAH positioning and prototype boundaries
 - MIRAH is positioned as an independent digital studio serving businesses across the United States.
 - The website is a marketing prototype; portfolio entries are explicitly labeled fictional demonstration concepts.
-- The contact form prepares a project brief in the visitor's browser. It does not submit enquiries to a server or create a lead in a CRM.
+- The contact form posts enquiries to `/api/contact.js` and uses Resend for email delivery to `sam@mirahdigital.com`. Delivery requires `RESEND_API_KEY` and a verified sender in `MIRAH_FROM_EMAIL` on the Vercel project. It does not create a CRM record.
 - The website does not currently provide a live AI service, booking system, payment flow, or authenticated client dashboard.
 - Do not publish privacy, security, performance, client, or service-delivery claims until they have been verified and approved.
 - Production deployment requires a separate explicit approval. Work on the feature branch does not authorize a production release.
@@ -22,7 +22,7 @@ The project remains a simple static HTML site. Vercel serves the root `index.htm
 
 ## Notes
 - Sample businesses are fictional demonstrations.
-- Forms only prepare/copy request text locally; they do not transmit or store customer information.
+- The main-site enquiry form transmits the submitted project brief to the configured email provider; it does not store a CRM record. See [Contact email setup](docs/CONTACT_EMAIL_SETUP.md).
 - Replace remote demo photography with licensed or client-owned images before commercial deployment.
 - M5 Unleashed is an independent concept and is not affiliated with BMW.
 
