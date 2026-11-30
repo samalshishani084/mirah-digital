@@ -303,6 +303,7 @@ footer{padding:34px 0 45px;color:#80889b;font-size:11px}
   .reveal{opacity:1;transform:none}
   .motion-track{animation:none}
 }
+@import url("/assets/css/project-brief.css");
 </style>
 <script type="application/ld+json">
 {
@@ -329,6 +330,16 @@ footer{padding:34px 0 45px;color:#80889b;font-size:11px}
       }
     },
     {
+      "@type": "ProfessionalService",
+      "@id": "https://mirahdigital.com/#professional-service",
+      "name": "MIRAH Digital",
+      "url": "https://mirahdigital.com/",
+      "description": "Website design and development, website improvement, local SEO foundations, brand identity, practical AI workflow solutions, and website care for businesses across the United States.",
+      "provider": {"@id": "https://mirahdigital.com/#organization"},
+      "areaServed": {"@type": "Country", "name": "United States"},
+      "serviceType": ["Website Design & Development", "Website Improvement", "Local SEO Foundations", "AI & Workflow Solutions", "Brand & Digital Identity", "Website Care & Support"]
+    },
+    {
       "@type": "WebSite",
       "@id": "https://mirahdigital.com/#website",
       "url": "https://mirahdigital.com/",
@@ -339,6 +350,7 @@ footer{padding:34px 0 45px;color:#80889b;font-size:11px}
   ]
 }
 </script>
+<script defer src="/assets/js/project-brief.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
@@ -492,18 +504,37 @@ footer{padding:34px 0 45px;color:#80889b;font-size:11px}
 <section class="container section" id="contact">
   <div class="contact reveal">
     <div><span class="kicker">Start with a conversation</span><h2>What should your<br><span class="gradient">website do better?</span></h2><p>Tell us what your business does and what you need. This short project brief helps us understand the right next step — without pressure or a complicated sales process.</p><p style="font-size:12px">MIRAH DIGITAL · Serving businesses across the United States</p></div>
-    <form class="brief-form" id="briefForm" aria-label="Project enquiry form">
-      <div class="field"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" maxlength="100" placeholder="Name" required></div>
-      <div class="field"><label for="email">Your email</label><input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required></div>
-      <div class="field"><label for="business">Business name</label><input id="business" name="business" autocomplete="organization" maxlength="120" placeholder="Your company" required></div>
-      <div class="field"><label for="need">What do you need?</label><select id="need" name="need"><option>New website</option><option>Improve an existing website</option><option>Local SEO</option><option>AI / workflow solution</option><option>Website care and support</option><option>Not sure yet</option></select></div>
-      <div class="field"><label for="details">A little about your project</label><textarea id="details" name="details" maxlength="2000" placeholder="What would you like to improve?"></textarea></div>
+    <form class="brief-form" id="briefForm" aria-label="Project enquiry form" novalidate>
+      <div class="brief-intro"><span class="brief-step" id="briefStep">STEP 1 OF 2</span><span class="brief-progress" aria-hidden="true"><i id="briefProgress"></i></span></div>
+      <div class="brief-grid">
+        <div class="field"><label for="name">Your name <span aria-hidden="true">*</span></label><input id="name" name="name" autocomplete="name" maxlength="100" placeholder="Your full name" required></div>
+        <div class="field"><label for="email">Work email <span aria-hidden="true">*</span></label><input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@business.com" required></div>
+        <div class="field"><label for="business">Business name <span aria-hidden="true">*</span></label><input id="business" name="business" autocomplete="organization" maxlength="120" placeholder="Your company" required></div>
+        <div class="field"><label for="need">How can we help? <span aria-hidden="true">*</span></label><select id="need" name="need" required>
+          <option value="New website">Website Design & Development</option>
+          <option value="Improve an existing website">Website Improvement</option>
+          <option value="Local SEO">Local SEO Foundations</option>
+          <option value="AI / workflow solution">AI & Workflow Solutions</option>
+          <option value="Brand & Digital Identity">Brand & Digital Identity</option>
+          <option value="Website care and support">Website Care & Support</option>
+          <option value="Not sure yet">I am exploring / not sure yet</option>
+        </select></div>
+      </div>
+      <div class="service-questions" id="serviceQuestions" aria-live="polite">
+        <p class="service-question-hint" id="serviceQuestionHint">A few details help us prepare a useful first conversation.</p>
+        <div class="field"><label for="projectUrl">Current website (optional)</label><input id="projectUrl" name="projectUrl" type="url" inputmode="url" maxlength="300" placeholder="https://yourwebsite.com"></div>
+        <div class="field"><label for="projectGoal">What would you like to achieve?</label><textarea id="projectGoal" name="projectGoal" maxlength="1200" rows="3" placeholder="Tell us what a successful outcome looks like for your business."></textarea></div>
+      </div>
+      <div class="field"><label for="details">Anything else we should know? <span class="optional">(optional)</span></label><textarea id="details" name="details" maxlength="1600" rows="3" placeholder="Share context, timing, or questions. Please do not include sensitive information."></textarea></div>
+      <div class="brief-review" id="briefReview">
+        <div><span class="kicker">YOUR PROJECT SNAPSHOT</span><strong id="briefReviewTitle">Website Design & Development</strong><p id="briefReviewText">We'll use your answers to prepare a focused first conversation.</p></div>
+        <button type="button" class="review-edit" id="editBrief">Edit answers</button>
+      </div>
       <div class="honeypot" aria-hidden="true"><label for="website">Leave this field empty</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
-      <button class="btn" type="submit" style="width:100%">Send project enquiry <span aria-hidden="true">↗</span></button>
+      <button class="btn" type="submit" id="briefSubmit" style="width:100%">Send project enquiry <span aria-hidden="true">↗</span></button>
       <div class="form-status" id="formStatus" role="status" aria-live="polite" aria-atomic="true"></div>
-      <p class="form-note">Your enquiry will be sent to MIRAH Digital so we can respond. Please do not include passwords, payment details, or other sensitive information.</p>
-    </form>
-  </div>
+      <p class="form-note">Your enquiry goes directly to MIRAH Digital. We review every project before recommending a next step. No pressure, and no unnecessary sales process.</p>
+    </form>  </div>
 </section>
 </main>
 
@@ -624,40 +655,7 @@ footer{padding:34px 0 45px;color:#80889b;font-size:11px}
 
   /* Send project enquiries to the server. Success is announced only after
      the server confirms that the email provider accepted the message. */
-  var briefForm=document.getElementById('briefForm');
-  briefForm.addEventListener('submit',async function(e){
-    e.preventDefault();
-    if(!briefForm.reportValidity())return;
-    var button=briefForm.querySelector('button[type="submit"]');
-    var status=document.getElementById('formStatus');
-    var originalLabel=button.textContent.trim();
-    var payload=Object.fromEntries(new FormData(briefForm).entries());
-    status.classList.remove('error');
-    status.style.display='block';
-    status.textContent='Sending your enquiry…';
-    button.disabled=true;
-    button.setAttribute('aria-busy','true');
-    try{
-      var response=await fetch('/api/contact',{
-        method:'POST',
-        headers:{'Content-Type':'application/json','Accept':'application/json'},
-        body:JSON.stringify(payload)
-      });
-      var result=await response.json().catch(function(){return {};});
-      if(!response.ok||!result.ok){
-        throw new Error(result.error||'Your enquiry could not be sent right now.');
-      }
-      status.textContent='Thank you — your enquiry has been sent. MIRAH Digital will reply to the email address you provided.';
-      briefForm.reset();
-    }catch(error){
-      status.classList.add('error');
-      status.textContent='We could not send your enquiry. Please try again in a moment or email sam@mirahdigital.com directly.';
-    }finally{
-      button.disabled=false;
-      button.removeAttribute('aria-busy');
-      button.innerHTML=originalLabel.replace(' ↗',' <span aria-hidden="true">↗</span>');
-    }
-  });
+  /* Project brief submission is handled by /assets/js/project-brief.js. */
 })();
 </script>
 </body>
