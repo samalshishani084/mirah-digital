@@ -125,7 +125,7 @@ module.exports = async function handler(req, res) {
   if (redisUrl && redisToken) {
     try {
       const key = "mirah:contact:" + createHash("sha256").update(ip).digest("hex");
-      const limiterResponse = await fetch(redisUrl.replace(/\\/$/, "") + "/pipeline", {
+      const limiterResponse = await fetch(redisUrl.replace(/\/$/, "") + "/pipeline", {
         method: "POST",
         headers: { "Authorization": "Bearer " + redisToken, "Content-Type": "application/json" },
         body: JSON.stringify([["INCR", key], ["EXPIRE", key, 600]])
