@@ -41,3 +41,10 @@ The project remains a simple static HTML site. Vercel serves the root `index.htm
 - Manual visual testing across real mobile/desktop browsers, screen-reader testing, Core Web Vitals measurement, and live remote-image availability checks have not been performed in this environment; do not represent them as passed.
 - Gallery and hero photography: UPDATED 2026-11-27 — all 9 images are now verified Wikimedia Commons photographs of BMW M5 F10 models, each used once, with licences verified via the Commons API and per-photo credits in the page footer (CC0, CC BY 2.0, CC BY-SA 3.0 / 4.0). The earlier mixed stock sources (bmwcoop / cstatic / ibsrv / encontracarros) were removed.
 - The sample remains a concept, not an official BMW property. No Production deployment was made.
+## Phase 04 — MIRAH AI Assistant (Preview only)
+- Replaced the local keyword FAQ with a server-backed conversational assistant using Vercel AI Gateway.
+- Added `api/assistant.js`; the gateway key is read only on the server from `AI_GATEWAY_API_KEY`.
+- Selected `nvidia/nemotron-3.5-lightning-free`, verified in the live model catalog on 2026-11-30 as $0 input/output at that time. Model availability and terms can change; the provider may retain prompts/responses for model improvement.
+- Added input validation, same-site origin checks, bounded chat history, safe text rendering, and best-effort in-memory rate limiting.
+- Configure `AI_GATEWAY_API_KEY` for Preview only and create a new Preview deployment before testing. Do not add the key to Production or release without explicit owner approval.
+- See [MIRAH Assistant setup](docs/AI_ASSISTANT_SETUP.md) for guardrails and Preview QA.
