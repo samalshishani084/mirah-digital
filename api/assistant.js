@@ -140,13 +140,35 @@ module.exports = async function handler(req, res) {
       })
     });
 
-    if (gatewayResponse.status === 429) {
-      return sendJson(res, 429, { ok: false, error: "The assistant is busy right now. Please try again shortly." });
-    }
-    if (gatewayResponse.status === 401 || gatewayResponse.status === 403) {
-      return sendJson(res, 503, { ok: false, error: "The assistant connection needs attention. Please contact MIRAH directly." });
-    }
     if (!gatewayResponse.ok) {
+      let gatewayError = {};
+      try {
+        const errorBody = await gatewayResponse.clone().json();
+        const candidate = errorBody && (errorBody.error || errorBody);
+        if (candidate && typeof candidate === "object") {
+          gatewayError = {
+            code: cleanText(candidate.code || candidate.type || "", 100),
+            message: cleanText(candidate.message || "", 240)
+          };
+        }
+      } catch (_) {
+        gatewayError = { code: "non_json_error", message: "Gateway returned a non-JSON error body." };
+      }
+
+      // Diagnostic metadata only: never log the API key, request headers, prompts, or visitor messages.
+      console.error("[MIRAH_ASSISTANT_GATEWAY_ERROR]", JSON.stringify({
+        status: gatewayResponse.status,
+        requestId: cleanText(gatewayResponse.headers.get("x-request-id") || gatewayResponse.headers.get("x-vercel-id") || "", 120),
+        code: gatewayError.code,
+        message: gatewayError.message.replace(/(bearer\\s+)[^\\s]+/ig, "$1[redacted]").replace(/(key|token)[=: ]+[^\\s,;]+/ig, "$1=[redacted]")
+      }));
+
+      if (gatewayResponse.status === 429) {
+        return sendJson(res, 429, { ok: false, error: "The assistant is busy right now. Please try again shortly." });
+      }
+      if (gatewayResponse.status === 401 || gatewayResponse.status === 403) {
+        return sendJson(res, 503, { ok: false, error: "The assistant connection needs attention. Please contact MIRAH directly." });
+      }
       return sendJson(res, 502, { ok: false, error: "The assistant could not respond right now. Please try again." });
     }
 
