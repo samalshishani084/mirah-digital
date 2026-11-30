@@ -795,13 +795,40 @@ footer{padding:34px 0 45px;color:#80889b;font-size:11px}
     try{
       var response=await fetch('/api/assistant',{
         method:'POST',
-        headers:{'Content-Type':'application/json','Accept':'application/json'},
+        headers:{'Content-Type':'application/json','Accept':'text/event-stream'},
         body:JSON.stringify({messages:assistantHistory.slice(-8)})
       });
-      var result=await response.json().catch(function(){return {};});
-      if(!response.ok||!result.ok)throw new Error(result.error||'The assistant could not respond. Please try again.');
-      pending.textContent=result.reply;
-      assistantHistory.push({role:'assistant',content:result.reply});
+      if(!response.ok){
+        var errorBody=await response.json().catch(function(){return {};});
+        throw new Error(errorBody.error||'The assistant could not respond. Please try again.');
+      }
+      if(!response.body)throw new Error('Your browser does not support streamed responses.');
+      var reader=response.body.getReader();
+      var decoder=new TextDecoder();
+      var buffer='';
+      var reply='';
+      while(true){
+        var part=await reader.read();
+        if(part.done)break;
+        buffer+=decoder.decode(part.value,{stream:true});
+        var lines=buffer.split(/\r?\n/);
+        buffer=lines.pop()||'';
+        for(var i=0;i<lines.length;i++){
+          if(!lines[i].startsWith('data:'))continue;
+          var payload=lines[i].slice(5).trim();
+          if(!payload)continue;
+          try{
+            var event=JSON.parse(payload);
+            if(typeof event.text==='string'){
+              reply+=event.text;
+              pending.textContent=reply;
+              assistantMessages.scrollTop=assistantMessages.scrollHeight;
+            }
+          }catch(_){}
+        }
+      }
+      if(!reply.trim())throw new Error('The assistant returned no text. Please try again.');
+      assistantHistory.push({role:'assistant',content:reply});
       assistantHistory=assistantHistory.slice(-8);
     }catch(error){
       pending.textContent=(error&&error.message)||'The assistant is temporarily unavailable. Please email info@mirahdigital.com.';
