@@ -22,3 +22,12 @@
 .form-status:not(:empty){display:block}
 @media(max-width:560px){.brief-grid{grid-template-columns:1fr}.brief-review{flex-direction:column}.review-edit{padding-left:0}}
 @media(prefers-reduced-motion:reduce){.brief-progress i{transition:none}}
+
+/* Focused, low-friction diagnostic offer */
+.clarity-panel{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center;padding:clamp(24px,4vw,42px);border:1px solid #e9e5f6;border-radius:24px;background:linear-gradient(125deg,#fff 0%,#f8f6ff 58%,#fff5fa 100%);box-shadow:0 18px 48px rgba(40,38,84,.06)}
+.clarity-copy h2{font:800 clamp(28px,3.5vw,40px)/1.08 Manrope,sans-serif;letter-spacing:-.055em;margin:12px 0}
+.clarity-copy p{max-width:580px;color:var(--muted);font-size:14px;line-height:1.75;margin-bottom:22px}
+.clarity-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.clarity-list li{display:flex;align-items:center;gap:13px;padding:13px 15px;background:rgba(255,255,255,.82);border:1px solid #eeebf7;border-radius:13px;font-size:12px;color:#4f5870}
+.clarity-list strong{font:800 11px Manrope,sans-serif;color:#856bdc}
+@media(max-width:760px){.clarity-panel{grid-template-columns:1fr;gap:22px}}
