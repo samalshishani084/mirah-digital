@@ -205,6 +205,8 @@ module.exports = async function handler(req, res) {
 
       // Some OpenAI-compatible providers return a regular JSON completion even
       // when streaming was requested. Support that response without losing text.
+      let eventCount = 0;
+      let firstEventShape = null;
       if (contentType.includes("application/json")) {
         let raw = "";
         while (true) {
@@ -218,9 +220,7 @@ module.exports = async function handler(req, res) {
         const answer = choice && choice.message && choice.message.content;
         emitText(answer);
       } else {
-        let eventCount = 0;
-        let firstEventShape = null;
-        const processLine = (line) => {
+          const processLine = (line) => {
           if (!line.startsWith("data:")) return;
           const payload = line.slice(5).trim();
           if (!payload || payload === "[DONE]") return;
