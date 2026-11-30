@@ -16,6 +16,7 @@ Required:
 
 Optional:
 - MIRAH_CONTACT_EMAIL (defaults to info@mirahdigital.com)
+- UPSTASH_REDIS_REST_URL and UPSTASH_REDIS_REST_TOKEN (recommended for shared rate limiting across serverless instances; when configured, the API fails closed if the shared limiter is unavailable)
 
 ## Important delivery caveat
 The API currently uses a process-local in-memory rate limiter. This is best-effort only in serverless deployments because instances do not share memory. Before treating it as robust production protection, configure a shared rate-limit store (for example Upstash Redis) or an equivalent edge/WAF rate limit. No paid service has been added or enabled by this change.
