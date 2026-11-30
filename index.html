@@ -303,7 +303,6 @@ footer{padding:34px 0 45px;color:#80889b;font-size:11px}
   .reveal{opacity:1;transform:none}
   .motion-track{animation:none}
 }
-@import url("/assets/css/project-brief.css");
 </style>
 <script type="application/ld+json">
 {
@@ -351,6 +350,7 @@ footer{padding:34px 0 45px;color:#80889b;font-size:11px}
 }
 </script>
 <script defer src="/assets/js/project-brief.js"></script>
+<link rel="stylesheet" href="/assets/css/project-brief.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
@@ -506,6 +506,7 @@ footer{padding:34px 0 45px;color:#80889b;font-size:11px}
     <div><span class="kicker">Start with a conversation</span><h2>What should your<br><span class="gradient">website do better?</span></h2><p>Tell us what your business does and what you need. This short project brief helps us understand the right next step — without pressure or a complicated sales process.</p><p style="font-size:12px">MIRAH DIGITAL · Serving businesses across the United States</p></div>
     <form class="brief-form" id="briefForm" aria-label="Project enquiry form" novalidate>
       <div class="brief-intro"><span class="brief-step" id="briefStep">STEP 1 OF 2</span><span class="brief-progress" aria-hidden="true"><i id="briefProgress"></i></span></div>
+      <div id="briefQuestions">
       <div class="brief-grid">
         <div class="field"><label for="name">Your name <span aria-hidden="true">*</span></label><input id="name" name="name" autocomplete="name" maxlength="100" placeholder="Your full name" required></div>
         <div class="field"><label for="email">Work email <span aria-hidden="true">*</span></label><input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@business.com" required></div>
@@ -530,8 +531,14 @@ footer{padding:34px 0 45px;color:#80889b;font-size:11px}
         <div><span class="kicker">YOUR PROJECT SNAPSHOT</span><strong id="briefReviewTitle">Website Design & Development</strong><p id="briefReviewText">We'll use your answers to prepare a focused first conversation.</p></div>
         <button type="button" class="review-edit" id="editBrief">Edit answers</button>
       </div>
+      </div>
+      <div class="brief-review-screen" id="briefReviewScreen" hidden>
+        <div class="brief-review"><div><span class="kicker">YOUR PROJECT SNAPSHOT</span><strong id="briefReviewTitle">Website Design & Development</strong><p id="briefReviewText">Review your answers before sending.</p></div></div>
+        <button type="button" class="review-edit" id="editBrief">← Back to edit answers</button>
+        <button class="btn" type="submit" id="briefSubmit" style="width:100%">Confirm & send enquiry <span aria-hidden="true">↗</span></button>
+      </div>
+      <button class="btn" type="button" id="reviewBrief" style="width:100%">Review your project brief <span aria-hidden="true">→</span></button>
       <div class="honeypot" aria-hidden="true"><label for="website">Leave this field empty</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
-      <button class="btn" type="submit" id="briefSubmit" style="width:100%">Send project enquiry <span aria-hidden="true">↗</span></button>
       <div class="form-status" id="formStatus" role="status" aria-live="polite" aria-atomic="true"></div>
       <p class="form-note">Your enquiry goes directly to MIRAH Digital. We review every project before recommending a next step. No pressure, and no unnecessary sales process.</p>
     </form>  </div>
