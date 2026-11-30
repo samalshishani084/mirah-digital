@@ -2,12 +2,13 @@
 
 const { randomUUID } = require("crypto");
 
-const CONTACT_RECIPIENT = "sam@mirahdigital.com";
+const CONTACT_RECIPIENT = process.env.MIRAH_CONTACT_EMAIL || "info@mirahdigital.com";
 const ALLOWED_NEEDS = new Set([
   "New website",
   "Improve an existing website",
   "Local SEO",
   "AI / workflow solution",
+  "Brand & Digital Identity",
   "Website care and support",
   "Not sure yet"
 ]);
@@ -164,7 +165,7 @@ module.exports = async function handler(req, res) {
     '<p><strong>Project type:</strong> ' + safeNeed + '</p>',
     '<p><strong>Project details:</strong><br>' + safeDetails + '</p>',
     '<hr style="border:0;border-top:1px solid #e5e8ef;margin:24px 0">',
-    '<p style="font-size:12px;color:#6b7280">Sent from the MIRAH Digital website contact form.</p>',
+    '<p style="font-size:12px;color:#6b7280">Sent from the MIRAH Digital project brief.</p>',
     '</div>'
   ].join("");
 
