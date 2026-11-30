@@ -37,6 +37,12 @@
     reviewButton.focus();
   }
   need.addEventListener("change",updateService);updateService();
+  document.querySelectorAll("[data-brief-service]").forEach(function(link){
+    link.addEventListener("click",function(){
+      var selected=link.getAttribute("data-brief-service");
+      if(serviceCopy[selected]){need.value=selected;updateService();}
+    });
+  });
   reviewButton.addEventListener("click",function(){
     if(!validateBrief())return;
     var raw=Object.fromEntries(new FormData(form).entries()), parts=[];
