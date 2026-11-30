@@ -131,14 +131,14 @@ module.exports = async function handler(req, res) {
       headers: {
         "Authorization": "Bearer " + apiKey,
         "Content-Type": "application/json",
-        "Accept": "text/event-stream"
+        "Accept": "application/json"
       },
       body: JSON.stringify({
         model: MODEL,
         messages: [{ role: "system", content: SYSTEM_PROMPT }, ...messages],
         max_tokens: 320,
         temperature: 0.35,
-        stream: true
+        stream: false
       })
     });
 
@@ -174,111 +174,25 @@ module.exports = async function handler(req, res) {
       return sendJson(res, 502, { ok: false, error: "The assistant could not respond right now. Please try again." });
     }
 
-    if (!gatewayResponse.body) {
-      return sendJson(res, 502, { ok: false, error: "Streaming is unavailable. Please try again." });
-    }
-
-    const contentType = String(gatewayResponse.headers.get("content-type") || "").toLowerCase();
-    res.statusCode = 200;
-    res.setHeader("Content-Type", "text/event-stream; charset=utf-8");
-    res.setHeader("Cache-Control", "no-cache, no-transform");
-    res.setHeader("Connection", "keep-alive");
-    res.setHeader("X-Accel-Buffering", "no");
-
-    let streamedChars = 0;
-    const emitText = (value) => {
-      let text = "";
-      if (typeof value === "string") text = value;
-      else if (Array.isArray(value)) {
-        text = value.map((part) => part && typeof part.text === "string" ? part.text : "").join("");
-      }
-      if (!text || streamedChars >= 2200) return;
-      const safeDelta = text.slice(0, 2200 - streamedChars);
-      streamedChars += safeDelta.length;
-      if (safeDelta) res.write("data: " + JSON.stringify({ text: safeDelta }) + "\n\n");
-    };
-
-    try {
-      const reader = gatewayResponse.body.getReader();
-      const decoder = new TextDecoder();
-      let buffer = "";
-
-      // Some OpenAI-compatible providers return a regular JSON completion even
-      // when streaming was requested. Support that response without losing text.
-      let eventCount = 0;
-      let firstEventShape = null;
-      if (contentType.includes("application/json")) {
-        let raw = "";
-        while (true) {
-          const part = await reader.read();
-          if (part.done) break;
-          raw += decoder.decode(part.value, { stream: true });
-        }
-        let data = {};
-        try { data = JSON.parse(raw); } catch (_) {}
-        const choice = data && data.choices && data.choices[0];
-        const answer = choice && choice.message && choice.message.content;
-        emitText(answer);
-      } else {
-          const processLine = (line) => {
-          if (!line.startsWith("data:")) return;
-          const payload = line.slice(5).trim();
-          if (!payload || payload === "[DONE]") return;
-          let event;
-          try { event = JSON.parse(payload); } catch (_) { return; }
-          eventCount++;
-          const choice = event && event.choices && event.choices[0];
-          const delta = choice && choice.delta;
-          if (!firstEventShape) {
-            firstEventShape = {
-              eventKeys: Object.keys(event || {}).slice(0, 20),
-              eventType: cleanText(event && event.type || "", 100),
-              choiceKeys: choice ? Object.keys(choice).slice(0, 20) : [],
-              deltaKeys: delta && typeof delta === "object" ? Object.keys(delta).slice(0, 20) : [],
-              contentType: delta && typeof delta === "object" ? typeof delta.content : "none"
-            };
-          }
-          if (delta && typeof delta === "object") {
-            emitText(delta.content);
-            if (typeof delta.text === "string") emitText(delta.text);
-          }
-          if (choice && choice.message) emitText(choice.message.content);
-          if (choice && typeof choice.text === "string") emitText(choice.text);
-          if (event && typeof event.output_text === "string") emitText(event.output_text);
-          if (event && typeof event.delta === "string" &&
-              /output_text\\.delta|text\\.delta/i.test(String(event.type || ""))) emitText(event.delta);
-        };
-
-        while (true) {
-          const part = await reader.read();
-          if (part.done) break;
-          buffer += decoder.decode(part.value, { stream: true });
-          const lines = buffer.split(/\r?\n/);
-          buffer = lines.pop() || "";
-          for (const line of lines) processLine(line);
-          if (streamedChars >= 2200) {
-            await reader.cancel();
-            break;
-          }
-        }
-        if (buffer) processLine(buffer);
-      }
-    } catch (streamError) {
-      console.error("[MIRAH_ASSISTANT_STREAM_READ_ERROR]", cleanText(streamError && streamError.name, 80));
-    }
-
-    if (!streamedChars) {
-      console.warn("[MIRAH_ASSISTANT_EMPTY_STREAM]", JSON.stringify({
-        contentType: cleanText(contentType, 100),
+    let data = {};
+    try { data = await gatewayResponse.json(); } catch (_) {}
+    const choice = data && data.choices && data.choices[0];
+    const answer = choice && choice.message && choice.message.content;
+    const reply = cleanText(
+      typeof answer === "string" ? answer :
+      Array.isArray(answer) ? answer.map((part) => part && part.text || "").join("") : "",
+      2200
+    );
+    if (!reply) {
+      console.warn("[MIRAH_ASSISTANT_EMPTY_RESPONSE]", JSON.stringify({
+        contentType: cleanText(gatewayResponse.headers.get("content-type") || "", 100),
         status: gatewayResponse.status,
-        eventCount: typeof eventCount === "number" ? eventCount : 0,
-        firstEventShape: typeof firstEventShape === "undefined" ? null : firstEventShape
+        choices: Array.isArray(data.choices) ? data.choices.length : 0,
+        finishReason: cleanText(choice && choice.finish_reason || "", 80)
       }));
-      res.write("data: " + JSON.stringify({ error: "The AI provider returned no message. Please try again later." }) + "\n\n");
+      return sendJson(res, 502, { ok: false, error: "The free AI model did not return text. Please try again later." });
     }
-    res.end();
-    return;
-    return;
+    return sendJson(res, 200, { ok: true, reply });
   } catch (_) {
     return sendJson(res, 502, { ok: false, error: "The assistant is temporarily unavailable. Please try again." });
   }
