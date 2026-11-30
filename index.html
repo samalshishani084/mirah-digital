@@ -631,7 +631,7 @@ footer{padding:34px 0 45px;color:#80889b;font-size:11px}
     <div class="assistant-messages" id="assistantMessages" aria-live="polite"><div class="assistant-message">Hello! I’m the MIRAH Assistant. I can help you explore our services, website projects, and practical AI solutions. What would you like to know?</div></div>
     <div class="assistant-quick"><button type="button" data-question="What services do you offer?">Our services</button><button type="button" data-question="How can AI help my business?">AI for business</button><button type="button" data-question="How do I start a project?">Start a project</button></div>
     <form class="assistant-form" id="assistantForm"><input id="assistantInput" type="text" maxlength="500" placeholder="Ask us a question..." aria-label="Ask MIRAH Assistant" required><button type="submit" aria-label="Send message">Send</button></form>
-    <p class="assistant-note">This first version provides guided answers. A full generative AI assistant will be connected in a later integration phase.</p>
+    <p class="assistant-note">AI-powered answers from MIRAH Digital. Please do not share passwords, payment details, or confidential information.</p>
   </section>
   <button class="assistant-launch" id="assistantLaunch" type="button" aria-expanded="false" aria-controls="assistantPanel"><span class="assistant-spark" aria-hidden="true">✦</span> Ask MIRAH</button>
 </aside>
@@ -756,13 +756,17 @@ footer{padding:34px 0 45px;color:#80889b;font-size:11px}
     });
   });
 
-  /* MIRAH Assistant: guided FAQ experience; full AI connection is a separate integration. */
+  /* MIRAH Assistant: live AI chat through the protected server endpoint. */
   var assistantPanel=document.getElementById('assistantPanel');
   var assistantLaunch=document.getElementById('assistantLaunch');
   var assistantClose=document.getElementById('assistantClose');
   var assistantForm=document.getElementById('assistantForm');
   var assistantInput=document.getElementById('assistantInput');
   var assistantMessages=document.getElementById('assistantMessages');
+  var assistantSend=assistantForm.querySelector('button[type="submit"]');
+  var assistantHistory=[];
+  var assistantBusy=false;
+
   function setAssistant(open){
     assistantPanel.classList.toggle('open',open);
     assistantPanel.setAttribute('aria-hidden',String(!open));
@@ -775,22 +779,40 @@ footer{padding:34px 0 45px;color:#80889b;font-size:11px}
     item.textContent=message;
     assistantMessages.appendChild(item);
     assistantMessages.scrollTop=assistantMessages.scrollHeight;
+    return item;
   }
-  function getAssistantReply(question){
-    var q=question.toLowerCase();
-    if(/service|offer|website design|seo|brand|support/.test(q))return 'MIRAH offers website design and development, website improvement, local SEO foundations, brand and digital identity, website care, and practical AI and workflow solutions. Tell us what your business needs and we can suggest a useful starting point.';
-    if(/\bai\b|artificial intelligence|automation|automate|chatbot|assistant/.test(q))return 'We help businesses explore practical AI applications such as answering common customer questions, organizing enquiries, supporting follow-ups, and reducing repetitive tasks. Our long-term vision is to make useful AI accessible across many industries, with people in control of important decisions.';
-    if(/price|cost|pricing|quote|budget/.test(q))return 'Project pricing depends on the scope, features, and level of support. Share a few details through our project brief and the MIRAH team can review your needs and discuss a suitable scope.';
-    if(/start|begin|project|contact|call|email/.test(q))return 'The easiest way to start is to complete the project brief on this page. You can also email info@mirahdigital.com or call +1 (973) 370-4413.';
-    if(/industry|industries|field|sector|health|education|automotive|retail|home service/.test(q))return 'We are focused on practical digital and AI solutions for businesses across sectors, including automotive, home services, contractors, professional services, retail, education, and healthcare administration. We shape each solution around the real workflow and its users.';
-    return 'Thanks for your question. I can currently guide you on MIRAH services, website projects, AI and automation, and how to get started. For a detailed or specific request, please use the project brief or email info@mirahdigital.com so our team can help.';
-  }
-  function sendAssistantQuestion(question){
+  async function sendAssistantQuestion(question){
     var clean=question.trim();
-    if(!clean)return;
+    if(!clean||assistantBusy)return;
+    assistantHistory.push({role:'user',content:clean});
     addAssistantMessage(clean,'user');
     assistantInput.value='';
-    window.setTimeout(function(){addAssistantMessage(getAssistantReply(clean),'assistant');},250);
+    assistantBusy=true;
+    assistantInput.disabled=true;
+    assistantSend.disabled=true;
+    assistantSend.textContent='…';
+    var pending=addAssistantMessage('Thinking…','assistant');
+    try{
+      var response=await fetch('/api/assistant',{
+        method:'POST',
+        headers:{'Content-Type':'application/json','Accept':'application/json'},
+        body:JSON.stringify({messages:assistantHistory.slice(-8)})
+      });
+      var result=await response.json().catch(function(){return {};});
+      if(!response.ok||!result.ok)throw new Error(result.error||'The assistant could not respond. Please try again.');
+      pending.textContent=result.reply;
+      assistantHistory.push({role:'assistant',content:result.reply});
+      assistantHistory=assistantHistory.slice(-8);
+    }catch(error){
+      pending.textContent=(error&&error.message)||'The assistant is temporarily unavailable. Please email info@mirahdigital.com.';
+    }finally{
+      assistantBusy=false;
+      assistantInput.disabled=false;
+      assistantSend.disabled=false;
+      assistantSend.textContent='Send';
+      assistantMessages.scrollTop=assistantMessages.scrollHeight;
+      assistantInput.focus();
+    }
   }
   assistantLaunch.addEventListener('click',function(){setAssistant(!assistantPanel.classList.contains('open'));});
   assistantClose.addEventListener('click',function(){setAssistant(false);assistantLaunch.focus();});
