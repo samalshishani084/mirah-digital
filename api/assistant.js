@@ -130,13 +130,15 @@ module.exports = async function handler(req, res) {
       method: "POST",
       headers: {
         "Authorization": "Bearer " + apiKey,
-        "Content-Type": "application/json"
+        "Content-Type": "application/json",
+        "Accept": "text/event-stream"
       },
       body: JSON.stringify({
         model: MODEL,
         messages: [{ role: "system", content: SYSTEM_PROMPT }, ...messages],
         max_tokens: 320,
-        temperature: 0.35
+        temperature: 0.35,
+        stream: true
       })
     });
 
@@ -172,15 +174,54 @@ module.exports = async function handler(req, res) {
       return sendJson(res, 502, { ok: false, error: "The assistant could not respond right now. Please try again." });
     }
 
-    const data = await gatewayResponse.json();
-    const answer = data && data.choices && data.choices[0] &&
-      data.choices[0].message && data.choices[0].message.content;
-    const reply = cleanText(typeof answer === "string" ? answer : "", 2200);
-    if (!reply) {
-      return sendJson(res, 502, { ok: false, error: "The assistant returned an empty response. Please try again." });
+    if (!gatewayResponse.body) {
+      return sendJson(res, 502, { ok: false, error: "Streaming is unavailable. Please try again." });
     }
 
-    return sendJson(res, 200, { ok: true, reply: reply });
+    res.statusCode = 200;
+    res.setHeader("Content-Type", "text/event-stream; charset=utf-8");
+    res.setHeader("Cache-Control", "no-cache, no-transform");
+    res.setHeader("Connection", "keep-alive");
+    res.setHeader("X-Accel-Buffering", "no");
+
+    const reader = gatewayResponse.body.getReader();
+    const decoder = new TextDecoder();
+    let buffer = "";
+    let streamedChars = 0;
+    try {
+      while (true) {
+        const part = await reader.read();
+        if (part.done) break;
+        buffer += decoder.decode(part.value, { stream: true });
+        const lines = buffer.split(/\r?\n/);
+        buffer = lines.pop() || "";
+        for (const line of lines) {
+          if (!line.startsWith("data:")) continue;
+          const payload = line.slice(5).trim();
+          if (!payload || payload === "[DONE]") continue;
+          let event;
+          try { event = JSON.parse(payload); } catch (_) { continue; }
+          const delta = event && event.choices && event.choices[0] &&
+            event.choices[0].delta && event.choices[0].delta.content;
+          if (typeof delta === "string" && delta) {
+            const safeDelta = delta.slice(0, Math.max(0, 2200 - streamedChars));
+            if (safeDelta) {
+              streamedChars += safeDelta.length;
+              res.write("data: " + JSON.stringify({ text: safeDelta }) + "\n\n");
+            }
+          }
+          if (streamedChars >= 2200) {
+            await reader.cancel();
+            break;
+          }
+        }
+        if (streamedChars >= 2200) break;
+      }
+    } finally {
+      res.end();
+    }
+    if (!streamedChars) console.warn("[MIRAH_ASSISTANT_EMPTY_STREAM]");
+    return;
   } catch (_) {
     return sendJson(res, 502, { ok: false, error: "The assistant is temporarily unavailable. Please try again." });
   }
