@@ -1,6 +1,6 @@
 "use strict";
 
-const { randomUUID } = require("crypto");
+const { randomUUID, createHash } = require("crypto");
 
 const CONTACT_RECIPIENT = process.env.MIRAH_CONTACT_EMAIL || "info@mirahdigital.com";
 const ALLOWED_NEEDS = new Set([
@@ -120,14 +120,35 @@ module.exports = async function handler(req, res) {
 
   const forwardedFor = String(req.headers["x-forwarded-for"] || "");
   const ip = clean(forwardedFor.split(",")[0] || req.socket?.remoteAddress || "unknown", 80);
-  const now = Date.now();
-  const prior = recentSubmissions.get(ip) || [];
-  const recent = prior.filter(function (time) { return now - time < WINDOW_MS; });
-  if (recent.length >= MAX_SUBMISSIONS) {
-    return sendJson(res, 429, { ok: false, error: "Too many enquiries were submitted. Please try again later." });
+  const redisUrl = process.env.UPSTASH_REDIS_REST_URL;
+  const redisToken = process.env.UPSTASH_REDIS_REST_TOKEN;
+  if (redisUrl && redisToken) {
+    try {
+      const key = "mirah:contact:" + createHash("sha256").update(ip).digest("hex");
+      const limiterResponse = await fetch(redisUrl.replace(/\\/$/, "") + "/pipeline", {
+        method: "POST",
+        headers: { "Authorization": "Bearer " + redisToken, "Content-Type": "application/json" },
+        body: JSON.stringify([["INCR", key], ["EXPIRE", key, 600]])
+      });
+      if (!limiterResponse.ok) throw new Error("Shared rate limiter unavailable");
+      const limiterResults = await limiterResponse.json();
+      if (!Array.isArray(limiterResults) || Number(limiterResults[0] && limiterResults[0].result) > MAX_SUBMISSIONS) {
+        return sendJson(res, 429, { ok: false, error: "Too many enquiries were submitted. Please try again later." });
+      }
+    } catch (_) {
+      return sendJson(res, 503, { ok: false, error: "Enquiry protection is temporarily unavailable. Please try again shortly." });
+    }
+  } else {
+    // Best-effort fallback for Preview environments without a shared Redis store.
+    const now = Date.now();
+    const prior = recentSubmissions.get(ip) || [];
+    const recent = prior.filter(function (time) { return now - time < WINDOW_MS; });
+    if (recent.length >= MAX_SUBMISSIONS) {
+      return sendJson(res, 429, { ok: false, error: "Too many enquiries were submitted. Please try again later." });
+    }
+    recent.push(now);
+    recentSubmissions.set(ip, recent);
   }
-  recent.push(now);
-  recentSubmissions.set(ip, recent);
 
   const apiKey = process.env.RESEND_API_KEY;
   const from = process.env.MIRAH_FROM_EMAIL;
