@@ -136,7 +136,7 @@ module.exports = async function handler(req, res) {
       body: JSON.stringify({
         model: MODEL,
         messages: [{ role: "system", content: SYSTEM_PROMPT }, ...messages],
-        max_tokens: 320,
+        max_tokens: 1200,
         temperature: 0.35,
         stream: false
       })
@@ -188,7 +188,14 @@ module.exports = async function handler(req, res) {
         contentType: cleanText(gatewayResponse.headers.get("content-type") || "", 100),
         status: gatewayResponse.status,
         choices: Array.isArray(data.choices) ? data.choices.length : 0,
-        finishReason: cleanText(choice && choice.finish_reason || "", 80)
+        finishReason: cleanText(choice && choice.finish_reason || "", 80),
+        messageKeys: choice && choice.message ? Object.keys(choice.message).slice(0, 20) : [],
+        hasReasoning: !!(choice && choice.message && (choice.message.reasoning || choice.message.reasoning_content)),
+        hasRefusal: !!(choice && choice.message && choice.message.refusal),
+        usage: data.usage ? {
+          completionTokens: Number(data.usage.completion_tokens || 0),
+          promptTokens: Number(data.usage.prompt_tokens || 0)
+        } : null
       }));
       return sendJson(res, 502, { ok: false, error: "The free AI model did not return text. Please try again later." });
     }
