@@ -1,0 +1,24 @@
+/* MIRAH Digital — project brief, premium evolution */
+.brief-intro{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 18px}
+.brief-step{font-size:10px;font-weight:800;letter-spacing:.14em;color:#7560c7}
+.brief-progress{height:5px;flex:1;max-width:120px;border-radius:99px;background:#eceaf7;overflow:hidden}
+.brief-progress i{display:block;width:50%;height:100%;border-radius:inherit;background:var(--grad);transition:width .25s ease}
+.brief-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.brief-grid .field{min-width:0}
+.brief-form .field label span[aria-hidden="true"]{color:#8063df}
+.optional{font-weight:500;color:#8a91a3}
+.service-questions{padding:15px;margin:2px 0 14px;border:1px solid #e9e5fa;background:linear-gradient(145deg,#fff,#faf8ff);border-radius:15px}
+.service-question-hint{font-size:11px;color:var(--muted);margin:0 0 12px}
+.service-questions .field:last-child{margin-bottom:0}
+.brief-review{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:15px;margin:14px 0;border:1px solid #e7e4f4;border-radius:14px;background:#fbfaff}
+.brief-review .kicker{display:block;font-size:9px;margin-bottom:5px}
+.brief-review strong{display:block;font:750 13px Manrope,sans-serif}
+.brief-review p{font-size:11px;line-height:1.5;color:var(--muted);margin:5px 0 0}
+.review-edit{border:0;background:transparent;color:#6e51cf;font-size:11px;font-weight:800;text-decoration:underline;text-underline-offset:3px;cursor:pointer;white-space:nowrap;padding:5px}
+.brief-form :is(input,select,textarea){min-height:46px}
+.brief-form textarea{min-height:86px}
+.brief-form button:focus-visible,.review-edit:focus-visible{outline:3px solid #9b83f4;outline-offset:3px}
+.form-status{display:none}
+.form-status:not(:empty){display:block}
+@media(max-width:560px){.brief-grid{grid-template-columns:1fr}.brief-review{flex-direction:column}.review-edit{padding-left:0}}
+@media(prefers-reduced-motion:reduce){.brief-progress i{transition:none}}
