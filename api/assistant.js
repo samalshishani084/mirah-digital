@@ -178,49 +178,89 @@ module.exports = async function handler(req, res) {
       return sendJson(res, 502, { ok: false, error: "Streaming is unavailable. Please try again." });
     }
 
+    const contentType = String(gatewayResponse.headers.get("content-type") || "").toLowerCase();
     res.statusCode = 200;
     res.setHeader("Content-Type", "text/event-stream; charset=utf-8");
     res.setHeader("Cache-Control", "no-cache, no-transform");
     res.setHeader("Connection", "keep-alive");
     res.setHeader("X-Accel-Buffering", "no");
 
-    const reader = gatewayResponse.body.getReader();
-    const decoder = new TextDecoder();
-    let buffer = "";
     let streamedChars = 0;
+    const emitText = (value) => {
+      let text = "";
+      if (typeof value === "string") text = value;
+      else if (Array.isArray(value)) {
+        text = value.map((part) => part && typeof part.text === "string" ? part.text : "").join("");
+      }
+      if (!text || streamedChars >= 2200) return;
+      const safeDelta = text.slice(0, 2200 - streamedChars);
+      streamedChars += safeDelta.length;
+      if (safeDelta) res.write("data: " + JSON.stringify({ text: safeDelta }) + "\n\n");
+    };
+
     try {
-      while (true) {
-        const part = await reader.read();
-        if (part.done) break;
-        buffer += decoder.decode(part.value, { stream: true });
-        const lines = buffer.split(/\r?\n/);
-        buffer = lines.pop() || "";
-        for (const line of lines) {
-          if (!line.startsWith("data:")) continue;
+      const reader = gatewayResponse.body.getReader();
+      const decoder = new TextDecoder();
+      let buffer = "";
+
+      // Some OpenAI-compatible providers return a regular JSON completion even
+      // when streaming was requested. Support that response without losing text.
+      if (contentType.includes("application/json")) {
+        let raw = "";
+        while (true) {
+          const part = await reader.read();
+          if (part.done) break;
+          raw += decoder.decode(part.value, { stream: true });
+        }
+        let data = {};
+        try { data = JSON.parse(raw); } catch (_) {}
+        const choice = data && data.choices && data.choices[0];
+        const answer = choice && choice.message && choice.message.content;
+        emitText(answer);
+      } else {
+        const processLine = (line) => {
+          if (!line.startsWith("data:")) return;
           const payload = line.slice(5).trim();
-          if (!payload || payload === "[DONE]") continue;
+          if (!payload || payload === "[DONE]") return;
           let event;
-          try { event = JSON.parse(payload); } catch (_) { continue; }
-          const delta = event && event.choices && event.choices[0] &&
-            event.choices[0].delta && event.choices[0].delta.content;
-          if (typeof delta === "string" && delta) {
-            const safeDelta = delta.slice(0, Math.max(0, 2200 - streamedChars));
-            if (safeDelta) {
-              streamedChars += safeDelta.length;
-              res.write("data: " + JSON.stringify({ text: safeDelta }) + "\n\n");
-            }
+          try { event = JSON.parse(payload); } catch (_) { return; }
+          const choice = event && event.choices && event.choices[0];
+          const delta = choice && choice.delta;
+          if (delta && typeof delta === "object") {
+            // Only user-facing content is emitted; reasoning fields are never exposed.
+            emitText(delta.content);
           }
+          if (choice && choice.message) emitText(choice.message.content);
+          if (event && typeof event.output_text === "string") emitText(event.output_text);
+        };
+
+        while (true) {
+          const part = await reader.read();
+          if (part.done) break;
+          buffer += decoder.decode(part.value, { stream: true });
+          const lines = buffer.split(/\r?\n/);
+          buffer = lines.pop() || "";
+          for (const line of lines) processLine(line);
           if (streamedChars >= 2200) {
             await reader.cancel();
             break;
           }
         }
-        if (streamedChars >= 2200) break;
+        if (buffer) processLine(buffer);
       }
-    } finally {
-      res.end();
+    } catch (streamError) {
+      console.error("[MIRAH_ASSISTANT_STREAM_READ_ERROR]", cleanText(streamError && streamError.name, 80));
     }
-    if (!streamedChars) console.warn("[MIRAH_ASSISTANT_EMPTY_STREAM]");
+
+    if (!streamedChars) {
+      console.warn("[MIRAH_ASSISTANT_EMPTY_STREAM]", JSON.stringify({
+        contentType: cleanText(contentType, 100),
+        status: gatewayResponse.status
+      }));
+      res.write("data: " + JSON.stringify({ error: "The AI provider returned no message. Please try again later." }) + "\n\n");
+    }
+    res.end();
+    return;
     return;
   } catch (_) {
     return sendJson(res, 502, { ok: false, error: "The assistant is temporarily unavailable. Please try again." });
