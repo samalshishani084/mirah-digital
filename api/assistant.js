@@ -218,20 +218,35 @@ module.exports = async function handler(req, res) {
         const answer = choice && choice.message && choice.message.content;
         emitText(answer);
       } else {
+        let eventCount = 0;
+        let firstEventShape = null;
         const processLine = (line) => {
           if (!line.startsWith("data:")) return;
           const payload = line.slice(5).trim();
           if (!payload || payload === "[DONE]") return;
           let event;
           try { event = JSON.parse(payload); } catch (_) { return; }
+          eventCount++;
           const choice = event && event.choices && event.choices[0];
           const delta = choice && choice.delta;
+          if (!firstEventShape) {
+            firstEventShape = {
+              eventKeys: Object.keys(event || {}).slice(0, 20),
+              eventType: cleanText(event && event.type || "", 100),
+              choiceKeys: choice ? Object.keys(choice).slice(0, 20) : [],
+              deltaKeys: delta && typeof delta === "object" ? Object.keys(delta).slice(0, 20) : [],
+              contentType: delta && typeof delta === "object" ? typeof delta.content : "none"
+            };
+          }
           if (delta && typeof delta === "object") {
-            // Only user-facing content is emitted; reasoning fields are never exposed.
             emitText(delta.content);
+            if (typeof delta.text === "string") emitText(delta.text);
           }
           if (choice && choice.message) emitText(choice.message.content);
+          if (choice && typeof choice.text === "string") emitText(choice.text);
           if (event && typeof event.output_text === "string") emitText(event.output_text);
+          if (event && typeof event.delta === "string" &&
+              /output_text\\.delta|text\\.delta/i.test(String(event.type || ""))) emitText(event.delta);
         };
 
         while (true) {
@@ -255,7 +270,9 @@ module.exports = async function handler(req, res) {
     if (!streamedChars) {
       console.warn("[MIRAH_ASSISTANT_EMPTY_STREAM]", JSON.stringify({
         contentType: cleanText(contentType, 100),
-        status: gatewayResponse.status
+        status: gatewayResponse.status,
+        eventCount: typeof eventCount === "number" ? eventCount : 0,
+        firstEventShape: typeof firstEventShape === "undefined" ? null : firstEventShape
       }));
       res.write("data: " + JSON.stringify({ error: "The AI provider returned no message. Please try again later." }) + "\n\n");
     }
