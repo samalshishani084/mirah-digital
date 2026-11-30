@@ -819,6 +819,7 @@ footer{padding:34px 0 45px;color:#80889b;font-size:11px}
           if(!payload)continue;
           try{
             var event=JSON.parse(payload);
+            if(typeof event.error==='string')throw new Error(event.error);
             if(typeof event.text==='string'){
               reply+=event.text;
               pending.textContent=reply;
