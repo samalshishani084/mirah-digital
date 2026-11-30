@@ -4,7 +4,7 @@
 
 The main website posts the project enquiry to the Vercel serverless endpoint at `/api/contact`. The endpoint validates the request, applies basic abuse controls, and sends the message through Resend to:
 
-`sam@mirahdigital.com`
+`info@mirahdigital.com` (or the optional `MIRAH_CONTACT_EMAIL` override)
 
 The visitor's email address is used as the reply-to address, so replies can go directly to the person who submitted the form.
 
@@ -19,7 +19,7 @@ The Vercel project `mirah-digital` needs these two variables:
 | `RESEND_API_KEY` | Private Resend API key used by the server function | Sensitive |
 | `MIRAH_FROM_EMAIL` | Sender identity verified in Resend, e.g. a mailbox on the verified MIRAH domain | Encrypted |
 
-`MIRAH_FROM_EMAIL` is already configured in the existing Vercel project for Preview and Production as `info@mirahdigital.com`. The remaining required secret is `RESEND_API_KEY`. Confirm the sender is verified in Resend before the live send test. Never put the API key in HTML, JavaScript, GitHub, or a public issue.
+`MIRAH_FROM_EMAIL` is already configured in the existing Vercel project for Preview and Production as `info@mirahdigital.com`. `RESEND_API_KEY` and `MIRAH_FROM_EMAIL` are present in the Vercel project configuration; secret values remain hidden. Confirm the sender/domain is verified in Resend before the live send test. The current code defaults the recipient to `info@mirahdigital.com`; set `MIRAH_CONTACT_EMAIL` only if a different company-controlled inbox is intended. Never put the API key in HTML, JavaScript, GitHub, or a public issue.
 
 ## Resend sender requirement
 
@@ -38,11 +38,11 @@ Do not use a made-up sender address: Resend must recognize it as a verified send
 - Missing environment variables return HTTP 503; the form must show an error, never a false success.
 - Invalid fields return HTTP 400.
 - Wrong-origin requests return HTTP 403.
-- Requests over the in-memory per-instance threshold return HTTP 429. This is a lightweight first layer, not a substitute for a persistent rate limiter or Vercel Firewall/Bot protection at higher traffic.
+- When `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` are configured, the API uses a shared 10-minute rate limit across serverless instances. If either variable is absent, it falls back to a best-effort in-memory limit, which is not shared across instances. Add the Upstash variables or equivalent edge/WAF protection before relying on distributed abuse controls in production.
 - The API does not log the message body or the API key.
 
 ## Privacy and operations
 
-The visitor is told not to include passwords, payment card data, or other sensitive information. Submitted details are sent to the configured email provider and delivered to the MIRAH recipient. No database or CRM storage is configured.
+The visitor is told not to include passwords, payment card data, or other sensitive information. Submitted details are sent to the configured email provider and delivered to the MIRAH recipient. No database or CRM storage is configured yet. Google Sheets CRM integration remains a separate follow-up and must not be implied by a successful email submission.
 
 Before Production launch, send one controlled test enquiry from a separate email address and verify receipt and the reply-to behavior. Do not use a real customer's personal data for QA.
