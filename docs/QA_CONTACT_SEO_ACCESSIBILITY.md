@@ -1,5 +1,7 @@
 # QA Report — Contact, Technical SEO, and Accessibility
 
+Historical report for the Vercel Preview listed below, before this branch's Netlify routing change. Current project-brief and Netlify API checks are tracked in [Project Brief Preview QA](PROJECT_BRIEF_PREVIEW_QA.md).
+
 Date: 2026-11-28  
 Environment: Vercel Preview (not Production)  
 Preview commit: `779a6b0476751da50d32a43c2d50b4e3a9c7f25d`  

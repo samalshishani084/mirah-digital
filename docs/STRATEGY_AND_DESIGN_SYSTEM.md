@@ -1,7 +1,7 @@
 # MIRAH Digital — Strategy & Design System (Phases 1–2)
 
 Date: 2026-11-27 · Status: Foundation v1 approved as the base; this document is the operating brief for everything built on it.
-Stack (locked by the Master Blueprint): static HTML, CSS, JavaScript — no framework, no build step. Vercel serves the files as-is; GitHub pushes auto-deploy Previews.
+Stack (locked by the Master Blueprint): static HTML, CSS, JavaScript — no framework, no build step. Netlify serves the files as-is and routes the contact and assistant APIs to Netlify Functions; branch deploys are for preview review only.
 
 ## Phase 1 — Strategy & Analysis
 
@@ -73,7 +73,7 @@ Static files only; system fonts via Google Fonts with `preconnect`; images lazy-
 
 ## Stack decision — read before building further
 
-The Master Blueprint locks the stack to static HTML/CSS/JS. A later instruction asked for Next.js (App Router) + React + TypeScript + Tailwind + Framer Motion. That is a real architecture change, not a cosmetic one: it adds a build step, `package.json`, framework settings in Vercel, and a full rewrite of Foundation v1 (which is approved, deployed, and QA-passed). It does not change what the visitor sees — the same design, copy, and honesty rules apply in either stack.
+The Master Blueprint locks the stack to static HTML/CSS/JS. A later instruction asked for Next.js (App Router) + React + TypeScript + Tailwind + Framer Motion. That is a real architecture change, not a cosmetic one: it adds a build step, `package.json`, framework settings in Netlify, and a full rewrite of Foundation v1 (which is approved, deployed, and QA-passed). It does not change what the visitor sees — the same design, copy, and honesty rules apply in either stack.
 
 Recommendation: stay static until a feature actually needs a framework (server data, auth, CMS, or a real AI backend). If the decision is to migrate, it needs an explicit go-ahead, and the migration must preserve every QA-passed behaviour (visible-without-JS content, honest brief form, credited images, mobile menu).
 

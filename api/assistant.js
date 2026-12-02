@@ -70,7 +70,11 @@ module.exports = async function handler(req, res) {
     return sendJson(res, 405, { ok: false, error: "Method not allowed." });
   }
 
-  const host = cleanText(req.headers.host || "", 255).split(":")[0].toLowerCase();
+  const requestHost = cleanText(req.headers.host || "", 255).toLowerCase();
+  let host = "";
+  try {
+    host = new URL("http://" + requestHost).hostname.toLowerCase();
+  } catch (_) {}
   if (!trustedHost(host)) {
     return sendJson(res, 403, { ok: false, error: "Request origin is not allowed." });
   }
@@ -78,7 +82,8 @@ module.exports = async function handler(req, res) {
   const origin = req.headers.origin;
   if (origin) {
     try {
-      if (new URL(origin).host.toLowerCase() !== host) {
+      const originUrl = new URL(origin);
+      if (!originUrl.host || originUrl.host.toLowerCase() !== requestHost) {
         return sendJson(res, 403, { ok: false, error: "Request origin is not allowed." });
       }
     } catch (_) {
