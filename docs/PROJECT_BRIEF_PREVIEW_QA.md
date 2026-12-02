@@ -108,3 +108,20 @@
 Rollback remains the existing Netlify deploy rollback to the previous published deploy. Do not change Vercel/DNS as part of this corrective task.
 
 **Elapsed execution:** approximately 36 minutes as of 2026-12-02 14:51 UTC. The preserved checkpoint did not record a precise start time, so end-to-end elapsed time is approximate.
+
+## MIRAH-ENG-003 final verification follow-up — 2026-12-02 15:42 UTC
+
+This entry supersedes earlier test counts and preview recency statements above where they conflict.
+
+- Branch `feat/premium-evolution-project-brief` is clean and pushed at `3aac37fa31a64c71792578c298e6045eb664da4d` (`fix: finish MIRAH QA corrective findings`). The existing PR #7 remains open and draft; GitHub currently reports `mergeable: false`. No merge or production action was performed.
+- Re-ran `node --test`: **33 passed, 0 failed**. Syntax checks for the browser audit, both API handlers, project-brief script, and both Netlify ESM functions passed; `git diff --check` passed.
+- Re-ran `node tests/browser-visual-audit.mjs`: **66 screenshots** across 11 pages and 360/390/768/1024/1440/1920px. No horizontal overflow or failing navigation/assistant interaction check was reported. Four dynamic screenshot files were restored after the run to avoid incidental image-only changes; the committed screenshot evidence remains available under `qa-artifacts/`.
+- Netlify deployment inventory was checked again. Latest ready protected preview remains `6b102ec7eb7999527a6a13d6` ([preview](https://6b102ec7eb7999527a6a13d6--mirah-digital.netlify.app/)), titled `MIRAH-ENG-003 corrective candidate aacc332`. It is **stale** relative to commit `3aac37f`. Available Netlify connector operations are read-only for deploy inventory/details; no CLI/package manager or authorized create-deploy tool is available in this environment. No new deployment was claimed, and SSO protection remains enabled.
+- Incident request `01M8VHK339J2E3PJHZ4CYFJF7G` at `2026-12-02T14:12:30.953505859Z` (09:12 ET) returned HTTP **404** from `/api/contact` on old deploy `6b1023700efb012544ba9b3e`, without a function invocation. Therefore that failure stopped at routing and does not identify a Resend rejection. Native ESM routed functions are fixed in source and locally tested, but no new live POST was sent.
+- No email was sent in this pass. Actual inbox delivery and received `Reply-To`, Resend sender/domain verification, and safe function-only secret scope remain unverified. No secret values were read. Live AI remains unverified; the bilingual fallback is explicitly non-AI.
+- The latest Antigravity independent review for `3aac37f` has not been received. Source-level findings are covered by local regression checks, but no new independent verdict is claimed. The previous preview's SSO 401 prevents treating it as visual verification of this commit.
+- No production deploy, DNS update, paid service, public exposure, credential change, or PR merge was made. Existing Netlify production and the recorded previous deploy remain the rollback reference; no rollback was required.
+
+**Current recommendation: hold release.** Required before release: an SSO-authenticated preview built from this exact commit, independent QA re-verification, authenticated Resend configuration evidence, and an explicitly authorized controlled enquiry followed by inbox and Reply-To confirmation. Separately reconcile the PR's `mergeable: false` status before any future merge; founder approval remains required for production cutover/DNS decisions.
+
+**Elapsed time:** approximately 27 minutes from the preserved execution-session start at 15:15:36 UTC to this verification timestamp. The original broader task's start was not recorded, so total wall-clock elapsed for the full corrective effort cannot be stated precisely.
