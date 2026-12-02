@@ -4,7 +4,7 @@
 **QA reference:** MIRAH-QA-PILOT-001
 **Date:** 2026-12-02
 **Candidate branch:** `feat/premium-evolution-project-brief`
-**Pushed candidate:** `663092d00739f372f2f94676adb407345f1f44c2` on the existing branch, PR #7.
+**Code candidate:** `663092d00739f372f2f94676adb407345f1f44c2` on the existing branch, PR #7. Later branch commits update QA documentation only; public site and function files remain unchanged.
 **Status:** Corrective changes pass local automated and responsive checks. A fresh Netlify preview is ready, but SSO blocks rendered preview inspection and the independent inspector run was cancelled. Production release is **not ready**.
 
 ## Changes in this corrective pass
@@ -29,9 +29,9 @@
 ## Infrastructure reconciliation (read-only)
 
 - Public `https://mirahdigital.com/` and `https://www.mirahdigital.com/` resolve to the Vercel production deployment. The apex returned HTTP 200 with `Server: Vercel`; `www` redirected to apex. DNS currently includes Vercel A records (`64.29.17.1`, `216.198.79.1`) and a Vercel `www` CNAME. No DNS changes were made.
-- Vercel project `mirah-digital` has the custom domains. Its observed production deployment is commit `bd872ea9ac6920e24e5c616a652ee69bab9e6b48` on `main`; a branch preview for candidate `5bccfc5...` is ready but SSO protected.
+- Vercel project `mirah-digital` has the custom domains. Its observed production deployment is commit `bd872ea9ac6920e24e5c616a652ee69bab9e6b48` on `main`; a branch preview for corrective commit `663092d...` is ready but SSO protected.
 - Existing Netlify site `mirah-digital` (site ID `5718174b-ef5a-493f-9f5e-ca6d911de876`) has ready production deploy `6b0e6c2ab1ddc1c3fea211bb`; `mirah-digital.netlify.app` serves Netlify. Netlify is not currently serving the public custom domain based on observed DNS and response headers.
-- Therefore there is no single already-approved release candidate serving the public domain. PR #7 is the existing draft PR; its pushed head was `5bccfc5...` before this corrective pass. Current local edits still need a commit, push, and fresh preview.
+- Therefore there is no single already-approved release candidate serving the public domain. PR #7 remains open and draft with its corrected candidate pushed. The Netlify preview is a manual CLI deploy snapshot and has no Git `commit_ref`.
 - No production publish, merge, DNS edit, hosting change, or SSO protection change was made. Do not merge PR #7 or cut over DNS as part of this task.
 
 ## Contact email and secrets
@@ -44,12 +44,12 @@
 
 ## Preview, auth, AI and independent QA
 
-- Existing Netlify deploy previews and the Vercel branch preview return an authentication challenge (Netlify HTTP 401 / Vercel SSO redirect) when accessed without an authenticated session. Keep SSO enabled. Consequently, rendered preview QA, live function checks, and preview Lighthouse cannot be claimed from this session.
-- Fresh Netlify preview `6b10207c175ee1296b9bd0d7` is **ready** at [the protected preview URL](https://6b10207c175ee1296b9bd0d7--mirah-digital.netlify.app/), context `deploy-preview`. Deployment metadata lists `assistant` and `contact` functions. This CLI snapshot has no Git `commit_ref`; the staged 21 public files were SHA-256 compared with the clean checkout at `663092d...` with zero mismatches.
+- Netlify project access controls require SSO for non-production previews. Direct rendered-page access from this session was unavailable; keep SSO enabled. Consequently, rendered preview QA, live function checks, and preview Lighthouse cannot be claimed from this session.
+- Fresh Netlify preview `6b1023700efb012544ba9b3e` is **ready** at [the protected preview URL](https://6b1023700efb012544ba9b3e--mirah-digital.netlify.app/), context `deploy-preview`. Deployment metadata lists `assistant` and `contact` functions. This CLI snapshot has no Git `commit_ref`; all 21 staged public files were SHA-256 compared with the checkout at `09ec593...` with zero mismatches. The documentation-only commit after staging did not alter deployed files.
 - Team SSO is required for non-production previews. Direct browser access could not retrieve the rendered site from this session. Keep SSO enabled. Consequently, rendered preview QA, live function checks, and preview Lighthouse cannot be claimed.
 - Vercel status on commit `663092d...` reports success for its protected branch preview; no GitHub Actions workflow runs were configured for the commit.
 - The assistant has a deterministic English/Arabic fallback clearly labeled as non-AI. No authorized Netlify gateway credential was verified; live AI responses are not claimed.
-- Return the committed candidate to the read-only MIRAH QA Inspector in a new Antigravity conversation for independent review. The current conversation could not invoke that agent mid-session. Do not allow concurrent project edits; an SSO or agent-startup requirement is a genuine blocker to record, not a reason to weaken access.
+- The MIRAH QA Inspector was asked to verify the exact code candidate in a new Antigravity conversation; Antigravity returned “User cancelled agent execution” after six seconds. No independent report is claimed. Do not allow concurrent project edits or weaken SSO.
 
 ## Release and rollback plan
 
@@ -63,3 +63,5 @@
 ## Recommendation and blockers
 
 **Recommendation: hold production release.** Local code and responsive checks pass, but current preview access, external email receipt/Reply-To, Resend sender verification/key scope, independent inspector review, and founder direction for the Vercel-to-Netlify domain cutover remain open. No deployment, DNS or paid-service change should be made until those gates are satisfied.
+
+**Elapsed time:** The task start timestamp was not recorded in the preserved checkpoint, so exact end-to-end elapsed time cannot be reconstructed without guessing. The local desktop Lighthouse run is timestamped 2026-12-02 13:33 UTC; later preview and documentation updates followed it.
