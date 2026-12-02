@@ -41,6 +41,8 @@ function cleanText(value, max) {
 function trustedHost(host) {
   return host === "mirahdigital.com" ||
     host === "www.mirahdigital.com" ||
+    host === "mirah-digital.netlify.app" ||
+    /^(?:deploy-preview-\d+|[a-z0-9-]+)--mirah-digital\.netlify\.app$/i.test(host) ||
     host === "localhost" ||
     host === "127.0.0.1" ||
     /^mirah-digital(?:-[a-z0-9-]+)?\.vercel\.app$/i.test(host);
