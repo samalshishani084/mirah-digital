@@ -2,7 +2,7 @@
 
 ## What the website does
 
-The main website posts the project enquiry to `/api/contact`, which `netlify.toml` routes to the Netlify Function at `netlify/functions/contact.js`. The endpoint validates the request, applies basic abuse controls, and sends the message through Resend to:
+The main website posts the project enquiry to `/api/contact`, served by the Netlify Function at `netlify/functions/contact.js`. The endpoint validates the request, applies abuse controls, and sends the message through Resend to:
 
 `info@mirahdigital.com` (or the optional `MIRAH_CONTACT_EMAIL` override)
 
@@ -19,7 +19,7 @@ The Netlify project `mirah-digital` needs these two variables for the contact fu
 | `RESEND_API_KEY` | Private Resend API key used by the server function | Functions |
 | `MIRAH_FROM_EMAIL` | Sender identity verified in Resend, e.g. a mailbox on the verified MIRAH domain | Functions |
 
-Set these for the Deploy Preview or branch-deploy context being tested. Confirm the sender/domain is verified in Resend before a live send test. The current code defaults the recipient to `info@mirahdigital.com`; set `MIRAH_CONTACT_EMAIL` only if a different company-controlled inbox is intended. Never put the API key in HTML, JavaScript, GitHub, or a public issue. Production secrets and deploys are outside this preview task.
+Set these for the `production`, `deploy-preview`, and relevant `branch-deploy` contexts with Functions scope. Mark `RESEND_API_KEY` as a Netlify secret. Confirm the sender/domain is verified in Resend before a live send test. The code defaults the recipient to `info@mirahdigital.com`; set `MIRAH_CONTACT_EMAIL` only if a different company-controlled inbox is intended. Never put the API key in HTML, JavaScript, GitHub, or a public issue.
 
 ## Resend sender requirement
 
@@ -27,8 +27,8 @@ Set these for the Deploy Preview or branch-deploy context being tested. Confirm 
 2. Verify `mirahdigital.com` (or the intended sending subdomain) in Resend and publish the DNS records Resend provides.
 3. Create an API key with permission to send email.
 4. Verify `info@mirahdigital.com` (or its sending domain) in Resend, then use `info@mirahdigital.com` as `MIRAH_FROM_EMAIL`.
-5. Add both environment variables to the Netlify project `mirah-digital` with the Functions scope and the correct preview context.
-6. Redeploy the Deploy Preview or branch deploy after the variables are added.
+5. Add both environment variables to the Netlify project `mirah-digital` with the Functions scope and the required deploy contexts. Mark `RESEND_API_KEY` as a secret.
+6. Redeploy after changing the variables.
 
 Do not use a made-up sender address: Resend must recognize it as a verified sender.
 
@@ -38,7 +38,7 @@ Do not use a made-up sender address: Resend must recognize it as a verified send
 - Missing environment variables return HTTP 503; the form must show an error, never a false success.
 - Invalid fields return HTTP 400.
 - Wrong-origin requests return HTTP 403.
-- When `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` are configured, the API uses a shared 10-minute rate limit across serverless instances. If either variable is absent, it falls back to a best-effort in-memory limit, which is not shared across instances. Add the Upstash variables or equivalent edge/WAF protection before relying on distributed abuse controls in production.
+- Netlify applies a shared per-IP function limit of four contact submissions per 120 seconds. The handler also keeps a hashed, best-effort per-instance limit for local runs. This uses the existing Netlify infrastructure and requires no paid add-on or external rate-limit store.
 - The API does not log the message body or the API key.
 
 ## Privacy and operations

@@ -1,0 +1,30 @@
+"use strict";
+
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const test = require("node:test");
+
+test("responsive browser screenshots cover the homepage and six portfolio concepts", () => {
+  const artifacts = path.join(__dirname, "..", "qa-artifacts");
+  const heights = { 360: 800, 390: 844, 768: 1024, 1024: 900, 1440: 1000, 1920: 1080 };
+  const pageWidths = {
+    home: Object.keys(heights),
+    "m5-unleashed": ["360", "1440"],
+    "precision-auto-care": ["360", "1440"],
+    "luma-family-clinic": ["360", "1440"],
+    "sorella-table": ["360", "1440"],
+    "autofix-pro": Object.keys(heights),
+    synapto: Object.keys(heights)
+  };
+
+  for (const [page, widths] of Object.entries(pageWidths)) {
+    for (const width of widths) {
+      const file = path.join(artifacts, `${page}-${width}.png`);
+      const png = fs.readFileSync(file);
+      assert.equal(png.subarray(0, 8).toString("hex"), "89504e470d0a1a0a", `Invalid PNG: ${file}`);
+      assert.equal(png.readUInt32BE(16), Number(width), `Wrong screenshot width: ${file}`);
+      assert.equal(png.readUInt32BE(20), heights[width], `Wrong screenshot height: ${file}`);
+    }
+  }
+});

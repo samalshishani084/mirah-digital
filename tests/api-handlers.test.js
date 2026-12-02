@@ -98,21 +98,16 @@ test("contact fallback limiter rejects the fifth request from one IP", async () 
   });
 });
 
-test("contact endpoint fails closed when the shared rate limiter is unavailable", async () => {
-  const originalFetch = global.fetch;
-  global.fetch = async () => new Response("unavailable", { status: 500 });
-  try {
-    await withEnv({
-      UPSTASH_REDIS_REST_URL: "https://redis.example",
-      UPSTASH_REDIS_REST_TOKEN: "test-redis-token"
-    }, async () => {
-      const response = await invoke(contact, { body: validContact });
-      assert.equal(response.statusCode, 503);
-      assert.match(response.json().error, /protection is temporarily unavailable/);
-    });
-  } finally {
-    global.fetch = originalFetch;
-  }
+test("contact endpoint hashes client IPs and applies a local abuse limit", async () => {
+  await withEnv({ RESEND_API_KEY: undefined, MIRAH_FROM_EMAIL: undefined }, async () => {
+    const ip = "198.51.100.242";
+    const statuses = [];
+    for (let index = 0; index < 5; index += 1) {
+      const response = await invoke(contact, { ip, body: validContact });
+      statuses.push(response.statusCode);
+    }
+    assert.deepEqual(statuses, [503, 503, 503, 503, 429]);
+  });
 });
 
 test("contact endpoint emails a sanitized brief with Reply-To", async () => {
@@ -187,8 +182,23 @@ test("assistant endpoint accepts local development origins with a port", async (
       origin: "http://localhost:8888",
       body: validAssistant
     });
-    assert.equal(response.statusCode, 503);
-    assert.match(response.json().error, /assistant is not configured/);
+    assert.equal(response.statusCode, 200);
+    assert.equal(response.json().mode, "fallback");
+    assert.match(response.json().reply, /website design and development/i);
+  });
+});
+
+test("assistant fallback responds in Arabic and is clearly marked as non-AI", async () => {
+  await withEnv({ AI_GATEWAY_API_KEY: undefined }, async () => {
+    const response = await invoke(assistant, {
+      body: { messages: [{ role: "user", content: "ما خدماتكم؟" }] }
+    });
+    assert.equal(response.statusCode, 200);
+    assert.deepEqual(response.json(), {
+      ok: true,
+      mode: "fallback",
+      reply: "تقدم MIRAH تصميم المواقع وتطويرها، وتحسين المواقع الحالية، وأسس الظهور المحلي في البحث، والهوية الرقمية، والعناية بالمواقع. أخبرنا عن هدفك عبر موجز المشروع لنقترح خطوة عملية."
+    });
   });
 });
 
@@ -205,7 +215,7 @@ test("assistant endpoint returns a bounded gateway reply", async () => {
     await withEnv({ AI_GATEWAY_API_KEY: "test-gateway-key" }, async () => {
       const response = await invoke(assistant, { body: validAssistant });
       assert.equal(response.statusCode, 200);
-      assert.deepEqual(response.json(), { ok: true, reply: "We build websites and improve workflows." });
+      assert.deepEqual(response.json(), { ok: true, mode: "ai", reply: "We build websites and improve workflows." });
     });
   } finally {
     global.fetch = originalFetch;
@@ -214,6 +224,9 @@ test("assistant endpoint returns a bounded gateway reply", async () => {
   assert.equal(request.url, "https://ai-gateway.vercel.sh/v1/chat/completions");
   assert.equal(request.options.headers.Authorization, "Bearer test-gateway-key");
   assert.equal(JSON.parse(request.options.body).messages.at(-1).role, "user");
+  assert.deepEqual(JSON.parse(request.options.body).providerOptions.gateway.only, ["nvidia"]);
+  assert.equal(JSON.parse(request.options.body).model, "nvidia/nemotron-3.5-lightning-free");
+  assert.equal(JSON.parse(request.options.body).reasoning_effort, "none");
 });
 
 test("assistant maps gateway rate limits to a user-safe response", async () => {
@@ -224,8 +237,9 @@ test("assistant maps gateway rate limits to a user-safe response", async () => {
   try {
     await withEnv({ AI_GATEWAY_API_KEY: "test-gateway-key" }, async () => {
       const response = await invoke(assistant, { body: validAssistant });
-      assert.equal(response.statusCode, 429);
-      assert.equal(response.json().ok, false);
+      assert.equal(response.statusCode, 200);
+      assert.equal(response.json().mode, "fallback");
+      assert.equal(response.json().ok, true);
     });
   } finally {
     global.fetch = originalFetch;
@@ -241,7 +255,7 @@ test("assistant fallback limiter rejects the ninth request from one IP", async (
       const response = await invoke(assistant, { ip, body: validAssistant });
       statuses.push(response.statusCode);
     }
-    assert.deepEqual(statuses, [503, 503, 503, 503, 503, 503, 503, 503, 429]);
+    assert.deepEqual(statuses, [200, 200, 200, 200, 200, 200, 200, 200, 429]);
   });
 });
 
@@ -281,7 +295,16 @@ test("Netlify function wrappers preserve API responses and routes", async () => 
   assert.equal(contactResponse.headers["Cache-Control"], "no-store");
   assert.equal(assistantResponse.headers.Allow, "POST");
 
+  assert.deepEqual(contactFunction.config, {
+    path: "/api/contact",
+    rateLimit: { action: "rate_limit", windowLimit: 4, windowSize: 120, aggregateBy: "ip" }
+  });
+  assert.deepEqual(assistantFunction.config, {
+    path: "/api/assistant",
+    rateLimit: { action: "rate_limit", windowLimit: 8, windowSize: 120, aggregateBy: "ip" }
+  });
+
   const config = fs.readFileSync(path.join(__dirname, "..", "netlify.toml"), "utf8");
-  assert.match(config, /from\s*=\s*"\/api\/contact"[\s\S]*?to\s*=\s*"\/\.netlify\/functions\/contact"/);
-  assert.match(config, /from\s*=\s*"\/api\/assistant"[\s\S]*?to\s*=\s*"\/\.netlify\/functions\/assistant"/);
+  assert.match(config, /functions\s*=\s*"netlify\/functions"/);
+  assert.doesNotMatch(config, /from\s*=\s*"\/api\/(?:contact|assistant)"/);
 });

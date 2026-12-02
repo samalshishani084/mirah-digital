@@ -1,13 +1,3 @@
 [build]
   publish = "."
   functions = "netlify/functions"
-[[redirects]]
-  from = "/api/contact"
-  to = "/.netlify/functions/contact"
-  status = 200
-  force = true
-[[redirects]]
-  from = "/api/assistant"
-  to = "/.netlify/functions/assistant"
-  status = 200
-  force = true

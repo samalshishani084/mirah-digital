@@ -24,6 +24,27 @@ const SYSTEM_PROMPT = [
   "Keep replies to approximately 2-5 short sentences."
 ].join(" ");
 
+function fallbackReply(question) {
+  const text = String(question || "").toLowerCase();
+  const arabic = /[\u0600-\u06ff]/.test(text);
+  if (arabic) {
+    if (/سعر|أسعار|تكلفة|ميزانية|كم\s+(?:السعر|التكلفة|يكلف)/.test(text)) return "تختلف التكلفة بحسب نطاق المشروع والأهداف المطلوبة. أرسل موجز المشروع من النموذج وسنراجع احتياجاتك قبل اقتراح الخطوة المناسبة. يمكنك أيضًا التواصل عبر info@mirahdigital.com أو ‎+1 (973) 370-4413.";
+    if (/ذكاء|اصطناعي|أتمتة|سير العمل/.test(text)) return "تساعد MIRAH الشركات على تحديد فرص عملية لاستخدام الذكاء الاصطناعي وتحسين سير العمل، مثل تنظيم الاستفسارات وتقليل المهام المتكررة. نبدأ بفهم العملية الحالية ثم نوصي بخطوة مناسبة؛ لا نفترض أن الحل مطلوب قبل مراجعة احتياجك.";
+    if (/موقع|ويب|تصميم|خدم|seo|محلي|تحسين|هوية|علامة/.test(text)) return "تقدم MIRAH تصميم المواقع وتطويرها، وتحسين المواقع الحالية، وأسس الظهور المحلي في البحث، والهوية الرقمية، والعناية بالمواقع. أخبرنا عن هدفك عبر موجز المشروع لنقترح خطوة عملية.";
+    if (/تواصل|ابدأ|مشروع|بريد|هاتف/.test(text)) return "يمكنك بدء موجز المشروع من قسم التواصل في الصفحة، أو مراسلتنا على info@mirahdigital.com أو الاتصال على ‎+1 (973) 370-4413. لن يُرسل الموجز حتى تضغط زر الإرسال وتؤكد الطلب.";
+    return "أستطيع تقديم إرشاد أولي حول المواقع، والظهور المحلي، والهوية الرقمية، وأتمتة سير العمل. شاركني هدفك التجاري باختصار، أو أرسل موجز المشروع إلى MIRAH لمراجعته.";
+  }
+  if (/price|pricing|cost|budget|quote|how much/.test(text)) return "Project cost depends on the scope and goals. Share a project brief and MIRAH will review your needs before recommending a suitable next step. You can also email info@mirahdigital.com or call +1 (973) 370-4413.";
+  if (/ai|artificial intelligence|automation|workflow/.test(text)) return "MIRAH helps businesses identify practical ways to use AI and improve workflows, such as organizing enquiries or reducing repetitive administration. We start by understanding the current process and recommend a next step only after reviewing your needs.";
+  if (/website|web design|seo|search|brand|identity|service/.test(text)) return "MIRAH offers website design and development, improvements to existing websites, local SEO foundations, brand and digital identity, and website care. Tell us your goal in the project brief and we can suggest a practical next step.";
+  if (/contact|start|project|email|phone/.test(text)) return "Start with the project brief in the contact section, or email info@mirahdigital.com or call +1 (973) 370-4413. Your brief is only sent after you review and confirm it.";
+  return "I can share initial guidance about websites, local search, digital identity, and workflow automation. Tell me a little about your business goal, or send a project brief for MIRAH to review.";
+}
+
+function sendFallback(res, question) {
+  return sendJson(res, 200, { ok: true, mode: "fallback", reply: fallbackReply(question) });
+}
+
 function sendJson(res, status, payload) {
   res.statusCode = status;
   res.setHeader("Content-Type", "application/json; charset=utf-8");
@@ -129,7 +150,7 @@ module.exports = async function handler(req, res) {
 
   const apiKey = process.env.AI_GATEWAY_API_KEY;
   if (!apiKey) {
-    return sendJson(res, 503, { ok: false, error: "The assistant is not configured yet. Please email info@mirahdigital.com." });
+    return sendFallback(res, messages[messages.length - 1].content);
   }
 
   try {
@@ -142,8 +163,10 @@ module.exports = async function handler(req, res) {
       },
       body: JSON.stringify({
         model: MODEL,
+        providerOptions: { gateway: { only: ["nvidia"] } },
         messages: [{ role: "system", content: SYSTEM_PROMPT }, ...messages],
-        max_tokens: 1200,
+        max_tokens: 700,
+        reasoning_effort: "none",
         temperature: 0.35,
         stream: false
       })
@@ -164,21 +187,13 @@ module.exports = async function handler(req, res) {
         gatewayError = { code: "non_json_error", message: "Gateway returned a non-JSON error body." };
       }
 
-      // Diagnostic metadata only: never log the API key, request headers, prompts, or visitor messages.
+      // Diagnostic metadata only: never log credentials, provider messages, or visitor content.
       console.error("[MIRAH_ASSISTANT_GATEWAY_ERROR]", JSON.stringify({
         status: gatewayResponse.status,
         requestId: cleanText(gatewayResponse.headers.get("x-request-id") || gatewayResponse.headers.get("x-vercel-id") || "", 120),
-        code: gatewayError.code,
-        message: gatewayError.message.replace(/(bearer\\s+)[^\\s]+/ig, "$1[redacted]").replace(/(key|token)[=: ]+[^\\s,;]+/ig, "$1=[redacted]")
+        code: gatewayError.code
       }));
-
-      if (gatewayResponse.status === 429) {
-        return sendJson(res, 429, { ok: false, error: "The assistant is busy right now. Please try again shortly." });
-      }
-      if (gatewayResponse.status === 401 || gatewayResponse.status === 403) {
-        return sendJson(res, 503, { ok: false, error: "The assistant connection needs attention. Please contact MIRAH directly." });
-      }
-      return sendJson(res, 502, { ok: false, error: "The assistant could not respond right now. Please try again." });
+      return sendFallback(res, messages[messages.length - 1].content);
     }
 
     let data = {};
@@ -204,10 +219,10 @@ module.exports = async function handler(req, res) {
           promptTokens: Number(data.usage.prompt_tokens || 0)
         } : null
       }));
-      return sendJson(res, 502, { ok: false, error: "The free AI model did not return text. Please try again later." });
+      return sendFallback(res, messages[messages.length - 1].content);
     }
-    return sendJson(res, 200, { ok: true, reply });
+    return sendJson(res, 200, { ok: true, mode: "ai", reply });
   } catch (_) {
-    return sendJson(res, 502, { ok: false, error: "The assistant is temporarily unavailable. Please try again." });
+    return sendFallback(res, messages[messages.length - 1].content);
   }
 };

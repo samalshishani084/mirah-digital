@@ -6,7 +6,7 @@
 - `samples/automotive/precision-auto-care/index.html` — repair and maintenance concept.
 
 ## Deployment
-The project remains a simple static HTML site deployed on Netlify. `netlify.toml` publishes the root directly and routes `/api/contact` and `/api/assistant` to Netlify Functions; no framework or build step is required. Use a Deploy Preview or branch deploy for review. Production release still requires explicit owner approval.
+The project is a static HTML site deployed on Netlify. `netlify.toml` publishes the root directly; each Netlify Function declares its public API path and per-IP edge rate limit in its function configuration. No framework or build step is required.
 
 ## Tests
 Run the API and Netlify routing checks with Node's built-in test runner: `node --test`. No package installation is required.
@@ -16,9 +16,9 @@ Run the API and Netlify routing checks with Node's built-in test runner: `node -
 - MIRAH is positioned as an independent digital studio serving businesses across the United States.
 - The website is a marketing prototype; portfolio entries are explicitly labeled fictional demonstration concepts.
 - The contact form posts enquiries to `/api/contact` and uses Resend for email delivery to `info@mirahdigital.com` by default. Delivery requires `RESEND_API_KEY` and a verified sender in `MIRAH_FROM_EMAIL`, available to Netlify Functions. It does not create a CRM record.
-- The AI assistant is a preview feature that requires `AI_GATEWAY_API_KEY`; the site does not provide booking, payment, or authenticated client-dashboard flows.
+- The assistant uses only the fixed NVIDIA free model through the server-side gateway when that credential is configured. Provider routing is hard-pinned to NVIDIA with no paid fallback. When it cannot connect, the site returns clearly labeled non-AI guidance.
 - Do not publish privacy, security, performance, client, or service-delivery claims until they have been verified and approved.
-- Production deployment requires a separate explicit approval. Work on the feature branch does not authorize a production release.
+- Production releases are gated on the documented automated, security, visual, and live-service checks. No DNS change, hosting migration, or paid service is part of this project.
 
 ## Internal delivery standard
 - The mandatory project workflow, approval gates, asset integrity rules, visual quality criteria, QA evidence requirements, and definition of done are documented in [MIRAH Delivery Standard](docs/MIRAH_DELIVERY_STANDARD.md).

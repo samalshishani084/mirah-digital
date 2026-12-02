@@ -1,48 +1,82 @@
-# MIRAH Digital — Project Brief QA & Release Notes
+# MIRAH Digital — Release QA Evidence
 
-## Scope
-This change preserves the static HTML/CSS/JavaScript site and deploys its API through Netlify Functions. It adds a modular project brief experience, service-specific prompts, review summary, server-side validation, and routes lead notifications to the company inbox.
+**Status:** Release candidate validated locally; production release gates remain open.
 
-## Netlify preview and release status
-- Branch: feat/premium-evolution-project-brief
-- Target: main
-- Preview deploy `6b0fc19d25ca281439270895` is ready at https://premium-evolution-preview--mirah-digital.netlify.app/ (Netlify branch-deploy context; two Functions deployed).
-- The Netlify project requires team SSO for non-production deploys. The preview loaded in the authenticated browser session.
-- The owner authorized a production publish for this release on 2026-12-02 once all release checks pass. Production is still on deploy `6b0e6c2ab1ddc1c3fea211bb`; no domain or production setting has changed.
+**Date:** 2026-12-02
 
-## Environment variables
-Required:
-- RESEND_API_KEY
-- MIRAH_FROM_EMAIL (a verified sender/domain in Resend)
-- AI_GATEWAY_API_KEY (only if the assistant is to be enabled in the preview)
+**Branch:** `feat/premium-evolution-project-brief`
+**Rollback baseline:** Netlify production deploy `6b0e6c2ab1ddc1c3fea211bb`
 
-Optional:
-- MIRAH_CONTACT_EMAIL (defaults to info@mirahdigital.com)
-- UPSTASH_REDIS_REST_URL and UPSTASH_REDIS_REST_TOKEN (recommended for shared rate limiting across serverless instances; when configured, the API fails closed if the shared limiter is unavailable)
+## Candidate changes
 
-Set these in the Netlify project's environment settings with the Functions scope. Configure the relevant `deploy-preview` or branch context; do not copy preview-only secrets into Production as part of this work.
+- Updated the approved MIRAH Digital slogan and company contact information.
+- Clearly labeled all six website portfolio entries as fictional concepts.
+- Rebuilt the AutoFix Pro and Synapto concept pages as distinct responsive experiences.
+- Added bilingual deterministic assistant guidance that is labeled as non-AI when the gateway is unavailable.
+- Pinned the optional gateway model to NVIDIA's free model and provider; paid provider fallback is disabled.
+- Added Netlify Functions per-IP limits (4 contact requests and 8 assistant requests per 120 seconds), request validation, sanitization, anti-honeypot behavior, and security headers.
+- Removed the optional Upstash dependency; no paid service was added.
 
-The connected Netlify site currently has `RESEND_API_KEY` and `MIRAH_FROM_EMAIL` configured. `RESEND_API_KEY` is currently not marked secret in Netlify environment metadata. `AI_GATEWAY_API_KEY` is absent, so the assistant returns its safe configuration fallback on Netlify. No real email or AI request was sent by these checks.
+## Secrets and email
 
-## Important delivery caveat
-The API currently uses a process-local in-memory rate limiter. This is best-effort only in serverless deployments because instances do not share memory. Before treating it as robust production protection, configure a shared rate-limit store (for example Upstash Redis) or an equivalent edge/WAF rate limit. No paid service has been added or enabled by this change.
+- Netlify environment metadata now reports `RESEND_API_KEY` as **secret**. The credential value was not read or printed. It remains scoped to the reported `builds`, `functions`, and `runtime` contexts; it is not returned by metadata.
+- A filename-only repository scan found no Resend, OpenAI-style, or Vercel credential patterns in tracked source. No credential values are documented here.
+- `MIRAH_FROM_EMAIL` is present in Netlify metadata, but its value and Resend sender verification were not exposed by the connected tools.
+- A real controlled enquiry has **not yet** been submitted. Inbox delivery and its `Reply-To` header therefore remain unverified.
+- Automated handler tests confirm validation, sanitation, honeypot suppression, provider error behavior, and the intended `Reply-To` value.
+
+## Assistant
+
+- Netlify does not expose the existing Vercel AI Gateway credential value to this workspace, so it was not copied or rotated.
+- Vercel's free NVIDIA model was tested directly in English and Arabic at reported cost $0. These tests do not establish that the website is connected to the model.
+- The website currently uses its explicit English/Arabic non-AI fallback when no usable gateway credential is present. No paid model or automatic paid fallback is configured.
 
 ## Automated checks
-- [x] `node --test` — 15 API, abuse-control, email-sanitization, assistant-gateway, Netlify-route, and project-brief source checks passed.
-- [x] `node --check` — API handlers, Netlify function adapters, and project-brief script parse successfully.
-- [x] `git diff --check` — no whitespace errors.
-- [x] Netlify preview deploy — ready; both Functions are present and the API routes respond.
 
-## Manual acceptance checklist
-- [x] Confirm the Netlify branch deploy is ready; project configuration requires team SSO for non-production deploys.
-- [x] Confirm all six service types and the exploratory option render their matching prompts.
-- [x] Confirm required-field validation in the browser and API handler tests.
-- [x] Confirm malformed URLs are rejected client-side.
-- [x] Automated handler checks confirm rejection of invalid email, oversized body, unsupported service and invalid origin.
-- [x] Automated honeypot test confirms that no email request is made for a filled honeypot.
-- [ ] Confirm a controlled test enquiry reaches `info@mirahdigital.com` and Reply-To is correct. No real email was sent; live delivery remains unverified.
-- [x] Confirm loading, success and failure messages use the form's `role="status"` / `aria-live="polite"` region (source assertion and review).
-- [x] Confirm basic keyboard traversal from name to work email; a full assistive-technology review was not performed.
-- [ ] Confirm mobile layout in a narrow browser viewport.
-- [ ] Confirm the `RESEND_API_KEY` secret flag is corrected; Netlify metadata currently reports it as non-secret.
-- [ ] Complete the two remaining release gates above before publishing to Production.
+- `node --test`: **20 passed, 0 failed**.
+- `node --check`: API handlers, Netlify wrappers, and browser visual-audit script passed.
+- `git diff --check`: passed; Git emitted only expected LF-to-CRLF working-copy notices for edited HTML/tests.
+- Portfolio/source checks cover all six concept routes, canonical/index metadata, sitemap entries, fictional disclaimers, keyboard navigation, reduced motion, API route configuration, and security headers.
+
+## Responsive and visual review
+
+The headless Edge audit saved 26 screenshots in `qa-artifacts/`:
+
+- Homepage: 360, 390, 768, 1024, 1440, and 1920px.
+- AutoFix Pro and Synapto: all six widths above.
+- M5 Unleashed, Precision Auto Care, Luma Family Clinic, and Sorella Table: 360px and 1440px.
+
+All captured screenshots have the requested pixel dimensions. The browser audit measured `documentElement.scrollWidth` and `body.scrollWidth` against the usable viewport (`clientWidth`); no horizontal overflow was found. Manual image review covered all six concepts on mobile and desktop. AutoFix Pro retains its black/orange automotive direction; Synapto retains its blue/violet technology identity. Concept pages do not claim real services or customer results.
+
+Repeatable command (requires the local site at port 8787 and Edge):
+
+```sh
+node tests/browser-visual-audit.mjs
+```
+
+## Lighthouse measurements
+
+Measured against the local static candidate with Lighthouse CLI 13.6.0. Category scores are 0–100:
+
+| Profile | Performance | Accessibility | Best Practices | SEO |
+| --- | ---: | ---: | ---: | ---: |
+| Mobile homepage | 79 | 97 | 96 | 100 |
+| Desktop homepage | 97 | 97 | 96 | 100 |
+
+The mobile Performance target (90+) is **not met locally**. The report attributes the gap primarily to a 630ms Total Blocking Time, 2.4s First Contentful Paint, 2.4s Largest Contentful Paint, and render-blocking requests. Netlify CDN compression/caching were not part of this local measurement. Re-measure the deployed preview before deciding whether another code change is required. Raw JSON reports are stored under `qa-artifacts/lighthouse-home-*.json`.
+
+## Deployment and release gates
+
+- Current production deploy observed through Netlify: `6b0e6c2ab1ddc1c3fea211bb` (ready).
+- Existing preview deploy `6b0fc19d25ca281439270895` is ready but predates these local changes and is not evidence for this candidate.
+- Existing PR #7 is on the feature branch; local changes still need a release commit and push.
+- Do not merge or publish until the following evidence is recorded:
+  1. Deploy the current candidate preview and verify the deployed commit and Functions.
+  2. Submit one controlled enquiry and confirm receipt at `info@mirahdigital.com`, including `Reply-To`.
+  3. Re-run Lighthouse on the deployed preview and address significant failures.
+  4. Check the preview's form, assistant fallback, links, and layouts.
+  5. Update and merge PR #7 after required checks pass.
+  6. Publish to Netlify production, then verify `https://mirahdigital.com` and the deployed commit.
+  7. Update MIRAH OS in Notion with final evidence, deployment ID, commit, limitations, and rollback instructions.
+
+Rollback target remains the previously published deploy `6b0e6c2ab1ddc1c3fea211bb`. Do not change DNS or hosting settings.

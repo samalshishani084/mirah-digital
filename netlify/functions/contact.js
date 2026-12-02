@@ -1,4 +1,8 @@
 const handler = require("../../api/contact.js");
+exports.config = {
+  path: "/api/contact",
+  rateLimit: { action: "rate_limit", windowLimit: 4, windowSize: 120, aggregateBy: "ip" }
+};
 exports.handler = async (event) => {
  const headers = Object.fromEntries(Object.entries(event.headers || {}).map(([k,v])=>[k.toLowerCase(),v]));
  const req = {method:event.httpMethod,headers,body:event.isBase64Encoded?Buffer.from(event.body||"","base64").toString("utf8"):event.body};
