@@ -137,6 +137,7 @@ test("contact endpoint emails a sanitized brief with Reply-To", async () => {
 
   assert.equal(request.url, "https://api.resend.com/emails");
   assert.equal(request.options.headers.Authorization, "Bearer test-resend-key");
+  assert.ok(request.options.signal instanceof AbortSignal, "Resend fetch should set a timeout signal");
   const message = JSON.parse(request.options.body);
   assert.deepEqual(message.to, [process.env.MIRAH_CONTACT_EMAIL || "info@mirahdigital.com"]);
   assert.equal(message.reply_to, "taylor@example.com");
@@ -227,6 +228,7 @@ test("assistant endpoint returns a bounded gateway reply", async () => {
 
   assert.equal(request.url, "https://ai-gateway.vercel.sh/v1/chat/completions");
   assert.equal(request.options.headers.Authorization, "Bearer test-gateway-key");
+  assert.ok(request.options.signal instanceof AbortSignal, "Gateway fetch should set a timeout signal");
   assert.equal(JSON.parse(request.options.body).messages.at(-1).role, "user");
   assert.deepEqual(JSON.parse(request.options.body).providerOptions.gateway.only, ["nvidia"]);
   assert.equal(JSON.parse(request.options.body).model, "nvidia/nemotron-3.5-lightning-free");
@@ -282,6 +284,7 @@ test("project brief markup exposes the configured services and script targets", 
   const ids = [...script.matchAll(/getElementById\(["']([^"']+)["']\)/g)].map((match) => match[1]);
   for (const id of ids) assert.ok(html.includes('id="' + id + '"'), "script target missing from HTML: " + id);
   assert.ok(script.includes('fetch("/api/contact"'));
+  assert.ok(script.includes("if(reviewScreen.hidden){reviewButton.click();return;}"), "Enter on step 1 should advance to step 2 review");
   assert.ok(script.includes("summary.textContent"), "review content should be inserted as text");
   assert.ok(html.includes('id="formStatus" role="status" aria-live="polite"'), "form feedback should be announced accessibly");
   for (const message of ["Sending your project brief securely", "Thank you — your project brief has been sent", "We couldn't send your brief"]) {

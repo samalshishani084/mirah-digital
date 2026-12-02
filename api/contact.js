@@ -194,6 +194,7 @@ module.exports = async function handler(req, res) {
         "Content-Type": "application/json",
         "Idempotency-Key": randomUUID()
       },
+      signal: AbortSignal.timeout(8000),
       body: JSON.stringify({
         from: from,
         to: [CONTACT_RECIPIENT],

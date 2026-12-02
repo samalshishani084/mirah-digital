@@ -62,7 +62,8 @@
   document.getElementById("editBrief").addEventListener("click",showQuestions);
   form.addEventListener("submit",async function(event){
     event.preventDefault();
-    if(reviewScreen.hidden||!validateBrief())return;
+    if(reviewScreen.hidden){reviewButton.click();return;}
+    if(!validateBrief())return;
     var buttonLabel=submit.innerHTML,raw=Object.fromEntries(new FormData(form).entries()),parts=[];
     if(raw.projectUrl)parts.push("Website / reference: "+raw.projectUrl);
     if(raw.projectGoal)parts.push("Project goals and service details: "+raw.projectGoal);

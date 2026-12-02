@@ -9,7 +9,7 @@ const root = path.join(__dirname, "..");
 
 function htmlFiles(directory) {
   return fs.readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
-    if (entry.name === ".git" || entry.name === "node_modules" || entry.name === "qa-artifacts") return [];
+    if (entry.name === ".git" || entry.name === "node_modules" || entry.name === "qa-artifacts" || entry.name === "dist") return [];
     const full = path.join(directory, entry.name);
     return entry.isDirectory() ? htmlFiles(full) : entry.name.endsWith(".html") ? [full] : [];
   });
@@ -143,4 +143,32 @@ test("assistant dialog closes on Escape, restores launcher focus, and is inert w
   assert.match(home, /id="assistantPanel"[^>]*aria-hidden="true"\s+inert/);
   assert.match(home, /assistantPanel\.inert=!open/);
   assert.match(home, /e\.key==='Escape'&&assistantPanel\.classList\.contains\('open'\)\)\{setAssistant\(false\);assistantLaunch\.focus\(\);\}/);
+});
+
+test("all public pages include the MIRAH favicon, focusable main landmark, and Twitter metadata", () => {
+  assert.ok(fs.existsSync(path.join(root, "assets/images/favicon.svg")), "assets/images/favicon.svg must exist");
+  for (const file of htmlFiles(root)) {
+    const relative = path.relative(root, file);
+    const html = fs.readFileSync(file, "utf8");
+    const ogTitle = html.match(/<meta\s+property="og:title"\s+content="([^"]+)"/i)?.[1];
+    const ogDescription = html.match(/<meta\s+property="og:description"\s+content="([^"]+)"/i)?.[1];
+    assert.ok(html.includes('<link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">'), `${relative} missing favicon link`);
+    assert.match(html, /<main\b[^>]*\bid="main"[^>]*\btabindex="-1"/i, `${relative} <main id="main"> must have tabindex="-1"`);
+    assert.match(html, /<meta\s+name="twitter:title"\s+content="[^"]+"/i, `${relative} missing twitter:title`);
+    assert.match(html, /<meta\s+name="twitter:description"\s+content="[^"]+"/i, `${relative} missing twitter:description`);
+    if (relative !== "index.html") {
+      assert.ok(ogTitle && html.includes(`<meta name="twitter:title" content="${ogTitle}">`), `${relative} twitter:title must match Open Graph`);
+      assert.ok(ogDescription && html.includes(`<meta name="twitter:description" content="${ogDescription}">`), `${relative} twitter:description must match Open Graph`);
+    }
+  }
+});
+
+test("Netlify build stages only public assets into dist", () => {
+  const config = fs.readFileSync(path.join(root, "netlify.toml"), "utf8");
+  assert.match(config, /command\s*=\s*"node scripts\/build-public\.mjs"/);
+  assert.match(config, /publish\s*=\s*"dist"/);
+  const script = fs.readFileSync(path.join(root, "scripts/build-public.mjs"), "utf8");
+  for (const dir of ["api", "docs", "tests", "qa-artifacts"]) {
+    assert.doesNotMatch(script, new RegExp(`["']${dir}["']`), `build-public.mjs must not copy ${dir}`);
+  }
 });

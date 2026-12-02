@@ -6,7 +6,7 @@
 .brief-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
 .brief-grid .field{min-width:0}
 .brief-form .field label span[aria-hidden="true"]{color:#8063df}
-.optional{font-weight:500;color:#8a91a3}
+.optional{font-weight:500;color:#5e667e}
 .service-questions{padding:15px;margin:2px 0 14px;border:1px solid #e9e5fa;background:linear-gradient(145deg,#fff,#faf8ff);border-radius:15px}
 .service-question-hint{font-size:11px;color:var(--muted);margin:0 0 12px}
 .service-questions .field:last-child{margin-bottom:0}
