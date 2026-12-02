@@ -86,7 +86,7 @@
 - Removed duplicate M5 image `loading` attributes and ensured decorative Synapto SVGs are hidden from assistive technology.
 - Added regression tests for function routes/rate-limit config/headers, assistant keyboard behavior, service metadata and skip links, duplicate HTML attributes, and SVG labeling.
 - Latest automated run: **31 passed, 0 failed** (`node --test`). `git diff --check` passed before the final source-only SVG correction; rerun before commit.
-- Headless Edge screenshot sweep covers 11 routes at 360, 390, 768, 1024, 1440, and 1920px. It reported matching viewport/content widths and exercised the mobile navigation and assistant focus/escape behavior. The final run is being refreshed for this candidate; the updated artifacts are in `qa-artifacts/`.
+- Headless Edge screenshot sweep completed for 11 routes at 360, 390, 768, 1024, 1440, and 1920px (66 captures). All reported content widths fit their viewports; mobile navigation open/close/focus return and assistant Escape/focus return passed. Refreshed artifacts are in `qa-artifacts/`.
 - Visual samples reviewed: homepage, AutoFix Pro, and Synapto at 390px. Their current images preserve MIRAH's approved colorful identity and the two concepts' distinct automotive and technology directions.
 
 ### Email, AI, deployment, and independent review status
@@ -94,7 +94,11 @@
 - No new email was sent. This task makes a controlled test conditional on approval for sending; the previous synthetic send was accepted by the old Vercel endpoint but no receipt was found. The request log now establishes that the failed Netlify preview submission stopped at routing before Resend. Actual inbox delivery and received `Reply-To` are still unverified.
 - No credential value was read or logged. Historical Netlify metadata reported `RESEND_API_KEY` as secret with broad scopes (`builds`, `functions`, `runtime`); this task did not rotate or alter it. The sender/domain verification state still requires authenticated Resend account evidence.
 - Live AI is not claimed. A no-key assistant request receives honest English/Arabic non-AI help; live preview gateway credentials/responses remain unverified.
-- A refreshed Netlify protected preview for this exact code candidate is pending deploy. Keep SSO enabled. No production deploy, PR merge, DNS edit, or hosting cutover was performed.
+- Netlify draft deploy `6b102ec7eb7999527a6a13d6` is ready at [the SSO-protected preview](https://6b102ec7eb7999527a6a13d6--mirah-digital.netlify.app/). The CLI uploaded 21 public files and two functions under `deploy-preview`; deploy metadata confirms `/api/contact` and `/api/assistant`, 4/8 requests per 120 seconds, per-IP aggregation, Node 24, and `state: ready`. The manual deploy has no `commit_ref`; it was built from source at commit `aacc332` and staged from the same checkout.
+- Founder-authenticated Chrome session confirmed the preview remained Private and loaded all 11 HTML routes with correct titles, canonical/OG URLs, exactly one main landmark, and no horizontal overflow. All four service pages also return Twitter metadata. The two API routes returned the expected JSON `405 Method not allowed` to safe GET checks, and Netlify observability confirms each invoked its corresponding function. No contact POST was sent.
+- Preview assistant returned **Basic guidance · not AI** to both English and Arabic test prompts. Live AI is not verified. Browser console had no errors.
+- The shell's unauthenticated HTTPS attempt was blocked by this execution environment; the preview itself was reviewed in the founder-authenticated Chrome session. SSO was not disabled or bypassed.
+- No production deploy, PR merge, DNS edit, or hosting cutover was performed. PR #7 remains open and draft.
 - Independent Antigravity QA returned a source-level conditional pass for ENG-002. MIRAH-ENG-003 changes must be returned to the Inspector after the final commit and preview are fixed; no new independent verdict is claimed yet.
 
 ### Release recommendation and remaining actions
@@ -103,4 +107,4 @@
 
 Rollback remains the existing Netlify deploy rollback to the previous published deploy. Do not change Vercel/DNS as part of this corrective task.
 
-**Elapsed execution:** approximately 20 minutes at the time of this update; the preserved checkpoint did not record a precise start time, so the overall elapsed time cannot be stated more precisely without guessing.
+**Elapsed execution:** approximately 36 minutes as of 2026-12-02 14:51 UTC. The preserved checkpoint did not record a precise start time, so end-to-end elapsed time is approximate.
