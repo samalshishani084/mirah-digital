@@ -84,6 +84,7 @@ test("service pages include a keyboard-accessible skip link and main landmark ta
     const html = fs.readFileSync(path.join(root, "services", route, "index.html"), "utf8");
     assert.match(html, /<a class="mirah-skip" href="#main">Skip to main content<\/a>/, route);
     assert.match(html, /<main class="wrap" id="main" tabindex="-1">/, route);
+    assert.ok(html.indexOf('<a class="mirah-skip"') < html.indexOf("<header"), `${route} skip link must precede the site header`);
   }
 });
 
@@ -91,7 +92,8 @@ test("all pages share mobile navigation targets and official MIRAH contact detai
   const stylesheet = fs.readFileSync(path.join(root, "assets/css/navigation-accessibility.css"), "utf8");
   assert.match(stylesheet, /min-height:\s*44px/);
   assert.match(stylesheet, /\.navlinks a[\s\S]*?min-height:\s*44px/);
-  assert.match(stylesheet, /background-color:\s*color-mix\(in srgb,\s*var\(--paper,\s*#fff\)\s*94%,\s*transparent\)/);
+  assert.match(stylesheet, /background-color:\s*var\(--paper,\s*var\(--bg,\s*#fff\)\)/);
+  assert.match(stylesheet, /background-color:\s*color-mix\(in srgb,\s*var\(--paper,\s*var\(--bg,\s*#fff\)\)\s*94%,\s*transparent\)/);
 
   for (const file of htmlFiles(root)) {
     const relative = path.relative(root, file);
@@ -105,7 +107,24 @@ test("all pages share mobile navigation targets and official MIRAH contact detai
 
 test("the homepage experience CTA is a real contact link", () => {
   const home = fs.readFileSync(path.join(root, "index.html"), "utf8");
+  const stylesheet = fs.readFileSync(path.join(root, "assets/css/navigation-accessibility.css"), "utf8");
   assert.match(home, /<a\b[^>]*id="expAction"[^>]*href="#contact"[^>]*>Explore the experience<\/a>/i);
+  assert.match(stylesheet, /\.exp-action\s*\{[^}]*color:\s*#fff/i, "experience CTA text must remain white against the brand color");
+  assert.match(stylesheet, /\.exp-action\s*\{[^}]*background:\s*var\(--violet,\s*#7046ed\)/i, "experience CTA needs a contrast-safe branded background");
+});
+
+test("assistant interactive controls meet the 44px touch target", () => {
+  const home = fs.readFileSync(path.join(root, "index.html"), "utf8");
+  assert.match(home, /\.assistant-close\s*\{[^}]*width:\s*44px[^}]*height:\s*44px[^}]*min-width:\s*44px[^}]*min-height:\s*44px/i);
+  assert.match(home, /\.assistant-quick button\s*\{[^}]*min-height:\s*44px/i);
+  assert.match(home, /\.assistant-form input\s*\{[^}]*min-height:\s*44px/i);
+  assert.match(home, /\.assistant-form button\s*\{[^}]*min-height:\s*44px/i);
+});
+
+test("AutoFix Pro concept disclaimer stays inside its request layout", () => {
+  const html = fs.readFileSync(path.join(root, "samples/automotive/autofix-pro/index.html"), "utf8");
+  assert.match(html, /<\/form>\s*<p class="disclaimer">AutoFix Pro is a fictional portfolio concept/i);
+  assert.match(html, /\.disclaimer\s*\{[^}]*grid-column:\s*1\s*\/\s*-1/i);
 });
 
 test("mobile navigation toggles are named and support Escape to close", () => {

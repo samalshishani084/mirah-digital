@@ -137,15 +137,20 @@ try {
           toggle.click();
           const opened=nav.classList.contains('open');
           const bg=getComputedStyle(nav).backgroundColor;
+          const parts=bg.replace(/[^0-9.]+/g,' ').trim().split(' ').filter(Boolean).map(Number);
+          const channels=parts.length>=3?parts.slice(0,3).map(value=>bg.startsWith('color(')?value*255:value):[];
+          const darkSurface=channels.length===3&&Math.max(...channels)<90;
+          const linkColor=getComputedStyle(nav.querySelector('a')).color;
           const short=[...nav.querySelectorAll('a')].filter(a=>a.getBoundingClientRect().height<43);
           document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}));
-          return {mode:'toggle',opened,background:bg,shortLinks:short.length,closed:!nav.classList.contains('open')&&toggle.getAttribute('aria-expanded')==='false',focusRestored:document.activeElement===toggle};
+          return {mode:'toggle',opened,background:bg,darkSurface,linkColor,shortLinks:short.length,closed:!nav.classList.contains('open')&&toggle.getAttribute('aria-expanded')==='false',focusRestored:document.activeElement===toggle};
         })()` ,
         returnByValue: true
       });
       const result = interaction.result?.value;
       const passed = result && !result.error && result.opened !== false && result.shortLinks === 0 &&
-        (result.mode === "wrapped-links" || (result.closed && result.focusRestored && /^(?:rgb\(|color\(srgb)/.test(result.background)));
+        (!['precision-auto-care', 'autofix-pro', 'synapto'].includes(item.name) || result.darkSurface) &&
+        (result.mode === "wrapped-links" || (result.closed && result.focusRestored && /^(?:rgba?\(|color\()/.test(result.background)));
       if (!passed) failures.push(`${item.name}-${item.width} navigation interaction ${JSON.stringify(result)}`);
     }
 
@@ -158,13 +163,14 @@ try {
           const initiallyInert=panel.inert;
           launch.click();
           const opened=panel.classList.contains('open')&&document.activeElement===document.getElementById('assistantInput')&&!panel.inert;
+          const targets=[document.getElementById('assistantClose'),...document.querySelectorAll('.assistant-quick button'),document.getElementById('assistantInput'),document.querySelector('.assistant-form button')].map(el=>{const r=el.getBoundingClientRect();return {width:r.width,height:r.height};});
           document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}));
-          return {initiallyInert,opened,closed:!panel.classList.contains('open')&&panel.inert,focusRestored:document.activeElement===launch};
+          return {initiallyInert,opened,closed:!panel.classList.contains('open')&&panel.inert,focusRestored:document.activeElement===launch,targets};
         })()` ,
         returnByValue: true
       });
       const result = assistant.result?.value;
-      if (!result || result.error || !result.initiallyInert || !result.opened || !result.closed || !result.focusRestored) {
+      if (!result || result.error || !result.initiallyInert || !result.opened || !result.closed || !result.focusRestored || result.targets.some(target=>target.width<44||target.height<44)) {
         failures.push(`home-360 assistant interaction ${JSON.stringify(result)}`);
       }
     }

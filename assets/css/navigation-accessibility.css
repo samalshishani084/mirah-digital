@@ -16,8 +16,8 @@
   .links,
   .mobile-nav,
   .mobile {
-    background-color: rgba(251, 251, 255, .94);
-    background-color: color-mix(in srgb, var(--paper, #fff) 94%, transparent);
+    background-color: var(--paper, var(--bg, #fff));
+    background-color: color-mix(in srgb, var(--paper, var(--bg, #fff)) 94%, transparent);
     -webkit-backdrop-filter: blur(14px);
     backdrop-filter: blur(14px);
   }
@@ -45,7 +45,8 @@
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  color: var(--violet);
+  background: var(--violet, #7046ed);
+  color: #fff;
   font-size: 12px;
   font-weight: 800;
 }
