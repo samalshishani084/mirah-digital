@@ -2,7 +2,7 @@
 
 ## What the website does
 
-The main website posts the project enquiry to `/api/contact`, served by the Netlify Function at `netlify/functions/contact.js`. The endpoint validates the request, applies abuse controls, and sends the message through Resend to:
+The main website posts the project enquiry to `/api/contact`, served by the Netlify Function at `netlify/functions/contact.mjs`. The endpoint validates the request, applies abuse controls, and sends the message through Resend to:
 
 `info@mirahdigital.com` (or the optional `MIRAH_CONTACT_EMAIL` override)
 

@@ -318,4 +318,31 @@ test("Netlify ESM functions expose routed paths, native rate limits, and defensi
   const config = fs.readFileSync(path.join(__dirname, "..", "netlify.toml"), "utf8");
   assert.match(config, /functions\s*=\s*"netlify\/functions"/);
   assert.doesNotMatch(config, /from\s*=\s*"\/api\/(?:contact|assistant)"/);
+
+  const contactPost = await contactFunction.default(new Request("https://deploy-preview-7--mirah-digital.netlify.app/api/contact", {
+    method: "POST",
+    headers: {
+      "content-type": "application/json",
+      origin: "https://deploy-preview-7--mirah-digital.netlify.app"
+    },
+    body: JSON.stringify({ ...validContact, website: "bot" })
+  }), { ip: "198.51.100.250" });
+  assert.equal(contactPost.status, 200);
+  assert.deepEqual(await contactPost.json(), { ok: true });
+
+  await withEnv({ AI_GATEWAY_API_KEY: undefined }, async () => {
+    const assistantPost = await assistantFunction.default(new Request("https://deploy-preview-7--mirah-digital.netlify.app/api/assistant", {
+      method: "POST",
+      headers: {
+        "content-type": "application/json",
+        origin: "https://deploy-preview-7--mirah-digital.netlify.app"
+      },
+      body: JSON.stringify(validAssistant)
+    }), { ip: "198.51.100.251" });
+    assert.equal(assistantPost.status, 200);
+    const payload = await assistantPost.json();
+    assert.equal(payload.ok, true);
+    assert.equal(payload.mode, "fallback");
+    assert.match(payload.reply, /website design and development/i);
+  });
 });

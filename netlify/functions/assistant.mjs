@@ -10,6 +10,7 @@ export const config = {
 
 export default async function assistant(request, context) {
   const headers = Object.fromEntries(request.headers.entries());
+  if (!headers.host) headers.host = new URL(request.url).host;
   const body = request.method === "GET" || request.method === "HEAD" ? undefined : await request.text();
   const req = { method: request.method, headers, body, socket: { remoteAddress: context.ip } };
   let result;
