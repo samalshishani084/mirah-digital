@@ -4,8 +4,8 @@
 **QA reference:** MIRAH-QA-PILOT-001
 **Date:** 2026-12-02
 **Candidate branch:** `feat/premium-evolution-project-brief`
-**Candidate base:** corrective changes are applied on top of `5bccfc5d030473a174c1bb79940949538fe90559`; the final candidate SHA is recorded in GitHub and MIRAH OS after push.
-**Status:** Corrective changes pass local automated and responsive checks. Fresh preview and independent inspector re-verification remain pending. Production release is **not ready**.
+**Pushed candidate:** `663092d00739f372f2f94676adb407345f1f44c2` on the existing branch, PR #7.
+**Status:** Corrective changes pass local automated and responsive checks. A fresh Netlify preview is ready, but SSO blocks rendered preview inspection and the independent inspector run was cancelled. Production release is **not ready**.
 
 ## Changes in this corrective pass
 
@@ -45,16 +45,18 @@
 ## Preview, auth, AI and independent QA
 
 - Existing Netlify deploy previews and the Vercel branch preview return an authentication challenge (Netlify HTTP 401 / Vercel SSO redirect) when accessed without an authenticated session. Keep SSO enabled. Consequently, rendered preview QA, live function checks, and preview Lighthouse cannot be claimed from this session.
-- A prior manual Netlify preview predates this corrective pass. A new deploy must be generated from the committed candidate and matched to its SHA. The preview should remain access-protected.
+- Fresh Netlify preview `6b10207c175ee1296b9bd0d7` is **ready** at [the protected preview URL](https://6b10207c175ee1296b9bd0d7--mirah-digital.netlify.app/), context `deploy-preview`. Deployment metadata lists `assistant` and `contact` functions. This CLI snapshot has no Git `commit_ref`; the staged 21 public files were SHA-256 compared with the clean checkout at `663092d...` with zero mismatches.
+- Team SSO is required for non-production previews. Direct browser access could not retrieve the rendered site from this session. Keep SSO enabled. Consequently, rendered preview QA, live function checks, and preview Lighthouse cannot be claimed.
+- Vercel status on commit `663092d...` reports success for its protected branch preview; no GitHub Actions workflow runs were configured for the commit.
 - The assistant has a deterministic English/Arabic fallback clearly labeled as non-AI. No authorized Netlify gateway credential was verified; live AI responses are not claimed.
 - Return the committed candidate to the read-only MIRAH QA Inspector in a new Antigravity conversation for independent review. The current conversation could not invoke that agent mid-session. Do not allow concurrent project edits; an SSO or agent-startup requirement is a genuine blocker to record, not a reason to weaken access.
 
 ## Release and rollback plan
 
-1. Commit and push the current corrective changes to the existing branch and PR #7; do not merge.
-2. Generate a fresh protected Netlify preview from exactly that commit. Authenticate through the approved SSO path, then verify all 11 routes, contact form validation/error states, assistant fallback, headers, and mobile/tablet/desktop behavior.
+1. The corrective commit was pushed to the existing branch and PR #7 remains open/draft; no merge was performed.
+2. A fresh SSO-protected Netlify preview is ready. Authenticate through the approved SSO path, then verify all 11 routes, contact form validation/error states, assistant fallback, headers, and mobile/tablet/desktop behavior.
 3. Resolve sender verification and function-only Resend key scope, then obtain authorization for one controlled E2E message. Confirm delivery and received Reply-To.
-4. Have MIRAH QA Inspector independently re-verify the candidate and update MIRAH OS with evidence and pending founder decision.
+4. The MIRAH QA Inspector was asked to re-verify the exact candidate in a new Antigravity conversation, but execution returned “User cancelled agent execution” after 6 seconds. No independent report is claimed; rerun the inspector before release.
 5. Founder decision required before DNS cutover or production change. Reconcile the intended hosting target first: public domain currently points to Vercel while MIRAH's operating baseline identifies Netlify as primary.
 6. Before any eventual cutover, record current DNS values and the ready Netlify candidate. Rollback plan: restore the recorded Vercel apex A records and `www` CNAME at the DNS provider if an approved cutover fails. This is a plan only; no DNS change has been executed.
 
