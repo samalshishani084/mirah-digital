@@ -146,8 +146,8 @@ module.exports = async function handler(req, res) {
   recent.push(now);
   recentSubmissions.set(ipKey, recent);
 
-  const apiKey = process.env.RESEND_API_KEY;
-  const from = process.env.MIRAH_FROM_EMAIL;
+  const apiKey = String(process.env.RESEND_API_KEY || "").trim();
+  const from = String(process.env.MIRAH_FROM_EMAIL || "").trim();
   if (!apiKey || !from) {
     return sendJson(res, 503, {
       ok: false,
@@ -186,6 +186,11 @@ module.exports = async function handler(req, res) {
     '</div>'
   ].join("");
 
+  const redactDiagnostic = (text) => clean(text, 240)
+    .replace(/Bearer\s+\S+/gi, "Bearer [redacted]")
+    .replace(/re_[A-Za-z0-9_]+/g, "[redacted-key]")
+    .replace(/[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+/g, "[redacted-email]");
+
   try {
     const providerResponse = await fetch("https://api.resend.com/emails", {
       method: "POST",
@@ -205,15 +210,52 @@ module.exports = async function handler(req, res) {
       })
     });
 
+    const requestId = clean(providerResponse.headers.get("x-request-id") || providerResponse.headers.get("cf-ray") || "", 120);
+
     if (!providerResponse.ok) {
+      let providerError = {};
+      try {
+        const errorBody = await providerResponse.clone().json();
+        if (errorBody && typeof errorBody === "object") {
+          providerError = {
+            name: clean(errorBody.name || "", 80),
+            code: clean(errorBody.code || errorBody.statusCode || "", 80),
+            message: redactDiagnostic(errorBody.message || "")
+          };
+        }
+      } catch (_) {
+        try {
+          providerError = { name: "non_json_error", message: redactDiagnostic(await providerResponse.clone().text()) };
+        } catch (_) {
+          providerError = { name: "unreadable_error", message: "Provider returned a non-JSON error body." };
+        }
+      }
+
+      // Diagnostic metadata only: never log credentials, sender/recipient addresses, or visitor content.
+      console.error("[MIRAH_CONTACT_RESEND_ERROR]", JSON.stringify({
+        status: providerResponse.status,
+        requestId,
+        name: providerError.name || "",
+        code: providerError.code || "",
+        message: providerError.message || ""
+      }));
+
       return sendJson(res, 502, {
         ok: false,
         error: "The email service could not accept your enquiry. Please try again."
       });
     }
 
+    console.info("[MIRAH_CONTACT_RESEND_OK]", JSON.stringify({
+      status: providerResponse.status,
+      requestId
+    }));
     return sendJson(res, 200, { ok: true });
-  } catch (_) {
+  } catch (error) {
+    console.error("[MIRAH_CONTACT_RESEND_EXCEPTION]", JSON.stringify({
+      name: clean(error && error.name || "Error", 80),
+      message: redactDiagnostic(error && error.message || "Unknown fetch error")
+    }));
     return sendJson(res, 502, {
       ok: false,
       error: "The email service is temporarily unavailable. Please try again."

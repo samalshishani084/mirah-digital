@@ -148,7 +148,14 @@ test("contact endpoint emails a sanitized brief with Reply-To", async () => {
 
 test("contact endpoint reports provider failures without false success", async () => {
   const originalFetch = global.fetch;
-  global.fetch = async () => new Response("provider error", { status: 500 });
+  const originalConsoleError = console.error;
+  const logged = [];
+  console.error = (...args) => logged.push(args.join(" "));
+  global.fetch = async () => new Response(JSON.stringify({
+    name: "validation_error",
+    statusCode: 403,
+    message: "The notifications@send.mirahdigital.com sender is not verified for re_secret123"
+  }), { status: 403, headers: { "x-request-id": "req_resend_123" } });
   try {
     await withEnv({
       RESEND_API_KEY: "test-resend-key",
@@ -162,7 +169,14 @@ test("contact endpoint reports provider failures without false success", async (
     });
   } finally {
     global.fetch = originalFetch;
+    console.error = originalConsoleError;
   }
+  assert.equal(logged.length, 1);
+  assert.match(logged[0], /\[MIRAH_CONTACT_RESEND_ERROR\]/);
+  assert.match(logged[0], /"status":403/);
+  assert.match(logged[0], /"requestId":"req_resend_123"/);
+  assert.match(logged[0], /"name":"validation_error"/);
+  assert.doesNotMatch(logged[0], /test-resend-key|re_secret123|taylor@example\.com|notifications@send\.mirahdigital\.com/);
 });
 
 test("assistant endpoint restricts methods, origins, and malformed messages", async () => {
