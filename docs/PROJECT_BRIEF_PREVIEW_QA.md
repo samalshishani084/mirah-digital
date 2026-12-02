@@ -1,85 +1,63 @@
-# MIRAH Digital — Release QA Evidence
+# MIRAH Digital — Engineering Corrective Action QA
 
-**Status:** Locally validated release candidate; preview, email receipt, merge, and production gates remain open.
-
+**Task:** MIRAH-ENG-002
+**QA reference:** MIRAH-QA-PILOT-001
 **Date:** 2026-12-02
+**Candidate branch:** `feat/premium-evolution-project-brief`
+**Candidate base:** corrective changes are applied on top of `5bccfc5d030473a174c1bb79940949538fe90559`; the final candidate SHA is recorded in GitHub and MIRAH OS after push.
+**Status:** Corrective changes pass local automated and responsive checks. Fresh preview and independent inspector re-verification remain pending. Production release is **not ready**.
 
-**Branch:** `feat/premium-evolution-project-brief`
-**Rollback baseline:** Netlify production deploy `6b0e6c2ab1ddc1c3fea211bb`
+## Changes in this corrective pass
 
-## Candidate changes
+- Converted the homepage “Explore the experience” control into a working contact anchor.
+- Added shared footer/navigation styles and aligned all 11 pages with the approved company email, phone, and slogan.
+- Added solid mobile menu surfaces, 44px minimum touch targets, accessible toggle labels, Escape-to-close, and focus restoration where applicable.
+- Added consistent footer links and explicit fictional-concept labels across the six portfolio pages while preserving the approved AutoFix Pro and Synapto visual directions.
+- Reconciled `sitemap.xml` with all 11 existing public HTML routes and aligned canonical/OG metadata.
+- Added release-integrity regression coverage and extended browser visual coverage to all 11 pages.
+- Added 24 service-page screenshots; refreshed all route screenshots at 360, 390, 768, 1024, 1440, and 1920px.
 
-- Updated the approved MIRAH Digital slogan and company contact information.
-- Clearly labeled all six website portfolio entries as fictional concepts.
-- Rebuilt the AutoFix Pro and Synapto concept pages as distinct responsive experiences.
-- Added bilingual deterministic assistant guidance that is labeled as non-AI when the gateway is unavailable.
-- Pinned the optional gateway model to NVIDIA's free model and provider; paid provider fallback is disabled.
-- Added Netlify Functions per-IP limits (4 contact requests and 8 assistant requests per 120 seconds), request validation, sanitization, anti-honeypot behavior, and security headers.
-- Extracted the M5 WebP hero/gallery images into shared static assets; the homepage HTML is now 71,288 bytes and the M5 showcase HTML is 18,634 bytes. The M5 hero loads eagerly with high fetch priority; offscreen gallery assets are lazy-loaded.
-- Aligned the homepage footer with the approved slogan and corrected the M5 concept link to the official `info@mirahdigital.com` inbox.
-- Improved measured low-contrast text colors and the wordmark's accessible name; homepage and M5 mobile audits report zero color-contrast failures.
-- Removed the optional Upstash dependency; no paid service was added.
+## Verification completed locally
 
-## Secrets and email
+- `node --test`: **27 passed, 0 failed**.
+- Headless Edge responsive audit: **66 screenshots** (11 pages × 6 widths); all routes returned HTTP 200, no horizontal overflow was detected, and mobile navigation open/close, solid background, focus return, and touch-size checks passed.
+- Visual review: homepage, website-design service, AutoFix Pro, and Synapto mobile captures were reviewed. Distinct approved portfolio identities remain intact.
+- Lighthouse CLI 13.6.0, current local desktop homepage: **Performance 92, Accessibility 97, Best Practices 96, SEO 100** (measured 2026-12-02 13:33 UTC). This is a local static-server measurement, not a Netlify preview score. The new mobile Lighthouse invocation did not produce a report; no current mobile Lighthouse score is claimed. Earlier pre-correction mobile metrics are historical only.
+- `git diff --check`: passed before documentation changes; rerun before commit.
+- Security header configuration and function validation/rate-limit behavior are covered by existing automated tests. Live preview headers/functions still require authenticated preview access.
 
-- Netlify environment metadata now reports `RESEND_API_KEY` as **secret**. The credential value was not read or printed. It remains scoped to the reported `builds`, `functions`, and `runtime` contexts; it is not returned by metadata.
-- A filename-only scan found no Resend, OpenAI-style, or Vercel credential patterns in the source tree. No credential values are documented here.
-- `MIRAH_FROM_EMAIL` is present in Netlify metadata, but its value and Resend sender verification were not exposed by the connected tools.
-- Exactly one synthetic controlled enquiry was submitted to the then-current production endpoint at `https://mirahdigital.com/api/contact`; it returned HTTP 200 with `accepted:true`. This endpoint was the old production deploy, not the release candidate.
-- A search of the connected `info@mirahdigital.com` Gmail account, including `in:anywhere`, found no matching enquiry. Inbox delivery and its `Reply-To` header remain **unverified**. Do not resend the test message.
-- Automated handler tests confirm validation, sanitation, honeypot suppression, provider error behavior, and the intended `Reply-To` value; these tests do not prove provider delivery.
+## Infrastructure reconciliation (read-only)
 
-## Assistant
+- Public `https://mirahdigital.com/` and `https://www.mirahdigital.com/` resolve to the Vercel production deployment. The apex returned HTTP 200 with `Server: Vercel`; `www` redirected to apex. DNS currently includes Vercel A records (`64.29.17.1`, `216.198.79.1`) and a Vercel `www` CNAME. No DNS changes were made.
+- Vercel project `mirah-digital` has the custom domains. Its observed production deployment is commit `bd872ea9ac6920e24e5c616a652ee69bab9e6b48` on `main`; a branch preview for candidate `5bccfc5...` is ready but SSO protected.
+- Existing Netlify site `mirah-digital` (site ID `5718174b-ef5a-493f-9f5e-ca6d911de876`) has ready production deploy `6b0e6c2ab1ddc1c3fea211bb`; `mirah-digital.netlify.app` serves Netlify. Netlify is not currently serving the public custom domain based on observed DNS and response headers.
+- Therefore there is no single already-approved release candidate serving the public domain. PR #7 is the existing draft PR; its pushed head was `5bccfc5...` before this corrective pass. Current local edits still need a commit, push, and fresh preview.
+- No production publish, merge, DNS edit, hosting change, or SSO protection change was made. Do not merge PR #7 or cut over DNS as part of this task.
 
-- Netlify does not expose the existing Vercel AI Gateway credential value to this workspace, so it was not copied or rotated.
-- Vercel's free NVIDIA model was tested directly in English and Arabic at reported cost $0. These tests do not establish that the website is connected to the model.
-- The website currently uses its explicit English/Arabic non-AI fallback when no usable gateway credential is present. No paid model or automatic paid fallback is configured.
+## Contact email and secrets
 
-## Automated checks
+- Function source uses `RESEND_API_KEY` and `MIRAH_FROM_EMAIL` server-side, defaults recipient to `info@mirahdigital.com`, sanitizes submitted data, and sets the provider `Reply-To` to the validated enquiry email. Automated tests verify the intended message and `Reply-To` values.
+- The one authorized synthetic test enquiry was already sent to the old Vercel production endpoint; it returned `accepted:true`, but a search of the controlled inbox did not find the receipt. **Do not send another test as part of this pass.** Actual delivery and received `Reply-To` remain unverified.
+- Netlify metadata marks `RESEND_API_KEY` secret, but it is scoped to `builds`, `functions`, and `runtime`. The secret value was not retrieved. Existing scope cannot be narrowed through the available metadata update; replacing it safely requires an authorized rotated credential. `MIRAH_FROM_EMAIL` exists, but its value and Resend sender/domain verification could not be established without approved credential/account access.
+- Public DNS TXT currently shows SPF `v=spf1 include:_spf.porkbun.com ~all` and DMARC `v=DMARC1; p=none;`. No Resend DKIM record was established by the read-only query. This is not proof of sender verification.
+- Send a new controlled end-to-end enquiry only after the sender/domain and secret scope are resolved, and only with explicit renewed authorization. Confirm the inbox receipt and its Reply-To header before release.
 
-- `node --test`: **22 passed, 0 failed**.
-- `node --check`: API handlers, Netlify wrappers, and browser visual-audit script passed.
-- `git diff --check`: passed after the current source and QA updates.
-- Portfolio/source checks cover all six concept routes, canonical/index metadata, sitemap entries, fictional disclaimers, internal route and anchor links, keyboard navigation, reduced motion, API route configuration, and security headers.
+## Preview, auth, AI and independent QA
 
-## Responsive and visual review
+- Existing Netlify deploy previews and the Vercel branch preview return an authentication challenge (Netlify HTTP 401 / Vercel SSO redirect) when accessed without an authenticated session. Keep SSO enabled. Consequently, rendered preview QA, live function checks, and preview Lighthouse cannot be claimed from this session.
+- A prior manual Netlify preview predates this corrective pass. A new deploy must be generated from the committed candidate and matched to its SHA. The preview should remain access-protected.
+- The assistant has a deterministic English/Arabic fallback clearly labeled as non-AI. No authorized Netlify gateway credential was verified; live AI responses are not claimed.
+- Return the committed candidate to the read-only MIRAH QA Inspector in a new Antigravity conversation for independent review. The current conversation could not invoke that agent mid-session. Do not allow concurrent project edits; an SSO or agent-startup requirement is a genuine blocker to record, not a reason to weaken access.
 
-The refreshed headless Edge audit saved 42 screenshots in `qa-artifacts/`, covering all seven pages at every requested width:
+## Release and rollback plan
 
-- Homepage and all six concepts (M5 Unleashed, Precision Auto Care, Luma Family Clinic, Sorella Table, AutoFix Pro, and Synapto): 360, 390, 768, 1024, 1440, and 1920px.
+1. Commit and push the current corrective changes to the existing branch and PR #7; do not merge.
+2. Generate a fresh protected Netlify preview from exactly that commit. Authenticate through the approved SSO path, then verify all 11 routes, contact form validation/error states, assistant fallback, headers, and mobile/tablet/desktop behavior.
+3. Resolve sender verification and function-only Resend key scope, then obtain authorization for one controlled E2E message. Confirm delivery and received Reply-To.
+4. Have MIRAH QA Inspector independently re-verify the candidate and update MIRAH OS with evidence and pending founder decision.
+5. Founder decision required before DNS cutover or production change. Reconcile the intended hosting target first: public domain currently points to Vercel while MIRAH's operating baseline identifies Netlify as primary.
+6. Before any eventual cutover, record current DNS values and the ready Netlify candidate. Rollback plan: restore the recorded Vercel apex A records and `www` CNAME at the DNS provider if an approved cutover fails. This is a plan only; no DNS change has been executed.
 
-All captured screenshots have the requested pixel dimensions. The browser audit measured `documentElement.scrollWidth` and `body.scrollWidth` against the usable viewport (`clientWidth`); no horizontal overflow was found. Manual image review covered all six concepts on mobile and desktop. AutoFix Pro retains its black/orange automotive direction; Synapto retains its blue/violet technology identity. Concept pages do not claim real services or customer results. Screenshots were regenerated after moving the M5 concept images out of the HTML document.
+## Recommendation and blockers
 
-Repeatable command (requires the local site at port 8787 and Edge):
-
-```sh
-node tests/browser-visual-audit.mjs
-```
-
-## Lighthouse measurements
-
-Measured against the final local static candidate with Lighthouse CLI 13.6.0. Category scores are 0–100. Homepage scores were repeated after the final contact/slogan updates. M5 page scores were measured after extracting its four WebP images.
-
-| Profile | Performance | Accessibility | Best Practices | SEO |
-| --- | ---: | ---: | ---: | ---: |
-| Mobile homepage | 94 | 100 | 96 | 100 |
-| Desktop homepage | 94 | 100 | 96 | 100 |
-| Mobile M5 Unleashed | 93 | 100 | 96 | 100 |
-| Desktop M5 Unleashed | 95 | 100 | 96 | 100 |
-
-All four measured local profiles met the Performance 90+, Accessibility 95+, Best Practices 95+, and SEO 95+ targets. The mobile color-contrast audit reports zero failures on both the homepage and M5 Unleashed. The earlier 79-point homepage run exposed a 630ms Total Blocking Time and a 195 KB initial document; after extraction the homepage scored 94 mobile with a 71 KB document. Netlify CDN compression/caching were not part of these local measurements. Re-measure the preview after deploying the follow-up commit. Current raw reports: `lighthouse-home-mobile-final.json`, `lighthouse-home-desktop-final.json`, `lighthouse-m5-mobile.json`, and `lighthouse-m5-desktop.json` under `qa-artifacts/`.
-
-## Deployment and release gates
-
-- Current production deploy observed through Netlify: `6b0e6c2ab1ddc1c3fea211bb` (ready).
-- Candidate preview deploy `6b0ff948272ee74a2d5f9b93` is ready with `assistant` and `contact` Functions, but it represents commit `2cba31c` before the image extraction. Team SSO returns HTTP 401 to unauthenticated access, so deployed UI, Function behavior, and preview Lighthouse remain unverified.
-- Existing PR #7 points to pushed release commit `2cba31c50c218cbde3b3377cfb16c2f80270e9c6`, remains a draft, and is mergeable. The image extraction and refreshed QA evidence require a follow-up commit and push.
-- Do not merge or publish until the following evidence is recorded:
-  1. Push the follow-up commit and deploy a preview that matches it.
-  2. Authenticate to preview SSO; then verify deployed layouts, links, form and assistant behavior, Functions, and preview Lighthouse.
-  3. Resolve email delivery and `Reply-To` verification. The single authorized test was accepted by the old endpoint but no receipt was found; do not send another test enquiry.
-  4. Update PR #7, confirm required checks, mark it ready, and merge.
-  5. Publish to Netlify production, then verify `https://mirahdigital.com` and the deployed commit.
-  6. Update MIRAH OS in Notion with final evidence, deployment ID, commit, limitations, and rollback instructions.
-
-Rollback target remains the previously published deploy `6b0e6c2ab1ddc1c3fea211bb`. Do not change DNS or hosting settings.
+**Recommendation: hold production release.** Local code and responsive checks pass, but current preview access, external email receipt/Reply-To, Resend sender verification/key scope, independent inspector review, and founder direction for the Vercel-to-Netlify domain cutover remain open. No deployment, DNS or paid-service change should be made until those gates are satisfied.

@@ -20,6 +20,10 @@ const sizes = [
 ];
 const pages = [
   { name: "home", route: "/" },
+  { name: "service-website-design", route: "/services/website-design/" },
+  { name: "service-website-improvement", route: "/services/website-improvement/" },
+  { name: "service-local-seo", route: "/services/local-seo/" },
+  { name: "service-ai-workflow-automation", route: "/services/ai-workflow-automation/" },
   { name: "m5-unleashed", route: "/samples/automotive/m5-unleashed/" },
   { name: "precision-auto-care", route: "/samples/automotive/precision-auto-care/" },
   { name: "luma-family-clinic", route: "/samples/healthcare/luma-family-clinic/" },
@@ -121,6 +125,28 @@ try {
     console.log(line);
     if (metrics.viewport !== item.width || metrics.documentWidth > metrics.clientWidth + 1 || metrics.bodyWidth > metrics.clientWidth + 1) {
       failures.push(line);
+    }
+
+    if (item.width <= 900) {
+      const interaction = await send("Runtime.evaluate", {
+        expression: `(() => {
+          const toggle=document.querySelector('[aria-controls="mobileNav"], [aria-controls="navlinks"]');
+          const nav=toggle?document.getElementById(toggle.getAttribute('aria-controls')):document.querySelector('.navlinks, .links');
+          if(!nav)return {error:'navigation missing'};
+          if(!toggle){const short=[...nav.querySelectorAll('a')].filter(a=>a.getBoundingClientRect().height<43);return {mode:'wrapped-links',shortLinks:short.length};}
+          toggle.click();
+          const opened=nav.classList.contains('open');
+          const bg=getComputedStyle(nav).backgroundColor;
+          const short=[...nav.querySelectorAll('a')].filter(a=>a.getBoundingClientRect().height<43);
+          document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}));
+          return {mode:'toggle',opened,background:bg,shortLinks:short.length,closed:!nav.classList.contains('open')&&toggle.getAttribute('aria-expanded')==='false',focusRestored:document.activeElement===toggle};
+        })()` ,
+        returnByValue: true
+      });
+      const result = interaction.result?.value;
+      const passed = result && !result.error && result.opened !== false && result.shortLinks === 0 &&
+        (result.mode === "wrapped-links" || (result.closed && result.focusRestored && /^rgb\(/.test(result.background)));
+      if (!passed) failures.push(`${item.name}-${item.width} navigation interaction ${JSON.stringify(result)}`);
     }
   }
 

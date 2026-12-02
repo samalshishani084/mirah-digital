@@ -1,6 +1,6 @@
 # QA Report — Contact, Technical SEO, and Accessibility
 
-Historical report for the Vercel Preview listed below, before this branch's Netlify routing change. Current project-brief and Netlify API checks are tracked in [Project Brief Preview QA](PROJECT_BRIEF_PREVIEW_QA.md).
+Historical report for the Vercel Preview listed below, before this branch's Netlify routing change. Its Vercel environment-variable statements, old recipient `sam@mirahdigital.com`, performance snapshot, and untested items are historical and do not describe the current Netlify candidate. Current contact destination is `info@mirahdigital.com`; current evidence and remaining delivery/key-scope blockers are tracked in [Project Brief Preview QA](PROJECT_BRIEF_PREVIEW_QA.md).
 
 Date: 2026-11-28  
 Environment: Vercel Preview (not Production)  

@@ -397,6 +397,7 @@ footer{padding:34px 0 45px;color:#626b82;font-size:11px}
 </script>
 <script defer src="/assets/js/project-brief.js"></script>
 <link rel="stylesheet" href="/assets/css/project-brief.css">
+  <link rel="stylesheet" href="/assets/css/navigation-accessibility.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
@@ -411,7 +412,7 @@ footer{padding:34px 0 45px;color:#626b82;font-size:11px}
       <a href="#services">Services</a><a href="#industries">Industries</a><a href="#about">About Us</a><a href="#portfolio">Work</a><a href="#approach">Our process</a><a href="#contact">Contact</a>
     </nav>
     <a class="btn small" href="#contact">Start a project <span aria-hidden="true">↗</span></a>
-    <button class="menu" id="menu" type="button" aria-label="Toggle navigation" aria-controls="navlinks" aria-expanded="false"><span id="menuIcon" aria-hidden="true">☰</span></button>
+    <button class="menu" id="menu" type="button" aria-label="Open navigation" aria-controls="navlinks" aria-expanded="false"><span id="menuIcon" aria-hidden="true">☰</span></button>
   </div>
 </header>
 
@@ -474,7 +475,7 @@ footer{padding:34px 0 45px;color:#626b82;font-size:11px}
           <span class="exp-kicker" id="expKicker">THE FIRST IMPRESSION</span>
           <h3 id="expTitle">Make every visit feel effortless.</h3>
           <p id="expText">A confident visual system, thoughtful spacing, and clear content help customers understand your business from the first scroll.</p>
-          <span class="exp-action" id="expAction">Explore the experience ↗</span>
+          <a class="exp-action" id="expAction" href="#contact">Explore the experience</a>
           <div class="exp-cards">
             <div class="exp-card"><b id="expCardOne">A clear message</b><span id="expSubOne">Know what you offer</span></div>
             <div class="exp-card"><b id="expCardTwo">A confident look</b><span id="expSubTwo">Feel the difference</span></div>
@@ -649,16 +650,13 @@ footer{padding:34px 0 45px;color:#626b82;font-size:11px}
 </aside>
 
 <footer class="container">
-  <div class="footer-row">
-    <div><div class="footer-brand">MIRAH DIGITAL<span>WE TRANSFORM BUSINESSES FOR THE DIGITAL AGE</span></div></div>
+  <div class="footer-row mirah-footer-row">
+    <div class="mirah-footer-brand"><div class="footer-brand">MIRAH DIGITAL<span>WE TRANSFORM BUSINESSES FOR THE DIGITAL AGE</span></div><small>Independent digital studio</small></div>
     <div>Website design · Optimization · AI workflows · Local growth</div>
-    <div class="footer-contact" aria-label="Contact MIRAH Digital">
-      <a href="tel:+19733704413">+1 (973) 370-4413</a>
-      <a href="mailto:info@mirahdigital.com">info@mirahdigital.com</a>
-    </div>
-    <a href="#home">Back to top <span aria-hidden="true">↑</span></a>
+    <nav class="mirah-footer-nav" aria-label="Footer navigation"><a href="#portfolio">Portfolio</a><a href="#contact">Contact</a><a href="#home">Back to top ↑</a></nav>
+    <div class="mirah-footer-contact" aria-label="Contact MIRAH Digital"><a href="tel:+19733704413">+1 (973) 370-4413</a><a href="mailto:info@mirahdigital.com">info@mirahdigital.com</a></div>
   </div>
-  <p style="margin:18px 0 0">© <span id="year">2026</span> MIRAH Digital. Independent digital studio.</p>
+  <p style="margin:18px 0 0">© <span id="year">2026</span> MIRAH Digital.</p>
 </footer>
 
 <script>
@@ -669,6 +667,7 @@ footer{padding:34px 0 45px;color:#626b82;font-size:11px}
   function setNav(open){
     nav.classList.toggle('open',open);
     menu.setAttribute('aria-expanded',String(open));
+    menu.setAttribute('aria-label',open?'Close navigation':'Open navigation');
     document.getElementById('menuIcon').textContent=open?'×':'☰';
   }
   menu.addEventListener('click',function(){setNav(!nav.classList.contains('open'));});

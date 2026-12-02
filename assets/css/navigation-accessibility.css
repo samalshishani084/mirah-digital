@@ -1,0 +1,62 @@
+/* Shared mobile interaction and MIRAH footer affordances across static pages. */
+@media (max-width: 900px) {
+  .navlinks,
+  .links,
+  .mobile-nav,
+  .mobile {
+    background-color: var(--bg, var(--paper, #fff));
+  }
+  :where(.navlinks, .links, .mobile-nav, .mobile) a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  :where(.menu, .menu-toggle, .nav-toggle) {
+    display: inline-grid;
+    place-items: center;
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+    min-height: 44px;
+    padding: 0;
+  }
+}
+.exp-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--violet);
+  font-size: 12px;
+  font-weight: 800;
+}
+.mirah-footer-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 22px;
+}
+.mirah-footer-brand { display: grid; gap: 3px; }
+.mirah-footer-brand small { font-size: .88em; opacity: .82; }
+.mirah-footer-nav,
+.mirah-footer-contact {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+}
+.mirah-footer-nav a,
+.mirah-footer-contact a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+}
+.mirah-footer-nav a:hover,
+.mirah-footer-contact a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (max-width: 640px) {
+  .mirah-footer-row { align-items: flex-start; flex-direction: column; }
+}
