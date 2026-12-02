@@ -145,8 +145,28 @@ try {
       });
       const result = interaction.result?.value;
       const passed = result && !result.error && result.opened !== false && result.shortLinks === 0 &&
-        (result.mode === "wrapped-links" || (result.closed && result.focusRestored && /^rgb\(/.test(result.background)));
+        (result.mode === "wrapped-links" || (result.closed && result.focusRestored && /^(?:rgb\(|color\(srgb)/.test(result.background)));
       if (!passed) failures.push(`${item.name}-${item.width} navigation interaction ${JSON.stringify(result)}`);
+    }
+
+    if (item.name === "home" && item.width === 360) {
+      const assistant = await send("Runtime.evaluate", {
+        expression: `(() => {
+          const launch=document.getElementById('assistantLaunch');
+          const panel=document.getElementById('assistantPanel');
+          if(!launch||!panel)return {error:'assistant controls missing'};
+          const initiallyInert=panel.inert;
+          launch.click();
+          const opened=panel.classList.contains('open')&&document.activeElement===document.getElementById('assistantInput')&&!panel.inert;
+          document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}));
+          return {initiallyInert,opened,closed:!panel.classList.contains('open')&&panel.inert,focusRestored:document.activeElement===launch};
+        })()` ,
+        returnByValue: true
+      });
+      const result = assistant.result?.value;
+      if (!result || result.error || !result.initiallyInert || !result.opened || !result.closed || !result.focusRestored) {
+        failures.push(`home-360 assistant interaction ${JSON.stringify(result)}`);
+      }
     }
   }
 

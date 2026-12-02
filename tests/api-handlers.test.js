@@ -3,6 +3,7 @@
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
+const { pathToFileURL } = require("node:url");
 const test = require("node:test");
 const contact = require("../api/contact.js");
 const assistant = require("../api/assistant.js");
@@ -167,6 +168,9 @@ test("assistant endpoint restricts methods, origins, and malformed messages", as
   const method = await invoke(assistant, { method: "GET" });
   assert.equal(method.statusCode, 405);
   assert.equal(method.headers.Allow, "POST");
+  assert.equal(method.headers["X-Content-Type-Options"], "nosniff");
+  assert.equal(method.headers["Referrer-Policy"], "strict-origin-when-cross-origin");
+  assert.equal(method.headers["X-Frame-Options"], "DENY");
 
   const origin = await invoke(assistant, { origin: "https://evil.example", body: validAssistant });
   assert.equal(origin.statusCode, 403);
@@ -285,23 +289,30 @@ test("project brief markup exposes the configured services and script targets", 
   }
 });
 
-test("Netlify function wrappers preserve API responses and routes", async () => {
-  const contactFunction = require("../netlify/functions/contact.js");
-  const assistantFunction = require("../netlify/functions/assistant.js");
-  const contactResponse = await contactFunction.handler({ httpMethod: "GET", headers: { host: "mirahdigital.com" } });
-  const assistantResponse = await assistantFunction.handler({ httpMethod: "GET", headers: { host: "mirahdigital.com" } });
-  assert.equal(contactResponse.statusCode, 405);
-  assert.equal(assistantResponse.statusCode, 405);
-  assert.equal(contactResponse.headers["Cache-Control"], "no-store");
-  assert.equal(assistantResponse.headers.Allow, "POST");
+test("Netlify ESM functions expose routed paths, native rate limits, and defensive responses", async () => {
+  const contactFunction = await import(pathToFileURL(path.join(__dirname, "../netlify/functions/contact.mjs")));
+  const assistantFunction = await import(pathToFileURL(path.join(__dirname, "../netlify/functions/assistant.mjs")));
+  const context = { ip: "127.0.0.1" };
+  const contactResponse = await contactFunction.default(new Request("https://mirahdigital.com/api/contact", { method: "GET" }), context);
+  const assistantResponse = await assistantFunction.default(new Request("https://mirahdigital.com/api/assistant", { method: "GET" }), context);
+  assert.equal(contactResponse.status, 405);
+  assert.equal(assistantResponse.status, 405);
+  assert.equal(contactResponse.headers.get("cache-control"), "no-store");
+  assert.equal(assistantResponse.headers.get("cache-control"), "no-store");
+  assert.equal(contactResponse.headers.get("x-content-type-options"), "nosniff");
+  assert.equal(assistantResponse.headers.get("x-content-type-options"), "nosniff");
+  assert.equal(contactResponse.headers.get("x-frame-options"), "DENY");
+  assert.equal(assistantResponse.headers.get("x-frame-options"), "DENY");
+  assert.equal(contactResponse.headers.get("allow"), "POST");
+  assert.equal(assistantResponse.headers.get("allow"), "POST");
 
   assert.deepEqual(contactFunction.config, {
     path: "/api/contact",
-    rateLimit: { action: "rate_limit", windowLimit: 4, windowSize: 120, aggregateBy: "ip" }
+    rateLimit: { action: "rate_limit", windowLimit: 4, windowSize: 120, aggregateBy: ["ip"] }
   });
   assert.deepEqual(assistantFunction.config, {
     path: "/api/assistant",
-    rateLimit: { action: "rate_limit", windowLimit: 8, windowSize: 120, aggregateBy: "ip" }
+    rateLimit: { action: "rate_limit", windowLimit: 8, windowSize: 120, aggregateBy: ["ip"] }
   });
 
   const config = fs.readFileSync(path.join(__dirname, "..", "netlify.toml"), "utf8");

@@ -1,17 +1,37 @@
 /* Shared mobile interaction and MIRAH footer affordances across static pages. */
+.mirah-skip {
+  position: absolute;
+  top: -60px;
+  left: 16px;
+  z-index: 1000;
+  padding: 12px 16px;
+  border-radius: 8px;
+  background: #fff;
+  color: #10162d;
+  font-weight: 700;
+}
+.mirah-skip:focus { top: 12px; }
 @media (max-width: 900px) {
   .navlinks,
   .links,
   .mobile-nav,
   .mobile {
-    background-color: var(--bg, var(--paper, #fff));
+    background-color: rgba(251, 251, 255, .94);
+    background-color: color-mix(in srgb, var(--paper, #fff) 94%, transparent);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
   }
-  :where(.navlinks, .links, .mobile-nav, .mobile) a {
+  .navlinks a,
+  .links a,
+  .mobile-nav a,
+  .mobile a {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
   }
-  :where(.menu, .menu-toggle, .nav-toggle) {
+  .menu,
+  .menu-toggle,
+  .nav-toggle {
     display: inline-grid;
     place-items: center;
     width: 44px;

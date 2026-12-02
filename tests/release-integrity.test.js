@@ -34,6 +34,25 @@ test("sitemap routes exactly match all existing public HTML pages", () => {
   }
 });
 
+test("HTML pages have no duplicate attributes and every SVG is labeled or decorative", () => {
+  for (const file of htmlFiles(root)) {
+    const relative = path.relative(root, file);
+    const html = fs.readFileSync(file, "utf8")
+      .replace(/<!--[\s\S]*?-->/g, "")
+      .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "")
+      .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, "");
+    for (const match of html.matchAll(/<([a-z][\w:-]*)([^<>]*?)>/gi)) {
+      const tag = match[1].toLowerCase();
+      const attrs = [...match[2].matchAll(/([^\s"'<>/=]+)(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+))?/g)].map((attr) => attr[1].toLowerCase());
+      const duplicates = [...new Set(attrs.filter((name, index) => attrs.indexOf(name) !== index))];
+      assert.deepEqual(duplicates, [], `${relative} <${tag}> has duplicate attributes`);
+      if (tag === "svg") {
+        assert.ok(attrs.includes("aria-hidden") || attrs.includes("aria-label") || attrs.includes("aria-labelledby") || attrs.includes("role"), `${relative} contains an unlabeled SVG`);
+      }
+    }
+  }
+});
+
 test("every page has one matching canonical and Open Graph URL", () => {
   for (const file of htmlFiles(root)) {
     const relative = path.relative(root, file);
@@ -48,10 +67,31 @@ test("every page has one matching canonical and Open Graph URL", () => {
   }
 });
 
+test("service pages provide Twitter metadata that matches their Open Graph copy", () => {
+  for (const route of ["website-design", "website-improvement", "local-seo", "ai-workflow-automation"]) {
+    const file = path.join(root, "services", route, "index.html");
+    const html = fs.readFileSync(file, "utf8");
+    const ogTitle = html.match(/<meta\s+property="og:title"\s+content="([^"]+)"/i)?.[1];
+    const ogDescription = html.match(/<meta\s+property="og:description"\s+content="([^"]+)"/i)?.[1];
+    assert.match(html, /<meta\s+name="twitter:card"\s+content="summary"/i, route);
+    assert.ok(ogTitle && html.includes(`<meta name="twitter:title" content="${ogTitle}">`), `${route} twitter title should match Open Graph`);
+    assert.ok(ogDescription && html.includes(`<meta name="twitter:description" content="${ogDescription}">`), `${route} twitter description should match Open Graph`);
+  }
+});
+
+test("service pages include a keyboard-accessible skip link and main landmark target", () => {
+  for (const route of ["website-design", "website-improvement", "local-seo", "ai-workflow-automation"]) {
+    const html = fs.readFileSync(path.join(root, "services", route, "index.html"), "utf8");
+    assert.match(html, /<a class="mirah-skip" href="#main">Skip to main content<\/a>/, route);
+    assert.match(html, /<main class="wrap" id="main" tabindex="-1">/, route);
+  }
+});
+
 test("all pages share mobile navigation targets and official MIRAH contact details", () => {
   const stylesheet = fs.readFileSync(path.join(root, "assets/css/navigation-accessibility.css"), "utf8");
   assert.match(stylesheet, /min-height:\s*44px/);
-  assert.match(stylesheet, /background-color:\s*var\(--bg,\s*var\(--paper,\s*#fff\)\)/);
+  assert.match(stylesheet, /\.navlinks a[\s\S]*?min-height:\s*44px/);
+  assert.match(stylesheet, /background-color:\s*color-mix\(in srgb,\s*var\(--paper,\s*#fff\)\s*94%,\s*transparent\)/);
 
   for (const file of htmlFiles(root)) {
     const relative = path.relative(root, file);
@@ -77,4 +117,11 @@ test("mobile navigation toggles are named and support Escape to close", () => {
     assert.match(html, /aria-expanded="false"/i, `${relative} menu toggle needs an expanded state`);
     assert.match(html, /key\s*===\s*["']Escape["']|key\s*==\s*["']Escape["']/i, `${relative} mobile menu must close on Escape`);
   }
+});
+
+test("assistant dialog closes on Escape, restores launcher focus, and is inert while closed", () => {
+  const home = fs.readFileSync(path.join(root, "index.html"), "utf8");
+  assert.match(home, /id="assistantPanel"[^>]*aria-hidden="true"\s+inert/);
+  assert.match(home, /assistantPanel\.inert=!open/);
+  assert.match(home, /e\.key==='Escape'&&assistantPanel\.classList\.contains\('open'\)\)\{setAssistant\(false\);assistantLaunch\.focus\(\);\}/);
 });

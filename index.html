@@ -639,7 +639,7 @@ footer{padding:34px 0 45px;color:#626b82;font-size:11px}
 </main>
 
 <aside class="assistant-widget" aria-label="MIRAH Assistant">
-  <section class="assistant-panel" id="assistantPanel" aria-label="MIRAH Assistant chat" aria-hidden="true">
+  <section class="assistant-panel" id="assistantPanel" aria-label="MIRAH Assistant chat" aria-hidden="true" inert>
     <div class="assistant-head"><div><strong>MIRAH Assistant</strong><small>Quick guidance about our services and solutions</small><span class="assistant-mode" id="assistantMode" role="status" aria-live="polite">Basic guidance · not AI</span></div><button class="assistant-close" id="assistantClose" type="button" aria-label="Close assistant">×</button></div>
     <div class="assistant-messages" id="assistantMessages" aria-live="polite"><div class="assistant-message">Hello! I’m the MIRAH Assistant. I can help you explore our services, website projects, and practical AI solutions. What would you like to know?</div></div>
     <div class="assistant-quick"><button type="button" data-question="What services do you offer?">Our services</button><button type="button" data-question="How can AI help my business?">AI for business</button><button type="button" data-question="How do I start a project?">Start a project</button></div>
@@ -781,6 +781,7 @@ footer{padding:34px 0 45px;color:#626b82;font-size:11px}
   function setAssistant(open){
     assistantPanel.classList.toggle('open',open);
     assistantPanel.setAttribute('aria-hidden',String(!open));
+    assistantPanel.inert=!open;
     assistantLaunch.setAttribute('aria-expanded',String(open));
     if(open)assistantInput.focus();
   }
@@ -839,6 +840,9 @@ footer{padding:34px 0 45px;color:#626b82;font-size:11px}
   }
   assistantLaunch.addEventListener('click',function(){setAssistant(!assistantPanel.classList.contains('open'));});
   assistantClose.addEventListener('click',function(){setAssistant(false);assistantLaunch.focus();});
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&assistantPanel.classList.contains('open')){setAssistant(false);assistantLaunch.focus();}
+  });
   assistantForm.addEventListener('submit',function(e){e.preventDefault();sendAssistantQuestion(assistantInput.value);});
   document.querySelectorAll('.assistant-quick button').forEach(function(btn){
     btn.addEventListener('click',function(){sendAssistantQuestion(btn.dataset.question);});

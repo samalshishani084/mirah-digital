@@ -1,4 +1,6 @@
-# MIRAH Digital — Engineering Corrective Action QA
+# MIRAH Digital — Engineering Corrective Action QA (ENG-002 history + ENG-003 update)
+
+> The original ENG-002 record below is preserved as historical evidence. The latest verified corrective work and contact-route diagnosis are recorded in the [MIRAH-ENG-003 resolution](#mirah-eng-003-resolution).
 
 **Task:** MIRAH-ENG-002
 **QA reference:** MIRAH-QA-PILOT-001
@@ -65,3 +67,40 @@
 **Recommendation: hold production release.** Local code and responsive checks pass, but current preview access, external email receipt/Reply-To, Resend sender verification/key scope, independent inspector review, and founder direction for the Vercel-to-Netlify domain cutover remain open. No deployment, DNS or paid-service change should be made until those gates are satisfied.
 
 **Elapsed time:** The task start timestamp was not recorded in the preserved checkpoint, so exact end-to-end elapsed time cannot be reconstructed without guessing. The local desktop Lighthouse run is timestamped 2026-12-02 13:33 UTC; later preview and documentation updates followed it.
+
+## MIRAH-ENG-003 resolution — 2026-12-02
+
+### Confirmed failure and root cause
+
+- The founder reproduced the defect on the protected preview after completing both project-brief steps: the final submission displayed “Your enquiry could not be sent right now.”
+- Netlify observability for 2026-12-02 09:12 ET records a POST to `/api/contact` returning **404**, `text/html`, 1,928 bytes, with **no function invocation** and no function operations. The request therefore never reached the Resend integration; this failure is not evidence of a Resend rejection or sender-authentication failure.
+- The previous `netlify/functions/contact.js` and `assistant.js` wrappers were CommonJS exports with `exports.config`. Netlify's local function builder emitted the functions but omitted both custom paths and rate limits from its manifest. The code called `/api/contact`, while the deployed function remained at its generated default route.
+- Replaced those wrappers with native ESM Fetchable functions (`contact.mjs`, `assistant.mjs`) that export `config` and bridge to the existing API handlers. Netlify `functions:build` now reports `/api/contact` and `/api/assistant`, with per-IP limits of 4 and 8 requests per 120 seconds, respectively. The business logic, validation, sanitizer, recipient, and `Reply-To` payload are retained.
+
+### Corrections and local verification
+
+- Added API security headers to assistant responses; the contact handler already sets the same headers.
+- Assistant panel now becomes `inert` while closed, closes on Escape, and restores focus to its launcher. Its UI and API continue to label the no-key response as basic non-AI guidance.
+- Strengthened shared navigation-link selectors so 44px touch heights survive page-level CSS specificity. Mobile menus retain their soft translucent backdrop.
+- Added skip links and focusable main landmarks to all four service pages; added matching Twitter sharing metadata.
+- Removed duplicate M5 image `loading` attributes and ensured decorative Synapto SVGs are hidden from assistive technology.
+- Added regression tests for function routes/rate-limit config/headers, assistant keyboard behavior, service metadata and skip links, duplicate HTML attributes, and SVG labeling.
+- Latest automated run: **31 passed, 0 failed** (`node --test`). `git diff --check` passed before the final source-only SVG correction; rerun before commit.
+- Headless Edge screenshot sweep covers 11 routes at 360, 390, 768, 1024, 1440, and 1920px. It reported matching viewport/content widths and exercised the mobile navigation and assistant focus/escape behavior. The final run is being refreshed for this candidate; the updated artifacts are in `qa-artifacts/`.
+- Visual samples reviewed: homepage, AutoFix Pro, and Synapto at 390px. Their current images preserve MIRAH's approved colorful identity and the two concepts' distinct automotive and technology directions.
+
+### Email, AI, deployment, and independent review status
+
+- No new email was sent. This task makes a controlled test conditional on approval for sending; the previous synthetic send was accepted by the old Vercel endpoint but no receipt was found. The request log now establishes that the failed Netlify preview submission stopped at routing before Resend. Actual inbox delivery and received `Reply-To` are still unverified.
+- No credential value was read or logged. Historical Netlify metadata reported `RESEND_API_KEY` as secret with broad scopes (`builds`, `functions`, `runtime`); this task did not rotate or alter it. The sender/domain verification state still requires authenticated Resend account evidence.
+- Live AI is not claimed. A no-key assistant request receives honest English/Arabic non-AI help; live preview gateway credentials/responses remain unverified.
+- A refreshed Netlify protected preview for this exact code candidate is pending deploy. Keep SSO enabled. No production deploy, PR merge, DNS edit, or hosting cutover was performed.
+- Independent Antigravity QA returned a source-level conditional pass for ENG-002. MIRAH-ENG-003 changes must be returned to the Inspector after the final commit and preview are fixed; no new independent verdict is claimed yet.
+
+### Release recommendation and remaining actions
+
+**Not ready for production.** The confirmed routing bug is fixed in source and the ESM function bundle is verified locally, but the updated deployment still needs live route/header checks, protected-preview review, independent QA, and a controlled inbox test with explicit send approval after sender configuration is verified. Continue to hold merge, production deployment, and DNS changes until founder approval.
+
+Rollback remains the existing Netlify deploy rollback to the previous published deploy. Do not change Vercel/DNS as part of this corrective task.
+
+**Elapsed execution:** approximately 20 minutes at the time of this update; the preserved checkpoint did not record a precise start time, so the overall elapsed time cannot be stated more precisely without guessing.
