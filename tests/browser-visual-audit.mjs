@@ -28,12 +28,7 @@ const pages = [
   { name: "synapto", route: "/samples/technology/synapto/" }
 ];
 
-const screenshotPlan = pages.flatMap((page) => {
-  if (page.name === "home" || page.name === "autofix-pro" || page.name === "synapto") {
-    return sizes.map((size) => ({ ...page, ...size }));
-  }
-  return [sizes[0], sizes[4]].map((size) => ({ ...page, ...size }));
-});
+const screenshotPlan = pages.flatMap((page) => sizes.map((size) => ({ ...page, ...size })));
 
 async function freePort() {
   const server = net.createServer();

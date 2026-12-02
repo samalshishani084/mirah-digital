@@ -38,6 +38,52 @@ test("all six portfolio concepts are linked, indexable, and clearly marked as co
   }
 });
 
+test("all local navigation links resolve to a route and existing section", () => {
+  const pages = [
+    "index.html",
+    ...portfolio.map(([, relativeFile]) => relativeFile),
+    "services/website-design/index.html",
+    "services/website-improvement/index.html",
+    "services/local-seo/index.html",
+    "services/ai-workflow-automation/index.html"
+  ];
+
+  for (const relativeFile of pages) {
+    const html = fs.readFileSync(path.join(root, relativeFile), "utf8");
+    const pageRoute = relativeFile === "index.html" ? "/" : `/${relativeFile.replace(/index\.html$/, "")}`;
+    const pageUrl = new URL(pageRoute, "https://mirahdigital.com/");
+
+    for (const [, href] of html.matchAll(/<a\b[^>]*\bhref="([^"]+)"[^>]*>/gi)) {
+      if (/^(?:mailto:|tel:|https?:\/\/|\/\/)/i.test(href)) {
+        if (!/^https?:\/\/mirahdigital\.com(?:\/|$)/i.test(href)) continue;
+      }
+
+      let url;
+      try {
+        url = new URL(href, pageUrl);
+      } catch {
+        assert.fail(`${relativeFile} has an invalid link: ${href}`);
+      }
+      if (url.origin !== "https://mirahdigital.com") continue;
+
+      const route = decodeURIComponent(url.pathname);
+      const relativeRoute = route === "/" ? "index.html" : route.slice(1);
+      const target = route === "/"
+        ? path.join(root, "index.html")
+        : route.endsWith("/")
+          ? path.join(root, relativeRoute, "index.html")
+          : path.join(root, relativeRoute);
+      assert.ok(fs.existsSync(target), `${relativeFile} links to a missing route: ${href}`);
+
+      if (url.hash) {
+        const targetHtml = path.extname(target) ? fs.readFileSync(target, "utf8") : fs.readFileSync(path.join(target, "index.html"), "utf8");
+        const targetIds = new Set([...targetHtml.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1]));
+        assert.ok(targetIds.has(decodeURIComponent(url.hash.slice(1))), `${relativeFile} links to a missing section: ${href}`);
+      }
+    }
+  }
+});
+
 test("AutoFix Pro and Synapto include responsive, keyboard, and reduced-motion support", () => {
   for (const [, relativeFile] of portfolio.slice(-2)) {
     const html = fs.readFileSync(path.join(root, relativeFile), "utf8");
@@ -71,4 +117,24 @@ test("security headers protect the site while allowing the documented static ass
     "https://fonts.googleapis.com",
     "https://images.unsplash.com"
   ]) assert.ok(headers.includes(value), `Missing security header content: ${value}`);
+});
+
+test("M5 portfolio art is an external WebP with context-appropriate loading", () => {
+  const home = fs.readFileSync(path.join(root, "index.html"), "utf8");
+  const imagePath = path.join(root, "assets/images/m5-concept.webp");
+  const image = fs.readFileSync(imagePath);
+
+  assert.match(home, /<img\s+src="\/assets\/images\/m5-concept\.webp"[^>]*loading="lazy"/i);
+  assert.doesNotMatch(home, /data:image\/webp;base64,/i);
+  assert.ok(home.includes("WE TRANSFORM BUSINESSES FOR THE DIGITAL AGE"), "Homepage footer should use the approved MIRAH slogan");
+  assert.ok(!home.includes("INTELLIGENCE WITH A HUMAN TOUCH"), "Homepage should not present historical wording as the company slogan");
+  assert.ok(home.includes('<span class="brandname">MIRAH<small>DIGITAL</small></span>'), "MIRAH wordmark should expose a readable text label");
+  assert.equal(image.subarray(0, 4).toString("ascii"), "RIFF");
+  assert.equal(image.subarray(8, 12).toString("ascii"), "WEBP");
+
+  const m5 = fs.readFileSync(path.join(root, "samples/automotive/m5-unleashed/index.html"), "utf8");
+  assert.match(m5, /<img[^>]*src="\/assets\/images\/m5-concept\.webp"[^>]*loading="eager"[^>]*fetchpriority="high"/i);
+  assert.doesNotMatch(m5, /data:image\/webp;base64,/i);
+  assert.ok(m5.includes("mailto:info@mirahdigital.com"), "M5 concept should use the official MIRAH inbox");
+  assert.ok(!m5.includes("hello@mirahdigital.com"), "M5 concept should not reference an alternate MIRAH inbox");
 });

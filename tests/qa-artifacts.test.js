@@ -10,10 +10,10 @@ test("responsive browser screenshots cover the homepage and six portfolio concep
   const heights = { 360: 800, 390: 844, 768: 1024, 1024: 900, 1440: 1000, 1920: 1080 };
   const pageWidths = {
     home: Object.keys(heights),
-    "m5-unleashed": ["360", "1440"],
-    "precision-auto-care": ["360", "1440"],
-    "luma-family-clinic": ["360", "1440"],
-    "sorella-table": ["360", "1440"],
+    "m5-unleashed": Object.keys(heights),
+    "precision-auto-care": Object.keys(heights),
+    "luma-family-clinic": Object.keys(heights),
+    "sorella-table": Object.keys(heights),
     "autofix-pro": Object.keys(heights),
     synapto: Object.keys(heights)
   };
