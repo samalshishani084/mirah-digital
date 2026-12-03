@@ -214,3 +214,7 @@ This entry supersedes earlier test counts and preview recency statements above w
     - Homepage desktop (`6b110a859ef5386790723ac7`): **Performance 99 / Accessibility 100 / Best Practices 100 / SEO 100 / Agentic Browsing 100**.
     - Homepage mobile (`6b110a859ef5386790723ac7`, throttled headless Edge emulation): **Performance 78 / Accessibility 100 / Best Practices 100 / SEO 100 / Agentic Browsing 100** (note: `total-blocking-time` / `mainthread-work-breakdown` under CPU-throttled emulation is the sole exception below the `90+` mobile performance target).
     - AutoFix Pro desktop (`6b110621f64081c1292a0fc1`): **Performance 100 / Accessibility 100 / Best Practices 100 / SEO 100**; AutoFix Pro mobile: **Performance 93 / Accessibility 100 / Best Practices 100 / SEO 100**.
+- **Post-QA responsive & origin-routing final fix (`6b110f8ea70db9001769dfd9`):**
+  - Eliminated 1px mobile horizontal overflow on `AutoFix Pro` (`samples/automotive/autofix-pro/index.html`) when a visible browser scrollbar is present by setting `width: 100%; aspect-ratio: 3 / 2;` and `min-height: 0` at `max-width: 640px`, and refreshed `qa-artifacts/home-*`, `service-*`, and `autofix-pro-*` PNGs.
+  - Updated `Synapto` (`samples/technology/synapto/index.html`) CTA hrefs (`Discuss a digital identity`, `Start a project conversation`) to `/#contact` so navigation stays on the active site origin prior to custom-domain DNS cutover.
+  - Redeployed Netlify production (`6b110f8ea70db9001769dfd9`, `https://mirah-digital.netlify.app`) and verified **35/35** tests passing (`node --test`).
