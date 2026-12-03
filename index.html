@@ -415,9 +415,10 @@ footer{padding:34px 0 45px;color:#626b82;font-size:11px}
 </script>
 <script defer src="/assets/js/project-brief.js"></script>
 <script defer src="/assets/js/mirah-motion.js"></script>
-<link rel="stylesheet" href="/assets/css/project-brief.css">
 <link rel="stylesheet" href="/assets/css/mirah-showcase.css">
-<link rel="stylesheet" href="/assets/css/navigation-accessibility.css">
+<link rel="stylesheet" href="/assets/css/project-brief.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="/assets/css/navigation-accessibility.css" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="/assets/css/project-brief.css"><link rel="stylesheet" href="/assets/css/navigation-accessibility.css"></noscript>
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
@@ -452,13 +453,13 @@ footer{padding:34px 0 45px;color:#626b82;font-size:11px}
   <div class="hero-stage-shell" data-depth-stage data-depth-tilt="3.5">
     <div class="hero-stage-modes">
       <div class="hero-mode-tabs" role="tablist" aria-label="Preview MIRAH Digital capabilities">
-        <button class="hero-mode-btn active" type="button" role="tab" aria-selected="true" data-hero-mode="web">01 Web</button>
-        <button class="hero-mode-btn" type="button" role="tab" aria-selected="false" data-hero-mode="brand">02 Brand</button>
-        <button class="hero-mode-btn" type="button" role="tab" aria-selected="false" data-hero-mode="print">03 Print &amp; 3D</button>
+        <button class="hero-mode-btn active" type="button" role="tab" aria-selected="true" aria-controls="heroStagePanel" data-hero-mode="web">01 Web</button>
+        <button class="hero-mode-btn" type="button" role="tab" aria-selected="false" aria-controls="heroStagePanel" data-hero-mode="brand">02 Brand</button>
+        <button class="hero-mode-btn" type="button" role="tab" aria-selected="false" aria-controls="heroStagePanel" data-hero-mode="print">03 Print &amp; 3D</button>
       </div>
       <span class="hero-stage-tag" id="heroStageTag">STUDIO SYSTEM · DIGITAL WEB</span>
     </div>
-    <div class="hero-stage-canvas" role="tabpanel" aria-live="polite">
+    <div class="hero-stage-canvas" id="heroStagePanel" role="tabpanel" aria-live="polite">
       <div class="hero-browser-frame">
         <div class="hero-visual-bar" aria-hidden="true"><i></i><i></i><i></i><span id="heroStageUrl">yourbusiness.com</span></div>
         <div class="hero-stage-body">
