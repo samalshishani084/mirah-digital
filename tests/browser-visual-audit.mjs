@@ -120,7 +120,17 @@ try {
     assert.ok(metrics, `Could not read layout metrics for ${item.name}`);
     const screenshot = await send("Page.captureScreenshot", { format: "png", captureBeyondViewport: false });
     const filename = `${item.name}-${item.width}.png`;
-    await writeFile(path.join(root, "qa-artifacts", filename), Buffer.from(screenshot.data, "base64"));
+    const outFile = path.join(root, "qa-artifacts", filename);
+    const pngData = Buffer.from(screenshot.data, "base64");
+    for (let attempt = 1; attempt <= 4; attempt += 1) {
+      try {
+        await writeFile(outFile, pngData);
+        break;
+      } catch (err) {
+        if (attempt === 4) throw err;
+        await delay(150 * attempt);
+      }
+    }
     const line = `${filename} viewport=${metrics.viewport}/${metrics.clientWidth} document=${metrics.documentWidth} body=${metrics.bodyWidth}`;
     console.log(line);
     if (metrics.viewport !== item.width || metrics.documentWidth > metrics.clientWidth + 1 || metrics.bodyWidth > metrics.clientWidth + 1) {

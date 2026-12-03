@@ -19,7 +19,8 @@
 <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
 <style>
 /* ============================================================
    MIRAH Digital — Foundation v1 (2026-11-27)
@@ -448,14 +449,45 @@ footer{padding:34px 0 45px;color:#626b82;font-size:11px}
     </div>
     <div class="proofline"><span>Human-led, AI-assisted</span><span>Built for real customers</span><span>Mobile-first</span></div>
   </div>
-  <div class="hero-visual" data-depth-stage data-depth-tilt="3.5">
-    <div class="hero-visual-bar" aria-hidden="true"><i></i><i></i><i></i><span>yourbusiness.com</span></div>
-    <div class="hero-visual-body">
-      <h2>Your business,<br>clearly presented.</h2>
-      <p>A preview of MIRAH’s design approach: clear messaging, intuitive customer journeys, and a digital experience built around the next useful action.</p>
-      <div class="hero-visual-row"><span class="hero-visual-icon" aria-hidden="true">✳</span><div><b>Design that earns trust</b><span>Clear, polished, mobile-first experiences.</span></div></div>
-      <div class="hero-visual-row"><span class="hero-visual-icon" aria-hidden="true">↗</span><div><b>Journeys that convert</b><span>Make the next step obvious — call, book, enquire.</span></div></div>
-      <div class="hero-visual-row"><span class="hero-visual-icon" aria-hidden="true">◎</span><div><b>Built to keep improving</b><span>Support, review, and iteration after launch.</span></div></div>
+  <div class="hero-stage-shell" data-depth-stage data-depth-tilt="3.5">
+    <div class="hero-stage-modes">
+      <div class="hero-mode-tabs" role="tablist" aria-label="Preview MIRAH Digital capabilities">
+        <button class="hero-mode-btn active" type="button" role="tab" aria-selected="true" data-hero-mode="web">01 Web</button>
+        <button class="hero-mode-btn" type="button" role="tab" aria-selected="false" data-hero-mode="brand">02 Brand</button>
+        <button class="hero-mode-btn" type="button" role="tab" aria-selected="false" data-hero-mode="print">03 Print &amp; 3D</button>
+      </div>
+      <span class="hero-stage-tag" id="heroStageTag">STUDIO SYSTEM · DIGITAL WEB</span>
+    </div>
+    <div class="hero-stage-canvas" role="tabpanel" aria-live="polite">
+      <div class="hero-browser-frame">
+        <div class="hero-visual-bar" aria-hidden="true"><i></i><i></i><i></i><span id="heroStageUrl">yourbusiness.com</span></div>
+        <div class="hero-stage-body">
+          <span class="hero-stage-kicker" id="heroStageKicker">TAILORED WEB EXPERIENCE</span>
+          <h2 id="heroStageTitle">Your business, clearly presented.</h2>
+          <p id="heroStageText">Clear messaging, sector-specific design direction, and mobile-first conversion paths built for real customers.</p>
+          <div class="hero-stage-rows" id="heroStageRows">
+            <div class="hero-visual-row"><span class="hero-visual-icon" aria-hidden="true">✳</span><div><b>Design that earns trust</b><span>Distinct visual direction tailored to your business.</span></div></div>
+            <div class="hero-visual-row"><span class="hero-visual-icon" aria-hidden="true">↗</span><div><b>Journeys that convert</b><span>Make the next step obvious — call, book, enquire.</span></div></div>
+            <div class="hero-visual-row"><span class="hero-visual-icon" aria-hidden="true">◎</span><div><b>Built to keep improving</b><span>Support, review, and iteration after launch.</span></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-touch-strip">
+        <div class="hero-inset-card">
+          <img class="hero-inset-thumb" id="heroInsetImg" src="/assets/images/autofix-coupe.webp" width="1200" height="670" alt="Concept visual preview inside MIRAH Digital studio stage" loading="eager" decoding="async">
+          <div>
+            <b id="heroInsetTitle">AutoFix Pro · 2.5D Bay</b>
+            <small id="heroInsetDesc">Custom automotive web craft</small>
+          </div>
+        </div>
+        <div class="hero-inset-card">
+          <div>
+            <b>Brand-to-physical</b>
+            <small>Web, print, vinyl &amp; 3D</small>
+            <div class="hero-swatch-mini" aria-hidden="true"><i style="background:#258eea"></i><i style="background:#7046ed"></i><i style="background:#df39a7"></i><i style="background:#ff8a32"></i></div>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -580,32 +612,39 @@ footer{padding:34px 0 45px;color:#626b82;font-size:11px}
 </section>
 
 <section class="section container" id="portfolio">
-  <div class="section-head reveal"><span class="kicker">Selected concepts</span><h2>Thoughtful ideas.<br><span class="gradient">Practical experiences.</span></h2><p>Six distinct concepts showing how visual direction, customer journeys, and purposeful motion adapt to each business — never a generic template.</p></div>
-  <div class="portfolio-grid">
-    <article class="portfolio-card reveal">
-      <div class="portfolio-visual"><img src="/assets/images/m5-concept.webp" width="1200" height="800" alt="AI-generated concept image of a dark grey performance sedan lunging toward the viewer" loading="lazy" decoding="async"><span class="portfolio-badge">Motion &amp; Editorial</span><span class="portfolio-label">Sample 01 · Performance automotive</span></div>
-      <div class="portfolio-copy"><span class="kicker">FICTIONAL CONCEPT · MIRAH SIGNATURE SERIES</span><h3>M5 UNLEASHED</h3><p>A personal digital world for a performance car, bringing together its story, specification, visual identity, and owner-focused experience.</p><a class="portfolio-link" href="/samples/automotive/m5-unleashed/">Explore M5 Unleashed <span class="arrow" aria-hidden="true">↗</span></a></div>
+  <div class="section-head reveal"><span class="kicker">Selected concepts</span><h2>Editorial digital work.<br><span class="gradient">Tailored to every sector.</span></h2><p>Six independent concept builds demonstrating differentiated art direction, purposeful motion, and real business journeys — never one recycled template.</p></div>
+  <div class="portfolio-editorial">
+    <article class="portfolio-card portfolio-card--lead reveal">
+      <div class="portfolio-visual"><img src="/assets/images/autofix-coupe-isolated.webp" width="1280" height="714" alt="Transparent studio coupe over dark workshop bay for the AutoFix Pro concept" loading="lazy" decoding="async"><span class="portfolio-badge accent-orange">Featured · 2.5D Automotive Stage</span><span class="portfolio-label">Flagship Concept · Black &amp; orange automotive</span></div>
+      <div class="portfolio-copy"><span class="kicker">FICTIONAL CONCEPT · AUTOMOTIVE REPAIR</span><h3>AutoFix Pro</h3><p>A frameless black-and-orange service-center experience featuring an isolated foreground coupe with layered depth, sweeping highlights, an interactive service explorer, and coordinated print collateral.</p><a class="portfolio-link" href="/samples/automotive/autofix-pro/">Explore AutoFix Pro <span class="arrow" aria-hidden="true">↗</span></a></div>
     </article>
-    <article class="portfolio-card reveal">
-      <div class="portfolio-visual"><img src="https://images.unsplash.com/photo-1727893119356-1702fe921cf9?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" width="1200" height="800" alt="Mechanics working in a bright, spacious automotive repair workshop" loading="lazy" decoding="async"><span class="portfolio-badge">Service Clarity</span><span class="portfolio-label">Sample 02 · Repair &amp; maintenance</span></div>
-      <div class="portfolio-copy"><span class="kicker">FICTIONAL CONCEPT · AUTOMOTIVE SERVICE</span><h3>PRECISION AUTO CARE</h3><p>A modern service-center experience focused on service clarity, customer confidence, mobile-first enquiries, and appointment requests.</p><a class="portfolio-link" href="/samples/automotive/precision-auto-care/">Explore maintenance sample <span class="arrow" aria-hidden="true">↗</span></a></div>
-    </article>
-    <article class="portfolio-card reveal">
-      <div class="portfolio-visual"><img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" width="1200" height="800" alt="Healthcare professional speaking with a patient in a bright clinical setting" loading="lazy" decoding="async"><span class="portfolio-badge">Accessible Care</span><span class="portfolio-label">Sample 03 · Healthcare &amp; clinics</span></div>
-      <div class="portfolio-copy"><span class="kicker">FICTIONAL CONCEPT · HEALTHCARE</span><h3>LUMA FAMILY CLINIC</h3><p>A calm, patient-first clinic concept focused on accessible information, clear care pathways, and appointment enquiries.</p><a class="portfolio-link" href="/samples/healthcare/luma-family-clinic/">Explore clinic sample <span class="arrow" aria-hidden="true">↗</span></a></div>
-    </article>
-    <article class="portfolio-card reveal">
-      <div class="portfolio-visual"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" width="1200" height="800" alt="Warmly lit restaurant dining room set for an evening meal" loading="lazy" decoding="async"><span class="portfolio-badge">Hospitality</span><span class="portfolio-label">Sample 04 · Restaurants &amp; hospitality</span></div>
-      <div class="portfolio-copy"><span class="kicker">FICTIONAL CONCEPT · HOSPITALITY</span><h3>SORELLA TABLE</h3><p>An editorial restaurant concept built around atmosphere, menu discovery, and reservation enquiries.</p><a class="portfolio-link" href="/samples/hospitality/sorella-table/">Explore restaurant sample <span class="arrow" aria-hidden="true">↗</span></a></div>
-    </article>
-    <article class="portfolio-card reveal">
-      <div class="portfolio-visual"><img src="/assets/images/autofix-coupe.webp" width="1200" height="670" alt="AI-generated studio visual of a matte charcoal performance coupe with warm orange rim lighting for AutoFix Pro" loading="lazy" decoding="async"><span class="portfolio-badge accent-orange">2.5D Depth &amp; Bay UI</span><span class="portfolio-label">Sample 05 · Black &amp; orange automotive</span></div>
-      <div class="portfolio-copy"><span class="kicker">FICTIONAL CONCEPT · AUTOMOTIVE REPAIR</span><h3>AutoFix Pro</h3><p>A layered black-and-orange automotive repair experience with interactive service selection, 2.5D hero depth, and a clear customer request flow.</p><a class="portfolio-link" href="/samples/automotive/autofix-pro/">Explore AutoFix Pro <span class="arrow" aria-hidden="true">↗</span></a></div>
-    </article>
-    <article class="portfolio-card reveal">
-      <div class="portfolio-visual"><img src="/assets/images/synapto-preview.webp" width="1100" height="614" alt="AI-generated spatial technology visual showing floating glass planes connected by glowing blue and violet neural signal paths for Synapto" loading="lazy" decoding="async"><span class="portfolio-badge accent-blue">Interactive Network</span><span class="portfolio-label">Sample 06 · AI &amp; brand identity</span></div>
-      <div class="portfolio-copy"><span class="kicker">FICTIONAL CONCEPT · AI &amp; BRAND IDENTITY</span><h3>Synapto</h3><p>A blue-and-violet connected intelligence concept with live signal visualization, interactive system nodes, and digital-to-print brand mockups.</p><a class="portfolio-link" href="/samples/technology/synapto/">Explore Synapto <span class="arrow" aria-hidden="true">↗</span></a></div>
-    </article>
+
+    <div class="portfolio-row-split">
+      <article class="portfolio-card reveal">
+        <div class="portfolio-visual"><img src="/assets/images/synapto-preview.webp" width="1100" height="614" alt="AI-generated spatial technology visual showing floating glass planes connected by glowing blue and violet neural signal paths for Synapto" loading="lazy" decoding="async"><span class="portfolio-badge accent-blue">Spatial Constellation</span><span class="portfolio-label">Concept 02 · AI &amp; brand identity</span></div>
+        <div class="portfolio-copy"><span class="kicker">FICTIONAL CONCEPT · AI &amp; BRAND IDENTITY</span><h3>Synapto</h3><p>A midnight-navy and blue-violet technology identity featuring an interactive 6-node signal constellation, live telemetry readout, and foil-inspired print &amp; packaging suite.</p><a class="portfolio-link" href="/samples/technology/synapto/">Explore Synapto <span class="arrow" aria-hidden="true">↗</span></a></div>
+      </article>
+
+      <article class="portfolio-card reveal">
+        <div class="portfolio-visual"><img src="/assets/images/m5-concept.webp" width="1200" height="800" alt="AI-generated concept image of a dark grey performance sedan lunging toward the viewer" loading="lazy" decoding="async"><span class="portfolio-badge">Motion &amp; Editorial</span><span class="portfolio-label">Concept 03 · Performance automotive</span></div>
+        <div class="portfolio-copy"><span class="kicker">FICTIONAL CONCEPT · MIRAH SIGNATURE SERIES</span><h3>M5 UNLEASHED</h3><p>A widescreen performance showcase combining scroll-scaled vehicle framing, owner storytelling, and interactive specification filters.</p><a class="portfolio-link" href="/samples/automotive/m5-unleashed/">Explore M5 Unleashed <span class="arrow" aria-hidden="true">↗</span></a></div>
+      </article>
+    </div>
+
+    <div class="portfolio-row-trio">
+      <article class="portfolio-card reveal">
+        <div class="portfolio-visual"><img src="https://images.unsplash.com/photo-1727893119356-1702fe921cf9?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" width="1200" height="800" alt="Mechanics working in a bright, spacious automotive repair workshop" loading="lazy" decoding="async"><span class="portfolio-badge">Service Clarity</span><span class="portfolio-label">Concept 04 · Repair &amp; maintenance</span></div>
+        <div class="portfolio-copy"><span class="kicker">FICTIONAL CONCEPT · AUTOMOTIVE SERVICE</span><h3>PRECISION AUTO CARE</h3><p>A high-trust service-center layout featuring a 4-step inspection advisor walkthrough and bay service selector.</p><a class="portfolio-link" href="/samples/automotive/precision-auto-care/">Explore maintenance sample <span class="arrow" aria-hidden="true">↗</span></a></div>
+      </article>
+      <article class="portfolio-card reveal">
+        <div class="portfolio-visual"><img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" width="1200" height="800" alt="Healthcare professional speaking with a patient in a bright clinical setting" loading="lazy" decoding="async"><span class="portfolio-badge">Accessible Care</span><span class="portfolio-label">Concept 05 · Healthcare &amp; clinics</span></div>
+        <div class="portfolio-copy"><span class="kicker">FICTIONAL CONCEPT · HEALTHCARE</span><h3>LUMA FAMILY CLINIC</h3><p>A calm, patient-first clinic experience with interactive visit-preparation guides and coordinated clinic print assets.</p><a class="portfolio-link" href="/samples/healthcare/luma-family-clinic/">Explore clinic sample <span class="arrow" aria-hidden="true">↗</span></a></div>
+      </article>
+      <article class="portfolio-card reveal">
+        <div class="portfolio-visual"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" width="1200" height="800" alt="Warmly lit restaurant dining room set for an evening meal" loading="lazy" decoding="async"><span class="portfolio-badge">Hospitality</span><span class="portfolio-label">Concept 06 · Restaurants &amp; hospitality</span></div>
+        <div class="portfolio-copy"><span class="kicker">FICTIONAL CONCEPT · HOSPITALITY</span><h3>SORELLA TABLE</h3><p>An editorial restaurant concept built around serif storytelling, filterable courses, and branded takeaway packaging.</p><a class="portfolio-link" href="/samples/hospitality/sorella-table/">Explore restaurant sample <span class="arrow" aria-hidden="true">↗</span></a></div>
+      </article>
+    </div>
   </div>
   <div class="portfolio-note">Each example is a fictional concept created to demonstrate MIRAH’s craft across industries. Every real client project is tailored to the business, its audience, verified photography, and its goals.</div>
 </section>
@@ -613,21 +652,39 @@ footer{padding:34px 0 45px;color:#626b82;font-size:11px}
 <section class="section container" id="brand-print">
   <div class="brand-print-band reveal">
     <div class="section-head" style="margin-bottom:30px">
-      <span class="kicker">Expanded studio capabilities</span>
+      <span class="kicker">Full rebranding &amp; physical studio</span>
       <h2>Your brand.<br><span class="gradient">Beyond the screen.</span></h2>
-      <p>From digital experiences to physical brand applications, MIRAH Digital helps businesses build a consistent, professional identity across every customer touchpoint.</p>
+      <p>Your brand, rebuilt as a complete experience. From brand discovery and logo engineering to print collateral, vinyl cutting, and 3D-printed pieces, MIRAH keeps every customer touchpoint consistent.</p>
+    </div>
+
+    <div class="rebrand-journey" aria-label="Full rebranding and brand-system workflow">
+      <div class="rebrand-head">
+        <div>
+          <span class="kicker">Coordinated brand transformation</span>
+          <h3>Your brand, rebuilt as a complete experience.</h3>
+        </div>
+        <p>We align identity strategy, digital platforms, and physical production preparation so nothing looks fragmented across customer touchpoints.</p>
+      </div>
+      <div class="rebrand-steps">
+        <div class="rebrand-step"><span>01 · DISCOVERY</span><b>Assessment &amp; positioning</b></div>
+        <div class="rebrand-step"><span>02 · MARK</span><b>Logo design or redesign</b></div>
+        <div class="rebrand-step"><span>03 · SYSTEM</span><b>Colors, type &amp; guidelines</b></div>
+        <div class="rebrand-step"><span>04 · DIGITAL</span><b>Website &amp; social assets</b></div>
+        <div class="rebrand-step"><span>05 · PHYSICAL</span><b>Print, vinyl &amp; 3D prep</b></div>
+        <div class="rebrand-step"><span>06 · CARE</span><b>Ongoing consistency</b></div>
+      </div>
     </div>
 
     <div class="bp-pillars">
       <article class="bp-pillar">
-        <span class="bp-pillar-tag">01 · Identity</span>
+        <span class="bp-pillar-tag">01 · Rebranding</span>
         <h3>Brand Identity &amp; Rebranding</h3>
         <p>Cohesive visual systems engineered to stay sharp from smartphone headers to physical packaging.</p>
         <ul class="bp-list">
           <li>Existing brand assessment &amp; logo redesign</li>
           <li>Original logo systems &amp; iconography</li>
           <li>Color palettes, typography &amp; brand guidelines</li>
-          <li>Digital, social &amp; presentation templates</li>
+          <li>Digital, social &amp; corporate presentation templates</li>
         </ul>
         <p class="bp-disclosure">Trademark clearance and legal registration remain the client’s responsibility with qualified counsel.</p>
       </article>
@@ -642,7 +699,7 @@ footer{padding:34px 0 45px;color:#626b82;font-size:11px}
           <li>Letterheads, envelopes, labels &amp; stickers</li>
           <li>Packaging artwork, inserts &amp; banner layouts</li>
         </ul>
-        <p class="bp-disclosure">Small-batch work is handled in-house; large-format, window graphics, or specialty runs are coordinated with vetted print partners.</p>
+        <p class="bp-disclosure">Small-batch work is handled in-house; large-format, window graphics, or specialty runs are coordinated with vetted external print partners.</p>
       </article>
 
       <article class="bp-pillar">
@@ -655,7 +712,7 @@ footer{padding:34px 0 45px;color:#626b82;font-size:11px}
           <li>Selected small-scale indoor signage</li>
           <li>Personalized promotional items</li>
         </ul>
-        <p class="bp-disclosure">Surface suitability, vinyl grade, and equipment limits are confirmed per job before quoting.</p>
+        <p class="bp-disclosure">Material grade, surface suitability, and equipment limits are confirmed per job before quoting.</p>
       </article>
 
       <article class="bp-pillar">
@@ -672,32 +729,40 @@ footer{padding:34px 0 45px;color:#626b82;font-size:11px}
       </article>
     </div>
 
-    <div class="showcase-shell" id="brand-showcase">
+    <div class="showcase-gallery" id="brand-showcase">
       <div class="showcase-header">
         <div>
-          <span class="kicker">Physical brand showcase · Concept collections</span>
-          <h3>One coherent brand across every touchpoint.</h3>
+          <span class="kicker">Physical brand gallery · Concept collections</span>
+          <h3>One identity across print, packaging &amp; 3D.</h3>
         </div>
-        <p>Explore how a single identity system translates from website and mobile interfaces into print collateral, packaging, vinyl decals, and 3D-printed objects.</p>
+        <p>Inspect how each sector concept translates across business cards, menus, packaging, vinyl decals, and 3D-printed brand pieces — with light gallery presentation and full-detail zoom.</p>
       </div>
 
-      <div class="showcase-tabs" role="tablist" aria-label="Physical brand showcase collections">
-        <button class="showcase-tab active" type="button" role="tab" aria-selected="true" aria-controls="showcasePanel" data-collection="automotive">Collection A · Automotive</button>
-        <button class="showcase-tab" type="button" role="tab" aria-selected="false" aria-controls="showcasePanel" data-collection="technology">Collection B · Technology</button>
-        <button class="showcase-tab" type="button" role="tab" aria-selected="false" aria-controls="showcasePanel" data-collection="hospitality">Collection C · Hospitality</button>
-        <button class="showcase-tab" type="button" role="tab" aria-selected="false" aria-controls="showcasePanel" data-collection="healthcare">Collection D · Healthcare</button>
-        <button class="showcase-tab" type="button" role="tab" aria-selected="false" aria-controls="showcasePanel" data-collection="fabrication">Collection E · 3D &amp; Vinyl</button>
+      <div class="showcase-index" role="tablist" aria-label="Physical brand showcase collections">
+        <button class="showcase-tab active" type="button" role="tab" aria-selected="true" aria-controls="showcasePanel" data-collection="automotive"><small>01 · Collection A</small><strong>Automotive</strong></button>
+        <button class="showcase-tab" type="button" role="tab" aria-selected="false" aria-controls="showcasePanel" data-collection="technology"><small>02 · Collection B</small><strong>Technology</strong></button>
+        <button class="showcase-tab" type="button" role="tab" aria-selected="false" aria-controls="showcasePanel" data-collection="hospitality"><small>03 · Collection C</small><strong>Hospitality</strong></button>
+        <button class="showcase-tab" type="button" role="tab" aria-selected="false" aria-controls="showcasePanel" data-collection="healthcare"><small>04 · Collection D</small><strong>Healthcare</strong></button>
+        <button class="showcase-tab" type="button" role="tab" aria-selected="false" aria-controls="showcasePanel" data-collection="fabrication"><small>05 · Collection E</small><strong>3D &amp; Vinyl</strong></button>
       </div>
 
       <div class="showcase-stage" id="showcasePanel" role="tabpanel" aria-live="polite">
-        <div class="showcase-media" data-depth-stage data-depth-tilt="2.5">
-          <img id="showcaseImg" src="/assets/images/showcase-automotive.webp" width="1000" height="747" alt="Editorial concept mockup showing AutoFix Pro matte black and orange business cards, folded service guide flyer, key fob with orange keychain, vinyl decal sheet, and workshop stationery" loading="lazy" decoding="async">
-          <span class="showcase-media-pill" id="showcasePill">Concept mockup · Print, vinyl &amp; branded accessories</span>
+        <div class="showcase-composition">
+          <div class="showcase-media" data-depth-stage data-depth-tilt="2.5">
+            <img id="showcaseImg" src="/assets/images/showcase-automotive.webp" width="1000" height="747" alt="Editorial concept mockup showing AutoFix Pro matte black and orange business cards, folded service guide flyer, key fob with orange keychain, vinyl decal sheet, and workshop stationery" loading="lazy" decoding="async">
+          </div>
+          <div class="showcase-floating-swatch">
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+              <div class="swatch-dots" id="showcaseSwatches" aria-hidden="true"><i style="background:#101113"></i><i style="background:#ff722b"></i><i style="background:#f4f4f2"></i></div>
+              <span class="showcase-pill-text" id="showcasePill">Concept mockup · Print, vinyl &amp; branded accessories</span>
+            </div>
+            <button class="showcase-zoom-btn" id="showcaseZoomBtn" type="button">Inspect mockup ⤢</button>
+          </div>
         </div>
         <div class="showcase-detail">
           <span class="showcase-sector" id="showcaseSector">COLLECTION A · AUTOMOTIVE IDENTITY</span>
           <h4 id="showcaseTitle">AutoFix Pro — Workshop &amp; Vehicle System</h4>
-          <p id="showcaseText">A unified black-and-orange brand system spanning matte business cards, service guides, inspection clipboards, die-cut vinyl decals, and custom branded keychains.</p>
+          <p id="showcaseText">A unified black-and-orange brand system spanning matte edge-painted business cards, service guide flyers, inspection clipboards, die-cut vinyl decals, and custom branded keychains.</p>
           <div class="showcase-items" id="showcaseItems">
             <span>Business cards</span><span>Service guide flyer</span><span>Vinyl decal sheet</span><span>Branded keychain</span><span>Service clipboard</span><span>Workshop stationery</span>
           </div>
@@ -711,18 +776,27 @@ footer{padding:34px 0 45px;color:#626b82;font-size:11px}
       <p class="showcase-disclaimer">Concept demonstration only: all physical mockups shown above are AI-assisted studio visualizations illustrating how MIRAH designs unified brand systems. They do not represent pre-manufactured stock, and actual production runs are quoted individually after confirming dimensions, materials, and finishing.</p>
     </div>
 
+    <dialog class="showcase-dialog" id="showcaseDialog" aria-labelledby="showcaseDialogTitle">
+      <div class="showcase-dialog-head">
+        <strong id="showcaseDialogTitle">Studio Mockup Inspection</strong>
+        <button class="showcase-dialog-close" id="showcaseDialogClose" type="button" aria-label="Close mockup preview">×</button>
+      </div>
+      <img id="showcaseDialogImg" src="/assets/images/showcase-automotive.webp" alt="">
+      <p id="showcaseDialogNote"></p>
+    </dialog>
+
     <div class="standards-grid" aria-label="MIRAH production standards">
       <div class="standard-card">
         <b>Print &amp; Cutting Precision</b>
-        <p>Every print and vinyl file is prepared with vector master artwork, exact physical dimensions, 300+ DPI where rasterized, bleed and safe zones, applicable CMYK profiles, clear space, cut paths, weeding, and proof approval.</p>
+        <p>Every print and vinyl file is prepared with vector master artwork, physical dimensions, 300+ DPI where rasterized, bleed and safe areas, CMYK profiles, cut paths, weeding, transfer, and proof approval.</p>
       </div>
       <div class="standard-card">
         <b>3D Design &amp; Fabrication Discipline</b>
-        <p>3D work accounts for exact millimeter tolerances, material selection, slicing profiles, layer height, infill, support removal, surface finishing, and practical test prints before final batch production.</p>
+        <p>3D work accounts for exact millimeter dimensions, material selection, slicer profiles, layer height, infill, supports, surface finishing, and tolerances before final production.</p>
       </div>
       <div class="standard-card">
         <b>Honest Scope &amp; Realistic Quoting</b>
-        <p>We never invent turnaround promises, machine capacity, or blanket pricing. Every project receives a measured quote distinguishing in-house production from external print partner runs.</p>
+        <p>We never invent turnaround times, machine capacity, or blanket pricing. Each job receives a measured estimate distinguishing in-house production from external print partner runs.</p>
       </div>
     </div>
   </div>
@@ -839,7 +913,8 @@ footer{padding:34px 0 45px;color:#626b82;font-size:11px}
     if(progress)progress.style.transform='scaleX('+(max>0?window.scrollY/max:0)+')';
     if(header)header.classList.toggle('scrolled',window.scrollY>18);
   }
-  window.addEventListener('scroll',onScroll,{passive:true}); requestAnimationFrame(onScroll);
+  window.addEventListener('scroll',onScroll,{passive:true});
+  if(window.scrollY>0)requestAnimationFrame(onScroll);
 
   /* Reveal: content is visible in CSS by default. This only starts a
      gentle entrance animation; if JS or the observer fails, nothing hides. */

@@ -100,11 +100,14 @@ test("AutoFix Pro and Synapto include responsive, keyboard, and reduced-motion s
   assert.match(autofix, /id="formStatus" role="status" aria-live="polite"/);
   assert.match(autofix, /Nothing is sent or stored/);
   assert.match(autofix, /<img[^>]*src="\/assets\/images\/autofix-pro-hero\.webp"[^>]*loading="eager"[^>]*fetchpriority="high"/i);
-  assert.match(autofix, /<img[^>]*src="\/assets\/images\/autofix-coupe\.webp"[^>]*loading="eager"[^>]*fetchpriority="high"/i);
+  assert.match(autofix, /<img[^>]*src="\/assets\/images\/autofix-coupe-isolated\.webp"[^>]*loading="eager"[^>]*fetchpriority="high"/i);
   assert.ok(!autofix.includes('class="car-art"'), "AutoFix Pro should use professional automotive imagery instead of a wireframe SVG car");
   const autofixImage = fs.readFileSync(path.join(root, "assets/images/autofix-pro-hero.webp"));
   assert.equal(autofixImage.subarray(0, 4).toString("ascii"), "RIFF");
   assert.equal(autofixImage.subarray(8, 12).toString("ascii"), "WEBP");
+  const isolatedCoupe = fs.readFileSync(path.join(root, "assets/images/autofix-coupe-isolated.webp"));
+  assert.equal(isolatedCoupe.subarray(0, 4).toString("ascii"), "RIFF");
+  assert.equal(isolatedCoupe.subarray(8, 12).toString("ascii"), "WEBP");
   const synapto = fs.readFileSync(path.join(root, "samples/technology/synapto/index.html"), "utf8");
   assert.match(synapto, /business-cards/);
   assert.match(synapto, /Responsive identity preview/);
@@ -112,10 +115,12 @@ test("AutoFix Pro and Synapto include responsive, keyboard, and reduced-motion s
   assert.match(synapto, /showcase-technology\.webp/);
 
   const home = fs.readFileSync(path.join(root, "index.html"), "utf8");
+  assert.match(home, /src="\/assets\/images\/autofix-coupe-isolated\.webp"/);
   assert.match(home, /src="\/assets\/images\/autofix-coupe\.webp"/);
   assert.match(home, /src="\/assets\/images\/synapto-preview\.webp"/);
   assert.match(home, /id="brand-print"/);
   assert.match(home, /id="brand-showcase"/);
+  assert.match(home, /id="showcaseDialog"/);
   for (const showcaseAsset of [
     "showcase-automotive.webp",
     "showcase-technology.webp",
