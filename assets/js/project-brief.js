@@ -38,11 +38,15 @@
     reviewButton.focus();
   }
   need.addEventListener("change",updateService);updateService();
-  document.querySelectorAll("[data-brief-service]").forEach(function(link){
-    link.addEventListener("click",function(){
-      var selected=link.getAttribute("data-brief-service");
-      if(serviceCopy[selected]){need.value=selected;updateService();}
-    });
+  document.addEventListener("click",function(event){
+    var link=event.target.closest("[data-brief-service]");
+    if(!link)return;
+    var selected=link.getAttribute("data-brief-service");
+    if(serviceCopy[selected]){
+      need.value=selected;
+      updateService();
+      if(!reviewScreen.hidden){showQuestions();}
+    }
   });
   reviewButton.addEventListener("click",function(){
     if(!validateBrief())return;

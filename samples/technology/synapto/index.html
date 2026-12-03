@@ -145,6 +145,14 @@
       }
       nodeButtons.forEach(function(btn,i){
         btn.addEventListener('click',function(){selectNode(i);});
+        btn.addEventListener('keydown',function(e){
+          var idx=null;
+          if(e.key==='ArrowRight'||e.key==='ArrowDown')idx=(i+1)%nodeButtons.length;
+          else if(e.key==='ArrowLeft'||e.key==='ArrowUp')idx=(i-1+nodeButtons.length)%nodeButtons.length;
+          else if(e.key==='Home')idx=0;
+          else if(e.key==='End')idx=nodeButtons.length-1;
+          if(idx!==null){e.preventDefault();nodeButtons[idx].focus();selectNode(idx);}
+        });
       });
 
       var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;

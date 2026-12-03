@@ -176,17 +176,4 @@
       }
     });
   });
-
-  /* Sync data-brief-service clicks (including dynamic showcase CTA) to the brief form select. */
-  document.addEventListener("click", function (event) {
-    var trigger = event.target.closest("[data-brief-service]");
-    if (!trigger) return;
-    var needSelect = document.getElementById("need");
-    if (!needSelect) return;
-    var service = trigger.getAttribute("data-brief-service");
-    if (service && Array.prototype.some.call(needSelect.options, function (opt) { return opt.value === service; })) {
-      needSelect.value = service;
-      needSelect.dispatchEvent(new Event("change", { bubbles: true }));
-    }
-  });
 })();
