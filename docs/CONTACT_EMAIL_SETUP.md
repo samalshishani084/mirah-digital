@@ -6,6 +6,8 @@ The main website posts the project enquiry to `/api/contact`, served by the Netl
 
 `info@mirahdigital.com` (or the optional `MIRAH_CONTACT_EMAIL` override)
 
+*(Note: Per founder directive on 2026-12-03, public-facing website contact details display `+1 (973) 330-7727` and `sam@mirahdigital.com`, while internal form delivery remains routed to `info@mirahdigital.com`.)*
+
 The visitor's email address is used as the reply-to address, so replies can go directly to the person who submitted the form.
 
 The endpoint does not save enquiries in a database or CRM.

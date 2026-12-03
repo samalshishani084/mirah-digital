@@ -56,11 +56,11 @@ h1,h2,h3,p{margin-top:0}
 .topline{position:fixed;top:0;left:0;right:0;z-index:100;height:3px;background:var(--grad);transform-origin:left;transform:scaleX(0)}
 header{position:sticky;top:0;z-index:50;background:rgba(247,248,252,.88);backdrop-filter:blur(16px);border-bottom:1px solid rgba(225,229,240,.8);transition:box-shadow .3s}
 header.scrolled{box-shadow:0 8px 30px rgba(35,42,83,.07)}
-.nav{min-height:82px;display:flex;align-items:center;justify-content:space-between;gap:20px}
-.brand{display:flex;align-items:center;gap:13px;flex:none}
-.brand svg{width:64px;height:47px;overflow:visible}
-.brandname{font:800 25px/1 Manrope,sans-serif;letter-spacing:.08em}
-.brandname small{display:block;font:700 11px/1.5 "DM Sans",sans-serif;letter-spacing:.34em;color:#626b82;margin-top:5px}
+.nav{min-height:98px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:15px;flex:none}
+.brand svg{width:83px;height:61px;overflow:visible}
+.brandname{font:800 32px/1 Manrope,sans-serif;letter-spacing:.07em}
+.brandname small{display:block;font:700 13px/1.4 "DM Sans",sans-serif;letter-spacing:.32em;color:#626b82;margin-top:6px}
 .navlinks{display:flex;align-items:center;gap:28px;color:#59627a;font-size:13px;font-weight:600}
 .navlinks a{position:relative;padding:6px 0}
 .navlinks a:hover{color:var(--violet)}
@@ -225,10 +225,11 @@ h1{font:800 clamp(44px,5.6vw,72px)/1.03 Manrope,sans-serif;letter-spacing:-.06em
 .form-status[role="status"]{line-height:1.55}
 .honeypot{position:absolute!important;left:-10000px!important;top:auto!important;width:1px!important;height:1px!important;overflow:hidden!important}
 
-.contact-details{display:grid;gap:10px;margin-top:22px}
-.contact-details a{display:grid;gap:2px;width:fit-content;color:var(--ink)}
-.contact-details a span{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:800}
-.contact-details a strong{font-size:14px;font-weight:700}
+.contact-details{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.contact-details a{display:grid;gap:3px;min-width:215px;padding:12px 16px;border-radius:14px;background:rgba(255,255,255,.94);border:1px solid #dfe3f3;box-shadow:0 8px 20px rgba(35,42,83,.05);color:var(--ink);transition:border-color .2s,transform .2s,box-shadow .2s}
+.contact-details a:hover{border-color:#b7a5ff;transform:translateY(-1px);box-shadow:0 12px 24px rgba(92,71,168,.1)}
+.contact-details a span{font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:#59627a;font-weight:800}
+.contact-details a strong{font-size:16px;font-weight:800;color:var(--ink)}
 .contact-details a:hover strong{color:var(--violet)}
 .footer-contact{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
 .footer-contact a{color:#626b82;font-weight:600}
@@ -286,11 +287,11 @@ footer{padding:34px 0 45px;color:#626b82;font-size:11px}
 @keyframes rise{from{opacity:.01;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
 
 /* ---------- Responsive ---------- */
-@media(max-width:1060px){
-  .navlinks{gap:18px}
+@media(max-width:1120px){
+  .navlinks{gap:16px}
 }
 @media(max-width:900px){
-  .navlinks{display:none;position:absolute;top:82px;left:0;right:0;background:rgba(251,251,255,.97);padding:14px 22px 18px;border-bottom:1px solid var(--line);box-shadow:0 18px 28px rgba(17,21,47,.06);flex-direction:column;align-items:stretch;gap:0}
+  .navlinks{display:none;position:absolute;top:98px;left:0;right:0;background:rgba(251,251,255,.97);padding:14px 22px 18px;border-bottom:1px solid var(--line);box-shadow:0 18px 28px rgba(17,21,47,.06);flex-direction:column;align-items:stretch;gap:0}
   .navlinks.open{display:flex}
   .navlinks a{padding:13px 0;border-bottom:1px solid #eef0f5}
   .navlinks a.active::after{display:none}
@@ -307,12 +308,12 @@ footer{padding:34px 0 45px;color:#626b82;font-size:11px}
 }
 @media(max-width:650px){
   .container{width:calc(100% - 32px)}
-  .nav{min-height:76px}
+  .nav{min-height:88px}
   .brand{gap:11px}
-  .brand svg{width:56px;height:41px}
-  .brandname{font-size:22px}
-  .brandname small{font-size:9.5px;letter-spacing:.32em}
-  .navlinks{top:76px}
+  .brand svg{width:72px;height:53px}
+  .brandname{font-size:27px}
+  .brandname small{font-size:11px;letter-spacing:.29em}
+  .navlinks{top:88px}
   .hero{padding:40px 0 44px;gap:24px}
   h1{font-size:clamp(40px,11vw,54px)}
   .hero-copy{font-size:15px}
@@ -368,8 +369,8 @@ footer{padding:34px 0 45px;color:#626b82;font-size:11px}
       "name": "MIRAH Digital",
       "url": "https://mirahdigital.com/",
       "description": "Independent digital studio serving businesses across the United States with website design, digital experiences, brand identity, SEO foundations, and practical AI workflow solutions.",
-      "email": "info@mirahdigital.com",
-      "telephone": "+1-973-370-4413",
+      "email": "sam@mirahdigital.com",
+      "telephone": "+1-973-330-7727",
       "areaServed": {
         "@type": "Country",
         "name": "United States"
@@ -377,8 +378,8 @@ footer{padding:34px 0 45px;color:#626b82;font-size:11px}
       "contactPoint": {
         "@type": "ContactPoint",
         "contactType": "business inquiries",
-        "email": "info@mirahdigital.com",
-        "telephone": "+1-973-370-4413",
+        "email": "sam@mirahdigital.com",
+        "telephone": "+1-973-330-7727",
         "availableLanguage": ["English"]
       }
     },
@@ -605,8 +606,8 @@ footer{padding:34px 0 45px;color:#626b82;font-size:11px}
   <div class="contact reveal">
     <div><span class="kicker">Start with a conversation</span><h2>What should your<br><span class="gradient">website do better?</span></h2><p>Tell us what your business does and what you need. This short project brief helps us understand the right next step — without pressure or a complicated sales process.</p><p style="font-size:12px">MIRAH DIGITAL · Serving businesses across the United States</p>
       <div class="contact-details" aria-label="MIRAH Digital contact details">
-        <a href="tel:+19733704413"><span>Business phone</span><strong>+1 (973) 370-4413</strong></a>
-        <a href="mailto:info@mirahdigital.com"><span>Email</span><strong>info@mirahdigital.com</strong></a>
+        <a href="tel:+19733307727"><span>Direct phone</span><strong>+1 (973) 330-7727</strong></a>
+        <a href="mailto:sam@mirahdigital.com"><span>Direct email</span><strong>sam@mirahdigital.com</strong></a>
       </div>
     </div>
     <form class="brief-form" id="briefForm" aria-label="Project enquiry form" novalidate>
@@ -662,7 +663,7 @@ footer{padding:34px 0 45px;color:#626b82;font-size:11px}
     <div class="mirah-footer-brand"><div class="footer-brand">MIRAH DIGITAL<span>WE TRANSFORM BUSINESSES FOR THE DIGITAL AGE</span></div><small>Independent digital studio</small></div>
     <div>Website design · Optimization · AI workflows · Local growth</div>
     <nav class="mirah-footer-nav" aria-label="Footer navigation"><a href="#portfolio">Portfolio</a><a href="#contact">Contact</a><a href="#home">Back to top ↑</a></nav>
-    <div class="mirah-footer-contact" aria-label="Contact MIRAH Digital"><a href="tel:+19733704413">+1 (973) 370-4413</a><a href="mailto:info@mirahdigital.com">info@mirahdigital.com</a></div>
+    <div class="mirah-footer-contact" aria-label="Contact MIRAH Digital"><a href="tel:+19733307727">+1 (973) 330-7727</a><a href="mailto:sam@mirahdigital.com">sam@mirahdigital.com</a></div>
   </div>
   <p style="margin:18px 0 0">© <span id="year">2026</span> MIRAH Digital.</p>
 </footer>
@@ -806,8 +807,8 @@ footer{padding:34px 0 45px;color:#626b82;font-size:11px}
   }
   function offlineAssistantReply(question){
     var arabic=/[\u0600-\u06ff]/.test(question);
-    if(arabic)return 'يمكنني تقديم إرشاد أولي حول المواقع، والظهور المحلي، والهوية الرقمية، وأتمتة سير العمل. تواصل مع MIRAH عبر info@mirahdigital.com أو +1 (973) 370-4413.';
-    return 'I can share initial guidance about websites, local search, digital identity, and workflow automation. Contact MIRAH at info@mirahdigital.com or +1 (973) 370-4413.';
+    if(arabic)return 'يمكنني تقديم إرشاد أولي حول المواقع، والظهور المحلي، والهوية الرقمية، وأتمتة سير العمل. تواصل مع MIRAH عبر sam@mirahdigital.com أو +1 (973) 330-7727.';
+    return 'I can share initial guidance about websites, local search, digital identity, and workflow automation. Contact MIRAH at sam@mirahdigital.com or +1 (973) 330-7727.';
   }
   async function sendAssistantQuestion(question){
     var clean=question.trim();

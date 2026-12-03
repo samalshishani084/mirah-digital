@@ -168,3 +168,19 @@ This entry supersedes earlier test counts and preview recency statements above w
   1. Copy the working Resend sending key (`****************aJ6F`) into Netlify **Production** context for `RESEND_API_KEY` (currently still `****************wYdR`; Netlify API masks secrets and cannot transfer across contexts).
   2. Mark PR #7 Ready & Merge into `main` on GitHub (`mergeable: true`, `mergeable_state: "clean"` — held to avoid triggering Vercel `main` auto-deploy prior to cutover).
   3. Add `mirahdigital.com` + `www.mirahdigital.com` in Netlify Dashboard (**Domain management**) and update Porkbun DNS (`@` `A` -> `75.2.60.5` or `ALIAS` -> `apex-loadbalancer.netlify.app`; `www` `CNAME` -> `mirah-digital.netlify.app`), preserving all mail/Google TXT records, then verify HTTPS + run one controlled `mirahdigital.com` production enquiry test + submit sitemap in Google Search Console.
+
+## MIRAH-LAUNCH-001 Founder Contact & Logo Correction — 2026-12-03 05:22 UTC
+
+- **Public direct contact updated across all 11 HTML routes, JSON-LD metadata, `api/assistant.js`, `assets/js/project-brief.js`, and tests:**
+  - Public phone: `+1 (973) 330-7727` (`tel:+19733307727`)
+  - Public email: `sam@mirahdigital.com` (`mailto:sam@mirahdigital.com`)
+  - Elevated `.contact-details` card styling in `index.html` and prominent `.mirah-footer-contact` links in `assets/css/navigation-accessibility.css`.
+  - **Internal form delivery preserved:** `api/contact.js` continues delivering enquiries internally to `info@mirahdigital.com` with `Reply-To` unchanged and no Resend credential changes.
+- **MIRAH Digital logo enlarged (~30% additional scale):**
+  - `index.html`: `83x61` SVG / `32px` wordmark / `13px` subtitle on desktop (`nav` `98px`); `72x53` SVG / `27px` wordmark / `11px` subtitle on mobile (`<=650px`, `nav` `88px`).
+  - `services/*/index.html`: `80x55` SVG / `31px` wordmark / `13.5px` subtitle (`nav` `98px`).
+- **Live Netlify production deployment & verification:**
+  - Deployed to Netlify production: `6b10fc7410235dac70f301bd` (`https://mirah-digital.netlify.app`, `state: ready`, `context: production`).
+  - `node --test`: **35 passed, 0 failed**; `git diff --check`: passed; `dist/` grep for legacy public phone/email (`370-4413`, `info@mirahdigital.com`): **0** matches.
+  - Live `POST /api/assistant` on `https://mirah-digital.netlify.app` returned `sam@mirahdigital.com` and `+1 (973) 330-7727` in both English and Arabic (`mode: "fallback"`).
+  - Live headless Edge captures on `https://mirah-digital.netlify.app/` at `1440x900` and `390x844` verified `0` horizontal overflow, `0` wrapped nav links, `0` console errors, enlarged logo (`83x61` desktop / `72x53` mobile), and visible direct contact cards and footer links.

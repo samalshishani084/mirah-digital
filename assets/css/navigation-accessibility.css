@@ -73,6 +73,12 @@
   min-height: 44px;
   color: inherit;
 }
+.mirah-footer-contact a {
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: rgba(112, 70, 237, 0.35);
+  text-underline-offset: 3px;
+}
 .mirah-footer-nav a:hover,
 .mirah-footer-contact a:hover {
   text-decoration: underline;
