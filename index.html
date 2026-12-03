@@ -710,7 +710,7 @@ footer{padding:34px 0 45px;color:#626b82;font-size:11px}
     if(progress)progress.style.transform='scaleX('+(max>0?window.scrollY/max:0)+')';
     if(header)header.classList.toggle('scrolled',window.scrollY>18);
   }
-  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  window.addEventListener('scroll',onScroll,{passive:true}); requestAnimationFrame(onScroll);
 
   /* Reveal: content is visible in CSS by default. This only starts a
      gentle entrance animation; if JS or the observer fails, nothing hides. */

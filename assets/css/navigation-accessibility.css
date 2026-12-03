@@ -58,7 +58,7 @@
   gap: 12px 22px;
 }
 .mirah-footer-brand { display: grid; gap: 3px; }
-.mirah-footer-brand small { font-size: .88em; opacity: .82; }
+.mirah-footer-brand small { font-size: .88em; }
 .mirah-footer-nav,
 .mirah-footer-contact {
   display: flex;
@@ -77,7 +77,6 @@
   font-weight: 800;
   letter-spacing: .08em;
   text-transform: uppercase;
-  opacity: .85;
 }
 .mirah-footer-nav a,
 .mirah-footer-contact a {

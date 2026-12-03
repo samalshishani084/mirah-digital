@@ -197,3 +197,20 @@ This entry supersedes earlier test counts and preview recency statements above w
   - Deployed to Netlify production: `6b10fe7519777acd77f303d9` (`https://mirah-digital.netlify.app`, `state: ready`, `context: production`, functions: `contact`, `assistant`).
   - Live API checks on `https://mirah-digital.netlify.app`: `GET /api/contact` (`405`), empty `POST /api/contact` (`400`), and `POST /api/assistant` in English & Arabic (`200`, `mode: "fallback"`) returned both Company (`info@mirahdigital.com`, `+1 (973) 370-4413`) and General Manager (`sam@mirahdigital.com`, `+1 (973) 330-7727`) channels.
   - Live headless Edge captures at `1440x900` and `390x844` verified `0` horizontal overflow, `0` wrapped nav links, `0` console errors, `83x61` / `72x53` header logo, and all 4 `tel:` / 4 `mailto:` links rendered cleanly across contact cards and footer.
+
+## MIRAH-LAUNCH-FINAL Portfolio Polish, Accessibility Contrast & Production Verification — 2026-12-03 06:24 UTC
+
+- **AutoFix Pro visual & form polish (`samples/automotive/autofix-pro/index.html`, `assets/images/autofix-pro-hero.webp`, `qa-artifacts/autofix-pro-*.png`, `tests/portfolio.test.js`):**
+  - Replaced the flat SVG car wireframe placeholder in `.hero-art` with an AI-generated editorial automotive diagnostics bay WebP asset (`assets/images/autofix-pro-hero.webp`, `1200x805`, `58,294` bytes, `RIFF...WEBP`), gradient scrim, and full-width `.output-wrap` styling (`44px` copy button touch target).
+  - Updated responsive screenshot matrix `qa-artifacts/autofix-pro-*.png` (`360px`–`1920px`) and added WebP/imagery regression assertions in `tests/portfolio.test.js`.
+- **Accessibility & main-thread polish (`assets/css/navigation-accessibility.css`, `index.html`):**
+  - Removed washed-out footer label/subtitle opacity (`0.82` / `0.85`) in `assets/css/navigation-accessibility.css`, raising homepage Lighthouse Accessibility from `97` to **`100`** on desktop and mobile (`color-contrast` passing cleanly).
+  - Deferred initial `onScroll()` call via `requestAnimationFrame` in `index.html` to avoid synchronous initial layout reflow.
+- **Final frozen production deploy & verified metrics (`https://mirah-digital.netlify.app`):**
+  - Netlify production deploy ID: `6b110a859ef5386790723ac7` (`state: ready`, `context: production`, functions: `contact`, `assistant`).
+  - `node scripts/build-public.mjs`: staged clean `dist/`; `node --test`: **35 passed, 0 failed**; `git diff --check`: passed.
+  - All 11 live routes verified on desktop (`1440x900`) and mobile (`390x844`) with `0` horizontal overflow, `0` console errors, dual contact channels active across all pages, working English/Arabic `"Basic guidance · not AI"` assistant fallback, interactive tabs, and AutoFix Pro local demo summary.
+  - **Measured Lighthouse 13.7.0 (`https://mirah-digital.netlify.app`):**
+    - Homepage desktop (`6b110a859ef5386790723ac7`): **Performance 99 / Accessibility 100 / Best Practices 100 / SEO 100 / Agentic Browsing 100**.
+    - Homepage mobile (`6b110a859ef5386790723ac7`, throttled headless Edge emulation): **Performance 78 / Accessibility 100 / Best Practices 100 / SEO 100 / Agentic Browsing 100** (note: `total-blocking-time` / `mainthread-work-breakdown` under CPU-throttled emulation is the sole exception below the `90+` mobile performance target).
+    - AutoFix Pro desktop (`6b110621f64081c1292a0fc1`): **Performance 100 / Accessibility 100 / Best Practices 100 / SEO 100**; AutoFix Pro mobile: **Performance 93 / Accessibility 100 / Best Practices 100 / SEO 100**.
