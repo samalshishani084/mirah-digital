@@ -245,9 +245,9 @@ h1{font:800 clamp(44px,5.6vw,72px)/1.03 Manrope,sans-serif;letter-spacing:-.06em
 .vision-card p{font-size:11px;line-height:1.65;color:var(--muted);margin:10px 0 0}
 .vision-wide{grid-column:1/-1}
 /* ---------- MIRAH Assistant ---------- */
-.assistant-launch{position:fixed;right:22px;bottom:22px;z-index:120;border:0;border-radius:999px;padding:13px 18px;background:var(--grad);color:#fff;box-shadow:0 14px 35px rgba(65,48,130,.25);font-weight:800;font-size:13px;display:flex;align-items:center;gap:9px;cursor:pointer}
+.assistant-launch{position:fixed;left:22px;bottom:22px;z-index:120;border:0;border-radius:999px;padding:13px 18px;background:var(--grad);color:#fff;box-shadow:0 14px 35px rgba(65,48,130,.25);font-weight:800;font-size:13px;display:flex;align-items:center;gap:9px;cursor:pointer}
 .assistant-launch .assistant-spark{font-size:18px}
-.assistant-panel{position:fixed;right:22px;bottom:82px;z-index:120;width:min(370px,calc(100vw - 28px));height:min(520px,calc(100vh - 120px));display:none;flex-direction:column;overflow:hidden;border:1px solid #e5e7f0;border-radius:22px;background:#fff;box-shadow:0 24px 70px rgba(23,28,57,.2)}
+.assistant-panel{position:fixed;left:22px;bottom:82px;z-index:120;width:min(370px,calc(100vw - 28px));height:min(520px,calc(100vh - 120px));display:none;flex-direction:column;overflow:hidden;border:1px solid #e5e7f0;border-radius:22px;background:#fff;box-shadow:0 24px 70px rgba(23,28,57,.2)}
 .assistant-panel.open{display:flex}
 .assistant-head{padding:17px 18px;background:linear-gradient(115deg,#f0efff,#edf7ff 58%,#fff0f7);display:flex;align-items:center;justify-content:space-between;gap:12px}
 .assistant-head strong{display:block;font:800 15px Manrope,sans-serif}
@@ -266,8 +266,8 @@ h1{font:800 clamp(44px,5.6vw,72px)/1.03 Manrope,sans-serif;letter-spacing:-.06em
 @media(max-width:760px){
   .about-shell{grid-template-columns:1fr;padding:25px;gap:25px}
   .about-vision{grid-template-columns:1fr 1fr}
-  .assistant-launch{right:14px;bottom:14px}
-  .assistant-panel{right:14px;bottom:76px}
+  .assistant-launch{left:14px;bottom:14px}
+  .assistant-panel{left:14px;bottom:76px}
 }
 @media(max-width:440px){.about-vision{grid-template-columns:1fr}.vision-wide{grid-column:auto}}
 /* ---------- Footer ---------- */
