@@ -64,7 +64,20 @@
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 4px 16px;
+  gap: 8px 18px;
+}
+.mirah-footer-channel {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+.mirah-footer-label {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  opacity: .85;
 }
 .mirah-footer-nav a,
 .mirah-footer-contact a {
@@ -76,7 +89,7 @@
 .mirah-footer-contact a {
   font-weight: 700;
   text-decoration: underline;
-  text-decoration-color: rgba(112, 70, 237, 0.35);
+  text-decoration-color: currentColor;
   text-underline-offset: 3px;
 }
 .mirah-footer-nav a:hover,

@@ -225,12 +225,11 @@ h1{font:800 clamp(44px,5.6vw,72px)/1.03 Manrope,sans-serif;letter-spacing:-.06em
 .form-status[role="status"]{line-height:1.55}
 .honeypot{position:absolute!important;left:-10000px!important;top:auto!important;width:1px!important;height:1px!important;overflow:hidden!important}
 
-.contact-details{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
-.contact-details a{display:grid;gap:3px;min-width:215px;padding:12px 16px;border-radius:14px;background:rgba(255,255,255,.94);border:1px solid #dfe3f3;box-shadow:0 8px 20px rgba(35,42,83,.05);color:var(--ink);transition:border-color .2s,transform .2s,box-shadow .2s}
-.contact-details a:hover{border-color:#b7a5ff;transform:translateY(-1px);box-shadow:0 12px 24px rgba(92,71,168,.1)}
-.contact-details a span{font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:#59627a;font-weight:800}
-.contact-details a strong{font-size:16px;font-weight:800;color:var(--ink)}
-.contact-details a:hover strong{color:var(--violet)}
+.contact-details{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:24px}
+.contact-card{display:grid;gap:4px;padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.94);border:1px solid #dfe3f3;box-shadow:0 8px 20px rgba(35,42,83,.05)}
+.contact-card-label{font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:#59627a;font-weight:800;margin-bottom:2px}
+.contact-card a{display:inline-flex;align-items:center;min-height:44px;font-size:15px;font-weight:800;color:var(--ink);width:fit-content}
+.contact-card a:hover{color:var(--violet);text-decoration:underline;text-underline-offset:3px}
 .footer-contact{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
 .footer-contact a{color:#626b82;font-weight:600}
 .footer-contact a:hover{color:var(--violet)}
@@ -369,19 +368,28 @@ footer{padding:34px 0 45px;color:#626b82;font-size:11px}
       "name": "MIRAH Digital",
       "url": "https://mirahdigital.com/",
       "description": "Independent digital studio serving businesses across the United States with website design, digital experiences, brand identity, SEO foundations, and practical AI workflow solutions.",
-      "email": "sam@mirahdigital.com",
-      "telephone": "+1-973-330-7727",
+      "email": "info@mirahdigital.com",
+      "telephone": "+1-973-370-4413",
       "areaServed": {
         "@type": "Country",
         "name": "United States"
       },
-      "contactPoint": {
-        "@type": "ContactPoint",
-        "contactType": "business inquiries",
-        "email": "sam@mirahdigital.com",
-        "telephone": "+1-973-330-7727",
-        "availableLanguage": ["English"]
-      }
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "contactType": "business inquiries",
+          "email": "info@mirahdigital.com",
+          "telephone": "+1-973-370-4413",
+          "availableLanguage": ["English"]
+        },
+        {
+          "@type": "ContactPoint",
+          "contactType": "general manager direct",
+          "email": "sam@mirahdigital.com",
+          "telephone": "+1-973-330-7727",
+          "availableLanguage": ["English"]
+        }
+      ]
     },
     {
       "@type": "ProfessionalService",
@@ -606,8 +614,16 @@ footer{padding:34px 0 45px;color:#626b82;font-size:11px}
   <div class="contact reveal">
     <div><span class="kicker">Start with a conversation</span><h2>What should your<br><span class="gradient">website do better?</span></h2><p>Tell us what your business does and what you need. This short project brief helps us understand the right next step — without pressure or a complicated sales process.</p><p style="font-size:12px">MIRAH DIGITAL · Serving businesses across the United States</p>
       <div class="contact-details" aria-label="MIRAH Digital contact details">
-        <a href="tel:+19733307727"><span>Direct phone</span><strong>+1 (973) 330-7727</strong></a>
-        <a href="mailto:sam@mirahdigital.com"><span>Direct email</span><strong>sam@mirahdigital.com</strong></a>
+        <div class="contact-card">
+          <span class="contact-card-label">Company Contact</span>
+          <a href="tel:+19733704413">+1 (973) 370-4413</a>
+          <a href="mailto:info@mirahdigital.com">info@mirahdigital.com</a>
+        </div>
+        <div class="contact-card">
+          <span class="contact-card-label">Direct Contact — General Manager</span>
+          <a href="tel:+19733307727">+1 (973) 330-7727</a>
+          <a href="mailto:sam@mirahdigital.com">sam@mirahdigital.com</a>
+        </div>
       </div>
     </div>
     <form class="brief-form" id="briefForm" aria-label="Project enquiry form" novalidate>
@@ -663,7 +679,7 @@ footer{padding:34px 0 45px;color:#626b82;font-size:11px}
     <div class="mirah-footer-brand"><div class="footer-brand">MIRAH DIGITAL<span>WE TRANSFORM BUSINESSES FOR THE DIGITAL AGE</span></div><small>Independent digital studio</small></div>
     <div>Website design · Optimization · AI workflows · Local growth</div>
     <nav class="mirah-footer-nav" aria-label="Footer navigation"><a href="#portfolio">Portfolio</a><a href="#contact">Contact</a><a href="#home">Back to top ↑</a></nav>
-    <div class="mirah-footer-contact" aria-label="Contact MIRAH Digital"><a href="tel:+19733307727">+1 (973) 330-7727</a><a href="mailto:sam@mirahdigital.com">sam@mirahdigital.com</a></div>
+    <div class="mirah-footer-contact" aria-label="Contact MIRAH Digital"><div class="mirah-footer-channel"><span class="mirah-footer-label">Company</span><a href="tel:+19733704413">+1 (973) 370-4413</a><a href="mailto:info@mirahdigital.com">info@mirahdigital.com</a></div><div class="mirah-footer-channel"><span class="mirah-footer-label">Direct · General Manager</span><a href="tel:+19733307727">+1 (973) 330-7727</a><a href="mailto:sam@mirahdigital.com">sam@mirahdigital.com</a></div></div>
   </div>
   <p style="margin:18px 0 0">© <span id="year">2026</span> MIRAH Digital.</p>
 </footer>
@@ -807,8 +823,8 @@ footer{padding:34px 0 45px;color:#626b82;font-size:11px}
   }
   function offlineAssistantReply(question){
     var arabic=/[\u0600-\u06ff]/.test(question);
-    if(arabic)return 'يمكنني تقديم إرشاد أولي حول المواقع، والظهور المحلي، والهوية الرقمية، وأتمتة سير العمل. تواصل مع MIRAH عبر sam@mirahdigital.com أو +1 (973) 330-7727.';
-    return 'I can share initial guidance about websites, local search, digital identity, and workflow automation. Contact MIRAH at sam@mirahdigital.com or +1 (973) 330-7727.';
+    if(arabic)return 'يمكنني تقديم إرشاد أولي حول المواقع، والظهور المحلي، والهوية الرقمية، وأتمتة سير العمل. تواصل مع الشركة عبر info@mirahdigital.com أو +1 (973) 370-4413، أو مباشرة مع المدير العام عبر sam@mirahdigital.com أو +1 (973) 330-7727.';
+    return 'I can share initial guidance about websites, local search, digital identity, and workflow automation. Reach MIRAH at info@mirahdigital.com or +1 (973) 370-4413, or contact the General Manager directly at sam@mirahdigital.com or +1 (973) 330-7727.';
   }
   async function sendAssistantQuestion(question){
     var clean=question.trim();

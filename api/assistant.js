@@ -15,7 +15,7 @@ const SYSTEM_PROMPT = [
   "Audience: small and medium-sized businesses in the United States. Relevant sectors include automotive, home services, contractors, professional services, retail, education, and healthcare administration.",
   "Practical AI examples may include answering common customer questions, organizing enquiries, supporting follow-ups, and reducing repetitive administration. Do not claim these services are already deployed for a visitor.",
   "The website's project brief is the preferred way to start: direct the visitor to the Start a project / project brief section on the current page.",
-  "Company contact: sam@mirahdigital.com and +1 (973) 330-7727.",
+  "Company contact: info@mirahdigital.com and +1 (973) 370-4413. Direct General Manager contact: sam@mirahdigital.com and +1 (973) 330-7727. Keep both channels clearly distinguished.",
   "Never invent prices, packages, guarantees, client results, case studies, availability, timelines, integrations, or certifications. If asked about pricing, explain that it depends on scope and invite the visitor to submit a project brief.",
   "Be transparent: you are an AI assistant for MIRAH Digital, not a human employee. Do not claim a human has reviewed a request or that an enquiry has been submitted.",
   "Answer in the language used by the visitor (Arabic or English). Use clear, friendly, concise language. Ask at most one clarifying question at a time.",
@@ -28,16 +28,16 @@ function fallbackReply(question) {
   const text = String(question || "").toLowerCase();
   const arabic = /[\u0600-\u06ff]/.test(text);
   if (arabic) {
-    if (/سعر|أسعار|تكلفة|ميزانية|كم\s+(?:السعر|التكلفة|يكلف)/.test(text)) return "تختلف التكلفة بحسب نطاق المشروع والأهداف المطلوبة. أرسل موجز المشروع من النموذج وسنراجع احتياجاتك قبل اقتراح الخطوة المناسبة. يمكنك أيضًا التواصل عبر sam@mirahdigital.com أو ‎+1 (973) 330-7727.";
+    if (/سعر|أسعار|تكلفة|ميزانية|كم\s+(?:السعر|التكلفة|يكلف)/.test(text)) return "تختلف التكلفة بحسب نطاق المشروع والأهداف المطلوبة. أرسل موجز المشروع من النموذج وسنراجع احتياجاتك قبل اقتراح الخطوة المناسبة. يمكنك أيضًا التواصل مع الشركة عبر info@mirahdigital.com أو ‎+1 (973) 370-4413، أو مباشرة مع المدير العام عبر sam@mirahdigital.com أو ‎+1 (973) 330-7727.";
     if (/ذكاء|اصطناعي|أتمتة|سير العمل/.test(text)) return "تساعد MIRAH الشركات على تحديد فرص عملية لاستخدام الذكاء الاصطناعي وتحسين سير العمل، مثل تنظيم الاستفسارات وتقليل المهام المتكررة. نبدأ بفهم العملية الحالية ثم نوصي بخطوة مناسبة؛ لا نفترض أن الحل مطلوب قبل مراجعة احتياجك.";
     if (/موقع|ويب|تصميم|خدم|seo|محلي|تحسين|هوية|علامة/.test(text)) return "تقدم MIRAH تصميم المواقع وتطويرها، وتحسين المواقع الحالية، وأسس الظهور المحلي في البحث، والهوية الرقمية، والعناية بالمواقع. أخبرنا عن هدفك عبر موجز المشروع لنقترح خطوة عملية.";
-    if (/تواصل|ابدأ|مشروع|بريد|هاتف/.test(text)) return "يمكنك بدء موجز المشروع من قسم التواصل في الصفحة، أو مراسلتنا على sam@mirahdigital.com أو الاتصال على ‎+1 (973) 330-7727. لن يُرسل الموجز حتى تضغط زر الإرسال وتؤكد الطلب.";
+    if (/تواصل|ابدأ|مشروع|بريد|هاتف/.test(text)) return "يمكنك بدء موجز المشروع من قسم التواصل في الصفحة، أو مراسلة الشركة على info@mirahdigital.com أو ‎+1 (973) 370-4413، أو التواصل مباشرة مع المدير العام على sam@mirahdigital.com أو ‎+1 (973) 330-7727. لن يُرسل الموجز حتى تضغط زر الإرسال وتؤكد الطلب.";
     return "أستطيع تقديم إرشاد أولي حول المواقع، والظهور المحلي، والهوية الرقمية، وأتمتة سير العمل. شاركني هدفك التجاري باختصار، أو أرسل موجز المشروع إلى MIRAH لمراجعته.";
   }
-  if (/price|pricing|cost|budget|quote|how much/.test(text)) return "Project cost depends on the scope and goals. Share a project brief and MIRAH will review your needs before recommending a suitable next step. You can also email sam@mirahdigital.com or call +1 (973) 330-7727.";
+  if (/price|pricing|cost|budget|quote|how much/.test(text)) return "Project cost depends on the scope and goals. Share a project brief and MIRAH will review your needs before recommending a suitable next step. You can also reach Company Contact at info@mirahdigital.com or +1 (973) 370-4413, or General Manager Direct at sam@mirahdigital.com or +1 (973) 330-7727.";
   if (/ai|artificial intelligence|automation|workflow/.test(text)) return "MIRAH helps businesses identify practical ways to use AI and improve workflows, such as organizing enquiries or reducing repetitive administration. We start by understanding the current process and recommend a next step only after reviewing your needs.";
   if (/website|web design|seo|search|brand|identity|service/.test(text)) return "MIRAH offers website design and development, improvements to existing websites, local SEO foundations, brand and digital identity, and website care. Tell us your goal in the project brief and we can suggest a practical next step.";
-  if (/contact|start|project|email|phone/.test(text)) return "Start with the project brief in the contact section, or email sam@mirahdigital.com or call +1 (973) 330-7727. Your brief is only sent after you review and confirm it.";
+  if (/contact|start|project|email|phone/.test(text)) return "Start with the project brief in the contact section, reach Company Contact at info@mirahdigital.com or +1 (973) 370-4413, or contact the General Manager directly at sam@mirahdigital.com or +1 (973) 330-7727. Your brief is only sent after you review and confirm it.";
   return "I can share initial guidance about websites, local search, digital identity, and workflow automation. Tell me a little about your business goal, or send a project brief for MIRAH to review.";
 }
 

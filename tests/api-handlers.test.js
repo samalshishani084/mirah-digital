@@ -361,5 +361,20 @@ test("Netlify ESM functions expose routed paths, native rate limits, and defensi
     assert.equal(payload.ok, true);
     assert.equal(payload.mode, "fallback");
     assert.match(payload.reply, /website design and development/i);
+
+    const contactHelp = await assistantFunction.default(new Request("https://deploy-preview-7--mirah-digital.netlify.app/api/assistant", {
+      method: "POST",
+      headers: {
+        "content-type": "application/json",
+        origin: "https://deploy-preview-7--mirah-digital.netlify.app"
+      },
+      body: JSON.stringify({ messages: [{ role: "user", content: "How do I contact you?" }] })
+    }), { ip: "198.51.100.252" });
+    assert.equal(contactHelp.status, 200);
+    const contactPayload = await contactHelp.json();
+    assert.match(contactPayload.reply, /info@mirahdigital\.com/);
+    assert.match(contactPayload.reply, /\+1 \(973\) 370-4413/);
+    assert.match(contactPayload.reply, /sam@mirahdigital\.com/);
+    assert.match(contactPayload.reply, /\+1 \(973\) 330-7727/);
   });
 });

@@ -135,6 +135,7 @@ test("M5 portfolio art is an external WebP with context-appropriate loading", ()
   const m5 = fs.readFileSync(path.join(root, "samples/automotive/m5-unleashed/index.html"), "utf8");
   assert.match(m5, /<img[^>]*src="\/assets\/images\/m5-concept\.webp"[^>]*loading="eager"[^>]*fetchpriority="high"/i);
   assert.doesNotMatch(m5, /data:image\/webp;base64,/i);
-  assert.ok(m5.includes("mailto:sam@mirahdigital.com"), "M5 concept should use the approved public MIRAH email");
+  assert.ok(m5.includes("mailto:info@mirahdigital.com"), "M5 concept should include the company MIRAH inbox");
+  assert.ok(m5.includes("mailto:sam@mirahdigital.com"), "M5 concept should include the General Manager direct email");
   assert.ok(!m5.includes("hello@mirahdigital.com"), "M5 concept should not reference an alternate MIRAH inbox");
 });

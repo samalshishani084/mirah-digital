@@ -99,8 +99,12 @@ test("all pages share mobile navigation targets and official MIRAH contact detai
     const relative = path.relative(root, file);
     const html = fs.readFileSync(file, "utf8");
     assert.match(html, /href="\/assets\/css\/navigation-accessibility\.css"/, `${relative} must load shared responsive affordances`);
-    assert.match(html, /mailto:sam@mirahdigital\.com/i, `${relative} must show the approved public contact email`);
-    assert.match(html, /tel:\+19733307727/i, `${relative} must show the approved public phone`);
+    assert.match(html, /mailto:info@mirahdigital\.com/i, `${relative} must show the company email`);
+    assert.match(html, /tel:\+19733704413/i, `${relative} must show the company phone`);
+    assert.match(html, /mailto:sam@mirahdigital\.com/i, `${relative} must show the General Manager direct email`);
+    assert.match(html, /tel:\+19733307727/i, `${relative} must show the General Manager direct phone`);
+    assert.match(html, /Company/i, `${relative} must label Company contact`);
+    assert.match(html, /General Manager/i, `${relative} must label General Manager direct contact`);
     assert.match(html, /class="mirah-footer-nav"[^>]*aria-label="Footer navigation"|aria-label="Footer navigation"[^>]*class="mirah-footer-nav"/i, `${relative} must have the common MIRAH footer navigation`);
   }
 });

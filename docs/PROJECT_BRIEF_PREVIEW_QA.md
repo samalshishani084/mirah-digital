@@ -184,3 +184,16 @@ This entry supersedes earlier test counts and preview recency statements above w
   - `node --test`: **35 passed, 0 failed**; `git diff --check`: passed; `dist/` grep for legacy public phone/email (`370-4413`, `info@mirahdigital.com`): **0** matches.
   - Live `POST /api/assistant` on `https://mirah-digital.netlify.app` returned `sam@mirahdigital.com` and `+1 (973) 330-7727` in both English and Arabic (`mode: "fallback"`).
   - Live headless Edge captures on `https://mirah-digital.netlify.app/` at `1440x900` and `390x844` verified `0` horizontal overflow, `0` wrapped nav links, `0` console errors, enlarged logo (`83x61` desktop / `72x53` mobile), and visible direct contact cards and footer links.
+
+## MIRAH-LAUNCH-001 Dual-Channel Contact Correction — 2026-12-03 05:31 UTC
+
+- **Mandatory ADD (not replace) contact display implemented across all 11 HTML pages, JSON-LD `contactPoint`, `api/assistant.js`, `assets/js/project-brief.js`, `docs/CONTACT_EMAIL_SETUP.md`, and test suite:**
+  - **Company Contact:** `+1 (973) 370-4413` (`tel:+19733704413`) and `info@mirahdigital.com` (`mailto:info@mirahdigital.com`)
+  - **Direct Contact — General Manager:** `+1 (973) 330-7727` (`tel:+19733307727`) and `sam@mirahdigital.com` (`mailto:sam@mirahdigital.com`)
+  - Rendered side-by-side in labeled responsive `.contact-card` blocks on `#contact` and stacked labeled `.mirah-footer-channel` rows across all page footers.
+  - Preserved enlarged MIRAH Digital header logo (`83x61` desktop / `72x53` mobile; `80x55` on service pages) and internal `api/contact.js` delivery to `info@mirahdigital.com` with `Reply-To`.
+- **Live Netlify production deployment & verification:**
+  - Built public output (`node scripts/build-public.mjs`) and verified `node --test`: **35 passed, 0 failed**, `git diff --check`: passed.
+  - Deployed to Netlify production: `6b10fe7519777acd77f303d9` (`https://mirah-digital.netlify.app`, `state: ready`, `context: production`, functions: `contact`, `assistant`).
+  - Live API checks on `https://mirah-digital.netlify.app`: `GET /api/contact` (`405`), empty `POST /api/contact` (`400`), and `POST /api/assistant` in English & Arabic (`200`, `mode: "fallback"`) returned both Company (`info@mirahdigital.com`, `+1 (973) 370-4413`) and General Manager (`sam@mirahdigital.com`, `+1 (973) 330-7727`) channels.
+  - Live headless Edge captures at `1440x900` and `390x844` verified `0` horizontal overflow, `0` wrapped nav links, `0` console errors, `83x61` / `72x53` header logo, and all 4 `tel:` / 4 `mailto:` links rendered cleanly across contact cards and footer.
