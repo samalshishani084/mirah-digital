@@ -213,11 +213,11 @@ test("assistant fallback responds in Arabic and is clearly marked as non-AI", as
       body: { messages: [{ role: "user", content: "ما خدماتكم؟" }] }
     });
     assert.equal(response.statusCode, 200);
-    assert.deepEqual(response.json(), {
-      ok: true,
-      mode: "fallback",
-      reply: "تقدم MIRAH تصميم المواقع وتطويرها، وتحسين المواقع الحالية، وأسس الظهور المحلي في البحث، والهوية الرقمية، والعناية بالمواقع. أخبرنا عن هدفك عبر موجز المشروع لنقترح خطوة عملية."
-    });
+    assert.equal(response.json().ok, true);
+    assert.equal(response.json().mode, "fallback");
+    assert.match(response.json().reply, /تصميم المواقع/);
+    assert.match(response.json().reply, /الطباعة/);
+    assert.match(response.json().reply, /ثلاثية الأبعاد/);
   });
 });
 
@@ -288,6 +288,7 @@ test("project brief markup exposes the configured services and script targets", 
     "Local SEO",
     "AI / workflow solution",
     "Brand & Digital Identity",
+    "Print, Vinyl & 3D Production",
     "Website care and support",
     "Not sure yet"
   ];

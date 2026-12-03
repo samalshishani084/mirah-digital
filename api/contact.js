@@ -9,6 +9,7 @@ const ALLOWED_NEEDS = new Set([
   "Local SEO",
   "AI / workflow solution",
   "Brand & Digital Identity",
+  "Print, Vinyl & 3D Production",
   "Website care and support",
   "Not sure yet"
 ]);

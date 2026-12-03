@@ -99,3 +99,11 @@
 @media (max-width: 640px) {
   .mirah-footer-row { align-items: flex-start; flex-direction: column; }
 }
+footer {
+  padding-bottom: 88px !important;
+}
+@media (max-width: 650px) {
+  footer {
+    padding-bottom: 108px !important;
+  }
+}

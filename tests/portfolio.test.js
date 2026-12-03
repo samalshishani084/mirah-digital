@@ -100,6 +100,7 @@ test("AutoFix Pro and Synapto include responsive, keyboard, and reduced-motion s
   assert.match(autofix, /id="formStatus" role="status" aria-live="polite"/);
   assert.match(autofix, /Nothing is sent or stored/);
   assert.match(autofix, /<img[^>]*src="\/assets\/images\/autofix-pro-hero\.webp"[^>]*loading="eager"[^>]*fetchpriority="high"/i);
+  assert.match(autofix, /<img[^>]*src="\/assets\/images\/autofix-coupe\.webp"[^>]*loading="eager"[^>]*fetchpriority="high"/i);
   assert.ok(!autofix.includes('class="car-art"'), "AutoFix Pro should use professional automotive imagery instead of a wireframe SVG car");
   const autofixImage = fs.readFileSync(path.join(root, "assets/images/autofix-pro-hero.webp"));
   assert.equal(autofixImage.subarray(0, 4).toString("ascii"), "RIFF");
@@ -107,6 +108,25 @@ test("AutoFix Pro and Synapto include responsive, keyboard, and reduced-motion s
   const synapto = fs.readFileSync(path.join(root, "samples/technology/synapto/index.html"), "utf8");
   assert.match(synapto, /business-cards/);
   assert.match(synapto, /Responsive identity preview/);
+  assert.match(synapto, /synaptoCanvas/);
+  assert.match(synapto, /showcase-technology\.webp/);
+
+  const home = fs.readFileSync(path.join(root, "index.html"), "utf8");
+  assert.match(home, /src="\/assets\/images\/autofix-coupe\.webp"/);
+  assert.match(home, /src="\/assets\/images\/synapto-preview\.webp"/);
+  assert.match(home, /id="brand-print"/);
+  assert.match(home, /id="brand-showcase"/);
+  for (const showcaseAsset of [
+    "showcase-automotive.webp",
+    "showcase-technology.webp",
+    "showcase-hospitality.webp",
+    "showcase-healthcare.webp",
+    "showcase-fabrication.webp"
+  ]) {
+    const buf = fs.readFileSync(path.join(root, "assets/images", showcaseAsset));
+    assert.equal(buf.subarray(0, 4).toString("ascii"), "RIFF", `${showcaseAsset} must be RIFF`);
+    assert.equal(buf.subarray(8, 12).toString("ascii"), "WEBP", `${showcaseAsset} must be WEBP`);
+  }
 });
 
 test("security headers protect the site while allowing the documented static assets", () => {
