@@ -1,0 +1,76 @@
+{
+  "desktop_t05": {
+    "dash": 70.7522,
+    "dotOp": 0,
+    "nLetters": 12,
+    "lettersOp": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "desktop_t25": {
+    "dash": 0,
+    "dotOp": 1
+  },
+  "desktop_t32": {
+    "lettersOp": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "texts": "MIRAHDIGITAL"
+  },
+  "overflow": false,
+  "console_errors": [
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+  ],
+  "replay_dash_06": {
+    "dash": 62.9497
+  },
+  "replay_canvas_changed": true,
+  "parallax_topleft": {
+    "lockup": {
+      "px": "-5.064327485380117px",
+      "py": "-4.230769230769231px"
+    },
+    "mBtn": {
+      "px": "-5.064327485380117px",
+      "py": "-4.230769230769231px"
+    },
+    "lockupTransform": "matrix(1, 0, 0, 1, -175.064, -130.84)"
+  },
+  "mobile": {
+    "wordInside": true,
+    "wordW": 140.734375,
+    "stageW": 342,
+    "overflow": false,
+    "dash": 0
+  },
+  "mobile_replay_dash_06": 67.5964,
+  "reduced_motion": {
+    "dash": 0,
+    "dotOp": 1,
+    "lettersAllOne": true,
+    "nLetters": 12,
+    "anim": "none"
+  }
+}

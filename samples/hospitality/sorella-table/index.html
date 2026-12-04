@@ -1,36 +1,925 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#fbf6ee">
-<meta name="description" content="Sorella Table — a warm neighborhood restaurant website concept by MIRAH Digital.">
-<link rel="canonical" href="https://mirahdigital.com/samples/hospitality/sorella-table/">
-<meta property="og:type" content="website"><meta property="og:title" content="Sorella Table — Restaurant Website Concept | MIRAH Digital"><meta property="og:description" content="An editorial restaurant website concept built around atmosphere, menu discovery, and reservation enquiries."><meta property="og:url" content="https://mirahdigital.com/samples/hospitality/sorella-table/"><meta property="og:site_name" content="MIRAH Digital"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Sorella Table — Restaurant Website Concept | MIRAH Digital"><meta name="twitter:description" content="An editorial restaurant website concept built around atmosphere, menu discovery, and reservation enquiries.">
-<title>Sorella Table | Gather around good food — MIRAH Sample</title>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Sorella Table — The Shared Table. A fictional restaurant concept by MIRAH Digital: a meal that unfolds course by course, an editorial menu, a seasonal story, and a table you build yourself." />
+    <link rel="canonical" href="https://mirahdigital.com/samples/hospitality/sorella-table/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Sorella Table — The Shared Table">
+    <meta property="og:description" content="Sorella Table — The Shared Table. A fictional restaurant concept by MIRAH Digital: a meal that unfolds course by course, an editorial menu, a seasonal story, and a table you build yourself.">
+    <meta property="og:url" content="https://mirahdigital.com/samples/hospitality/sorella-table/">
+    <meta property="og:site_name" content="MIRAH Digital">
+    <meta property="og:image" content="https://mirahdigital.com/assets/images/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Sorella Table — The Shared Table">
+    <meta name="twitter:description" content="Sorella Table — The Shared Table. A fictional restaurant concept by MIRAH Digital: a meal that unfolds course by course, an editorial menu, a seasonal story, and a table you build yourself.">
+    <link rel="icon" href="data:," />
+    <title>Sorella Table — The Shared Table</title>
 <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-<style>
-:root{--ink:#28261f;--muted:#746e62;--paper:#fbf6ee;--cream:#f2e8d8;--rust:#b85c3b;--olive:#687451;--line:#e6dac8;--max:1160px}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:82px}body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans",sans-serif}a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #bd765a;outline-offset:3px}.wrap{width:min(var(--max),calc(100% - 44px));margin:auto}.skip{position:absolute;top:-60px;left:12px;background:#fff;padding:12px;z-index:99}.skip:focus{top:12px}.top{background:#2d3024;color:#f7eddd;text-align:center;padding:9px;font-size:10px;letter-spacing:.12em}.header{position:sticky;top:0;z-index:10;background:#fbf6eef0;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{font:700 20px "Playfair Display";letter-spacing:.02em}.brand span{color:var(--rust);font-style:italic}.links{display:flex;gap:25px;font-size:12px;color:#625c50}.btn{display:inline-flex;align-items:center;justify-content:center;border:0;padding:14px 21px;background:var(--rust);color:white;border-radius:3px;font-weight:700;font-size:11px;letter-spacing:.06em;cursor:pointer}.btn.alt{background:transparent;color:var(--ink);border:1px solid #cdbda8}.menu{display:none;background:transparent;border:1px solid var(--line);padding:10px 13px;color:var(--ink)}.mobile{display:none}.hero{padding:34px 0 48px;display:grid;grid-template-columns:.88fr 1.12fr;gap:32px;align-items:center}.eyebrow{font-size:10px;text-transform:uppercase;letter-spacing:.19em;font-weight:800;color:var(--rust)}h1,h2,h3{font-family:"Playfair Display",serif;font-weight:600;letter-spacing:-.035em}h1{font-size:clamp(48px,6vw,78px);line-height:.98;margin:17px 0}.hero p,.intro{font-size:14px;line-height:1.85;color:var(--muted);max-width:450px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin:23px 0}.hero-image{height:520px;position:relative;overflow:hidden;background:#d6c3a7}.hero-image img{width:100%;height:100%;object-fit:cover}.image-note{position:absolute;right:18px;bottom:18px;background:#fbf6eeeF;padding:14px 17px;font:italic 16px "Playfair Display";max-width:210px}.strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:17px 0;display:flex;justify-content:center;gap:30px;flex-wrap:wrap;color:var(--olive);font:600 12px "Playfair Display";font-style:italic}.section{padding:64px 0}.section-head{text-align:center;max-width:660px;margin:0 auto 27px}.section h2{font-size:clamp(34px,4vw,50px);margin:9px 0}.section-head p{color:var(--muted);font-size:13px;line-height:1.8}.menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.dish{background:#fffdf8;border:1px solid var(--line);padding:21px}.dish img{width:100%;height:185px;object-fit:cover;margin-bottom:15px}.dish small{font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--rust);font-weight:800}.dish h3{font-size:21px;margin:7px 0}.dish p{font-size:12px;line-height:1.7;color:var(--muted);margin:0}.story{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;background:var(--cream);padding:28px}.story img{width:100%;height:360px;object-fit:cover}.story p{font-size:13px;line-height:1.8;color:#665e50}.occasion{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.occasion article{padding:22px;border-top:2px solid var(--rust);background:#f4ecdf}.occasion h3{font-size:20px;margin:5px 0}.occasion p{font-size:12px;color:var(--muted);line-height:1.7}.booking{display:grid;grid-template-columns:.8fr 1.2fr;gap:26px;background:#2e3026;color:#fff8ed;padding:32px}.booking p{color:#d2cabb;font-size:13px;line-height:1.8}.booking .eyebrow{color:#e3a487}.form{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:grid;gap:6px}.field.full,.form button,.status{grid-column:1/-1}.field label{font-size:10px;color:#e5d8c5}.field input,.field select,.field textarea{width:100%;padding:12px;border:1px solid #77776a;background:#3b3d32;color:#fff8ed;border-radius:2px}.field textarea{min-height:75px}.status{display:none;font-size:12px;line-height:1.6;color:#cce3c3}.fine{font-size:10px;line-height:1.7;color:#938a7c;margin-top:20px}.footer{border-top:1px solid var(--line);padding:23px 0 88px;display:flex;justify-content:space-between;gap:12px;color:#7e7669;font-size:11px}
-.dish{transition:transform .28s cubic-bezier(.16,1,.3,1),box-shadow .28s ease}.dish:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(40,38,31,.08)}.dish img{transition:transform .45s cubic-bezier(.16,1,.3,1)}.dish:hover img{transform:scale(1.03)}.dish.hidden-dish{display:none}
-.menu-filters{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:22px}.menu-filter{min-height:44px;padding:9px 15px;border:1px solid #d5c5af;background:#fffdf8;color:#3b372d;font:700 12px "DM Sans",sans-serif;border-radius:999px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}.menu-filter.active{background:var(--rust);border-color:var(--rust);color:#fff}
-.packaging{display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:center;padding:28px;border:1px solid var(--line);background:#fffdf8}.packaging img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}.packaging-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.packaging-tags span{padding:7px 12px;border:1px solid var(--line);background:var(--paper);font-size:11px;font-weight:700;color:#5a5448}
-@media(max-width:800px){.links,.nav>.btn{display:none}.menu{display:block}.mobile.open{display:grid;gap:12px;padding:15px 22px;border-top:1px solid var(--line)}.hero{grid-template-columns:1fr}.hero-image{height:390px}.menu-grid{grid-template-columns:1fr 1fr}.story,.booking,.packaging{grid-template-columns:1fr}}
-@media(max-width:540px){.wrap{width:calc(100% - 28px)}.nav{height:65px}.hero{padding-top:27px;gap:17px}.hero-image{height:310px}.section{padding:45px 0}.menu-grid,.occasion,.form{grid-template-columns:1fr}.field.full,.form button,.status{grid-column:auto}.story,.booking{padding:19px}.story img{height:260px}.footer{display:block;padding-bottom:104px}.footer span{display:block;margin-top:9px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
-</style>  <link rel="stylesheet" href="/assets/css/navigation-accessibility.css">
-</head>
-<body><a class="skip" href="#main">Skip to content</a><div class="top">A neighborhood dining concept · Demonstration only</div>
-<header class="header"><div class="wrap nav"><a class="brand" href="/">sorella <span>table.</span></a><nav class="links" aria-label="Main navigation"><a href="#menu">The menu</a><a href="#story">Our story</a><a href="#gather">Gatherings</a></nav><a class="btn" href="#reserve">Request a table</a><button class="menu" id="menuButton" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="mobileNav">☰</button></div><nav class="mobile" id="mobileNav" aria-label="Mobile navigation"><a href="#menu">The menu</a><a href="#story">Our story</a><a href="#gather">Gatherings</a><a href="#reserve">Request a table</a></nav></header>
-<main id="main" tabindex="-1"><section class="wrap hero"><div><div class="eyebrow">Good food · Good company · Always welcome</div><h1>Come hungry.<br><em style="color:var(--rust)">Leave happy.</em></h1><p>A warm neighborhood table for seasonal plates, familiar favorites, and the kind of evenings that make you want to stay a little longer.</p><div class="actions"><a class="btn" href="#reserve">Request a table ↗</a><a class="btn alt" href="#menu">Explore the menu</a></div><p style="font:italic 15px 'Playfair Display';color:var(--olive)">Made for gathering, designed for remembering.</p></div><div class="hero-image"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1500&q=85" alt="Warmly lit restaurant dining room set for an evening meal"><div class="image-note">A place for your people.</div></div></section>
-<div class="strip"><span>Seasonal inspiration</span><span>Thoughtful hospitality</span><span>Gather around</span></div>
-<section class="wrap section" id="menu"><div class="section-head"><div class="eyebrow">A taste of the table</div><h2>Made to be shared.</h2><p>A sample menu layout that makes dishes easy to explore. Menu items shown are illustrative concepts, not a live restaurant menu.</p></div><div class="menu-filters" role="tablist" aria-label="Filter sample menu courses"><button type="button" class="menu-filter active" role="tab" aria-selected="true" data-course="all">All plates</button><button type="button" class="menu-filter" role="tab" aria-selected="false" data-course="kitchen">From the kitchen</button><button type="button" class="menu-filter" role="tab" aria-selected="false" data-course="fresh">Fresh &amp; bright</button><button type="button" class="menu-filter" role="tab" aria-selected="false" data-course="grill">From the grill</button></div><div class="menu-grid"><article class="dish" data-course="kitchen"><img src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=900&q=80" alt="Fresh pasta with herbs on a ceramic plate" loading="lazy"><small>From the kitchen</small><h3>Garden tagliatelle</h3><p>Fresh pasta, seasonal vegetables, herbs, and a bright finish.</p></article><article class="dish" data-course="fresh"><img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=80" alt="Colorful seasonal salad in a serving bowl" loading="lazy"><small>Fresh &amp; bright</small><h3>Market table salad</h3><p>Crunchy greens, roasted seasonal produce, and house dressing.</p></article><article class="dish" data-course="grill"><img src="https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=900&q=80" alt="Grilled fish with fresh vegetables" loading="lazy"><small>From the grill</small><h3>Coastal catch</h3><p>A simple, seasonal preparation with lemon and garden herbs.</p></article></div></section>
-<section class="wrap section" id="story"><div class="story"><img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1200&q=85" alt="Restaurant team preparing a welcoming dining space"><div><div class="eyebrow">A little about us</div><h2>More than a meal.<br>A place to belong.</h2><p>Sorella Table is a fictional neighborhood restaurant concept built around generous hospitality, seasonal inspiration, and a welcoming atmosphere. This story section can become the real owner's story, sourcing philosophy, and team introduction when a client project begins.</p><a class="btn alt" href="#reserve">Plan your visit</a></div></div></section>
-<section class="wrap section" id="gather"><div class="section-head"><div class="eyebrow">Bring everyone together</div><h2>Make room for a moment.</h2></div><div class="occasion"><article><h3>Weeknight dinner</h3><p>An easy evening out, with a table ready for good conversation.</p></article><article><h3>Family gatherings</h3><p>A welcoming setting for the people you love to bring together.</p></article><article><h3>Small celebrations</h3><p>Share the occasion with a simple enquiry to the restaurant team.</p></article></div></section>
-<section class="wrap section" id="packaging"><div class="packaging"><img src="/assets/images/showcase-hospitality.webp" width="1000" height="558" loading="lazy" decoding="async" alt="Sorella Table concept print and takeaway packaging mockup with embossed menu, cotton cards, and custom kraft box seal"><div><div class="eyebrow">Tabletop &amp; takeaway identity</div><h2>Beyond the dining room.</h2><p class="intro">Warm linen paper, blind-embossed seasonal menus, and sealed kraft takeaway boxes extend the neighborhood table aesthetic from dine-in to home delivery.</p><div class="packaging-tags"><span>Embossed menus</span><span>Cotton business cards</span><span>Kraft box seal labels</span><span>Supper cards</span></div></div></div></section>
-<section class="wrap section" id="reserve"><div class="booking"><div><div class="eyebrow">Your evening starts here</div><h2>Request a table.</h2><p>Share your preferred date and party size. This concept prepares an enquiry summary only; it does not check availability or confirm a reservation.</p></div><form class="form" id="bookingForm"><div class="field"><label for="guest">Your name</label><input id="guest" required placeholder="Full name"></div><div class="field"><label for="contact">Phone or email</label><input id="contact" required placeholder="Preferred contact"></div><div class="field"><label for="date">Preferred date</label><input id="date" type="date" required></div><div class="field"><label for="party">Party size</label><select id="party"><option>1–2 guests</option><option>3–4 guests</option><option>5–6 guests</option><option>7+ guests</option></select></div><div class="field full"><label for="note">A note for the team</label><textarea id="note" placeholder="Occasion or seating preference"></textarea></div><button class="btn" type="submit">Prepare reservation enquiry</button><div class="status" id="status" role="status" aria-live="polite"></div><div class="field full" id="outputWrap" hidden><label for="output">Enquiry summary — copy it manually</label><textarea id="output" rows="5" readonly></textarea></div></form></div><p class="fine">Fictional demonstration concept by MIRAH Digital. Sorella Table is not a real restaurant. Menu items and imagery are illustrative; no prices, hours, location, ratings, or availability are represented as real. This form does not send or confirm a booking. Real client deployments require verified menu content, licensed imagery, and an approved reservation workflow.</p></section></main>
-<footer class="wrap footer mirah-footer-row"><div class="mirah-footer-brand"><strong>MIRAH DIGITAL · HOSPITALITY CONCEPT</strong><small>Fictional concept work</small></div><nav class="mirah-footer-nav" aria-label="Footer navigation"><a href="/#portfolio">More MIRAH concepts</a><a href="/">Visit MIRAH Digital</a></nav><div class="mirah-footer-contact" aria-label="Contact MIRAH Digital"><div class="mirah-footer-channel"><span class="mirah-footer-label">Company</span><a href="tel:+19733704413">+1 (973) 370-4413</a><a href="mailto:info@mirahdigital.com">info@mirahdigital.com</a></div><div class="mirah-footer-channel"><span class="mirah-footer-label">Direct · General Manager</span><a href="tel:+19733307727">+1 (973) 330-7727</a><a href="mailto:sam@mirahdigital.com">sam@mirahdigital.com</a></div></div></footer>
-<script>
-(function(){var b=document.getElementById('menuButton'),n=document.getElementById('mobileNav');function set(v){n.classList.toggle('open',v);b.setAttribute('aria-expanded',String(v));b.setAttribute('aria-label',v?'Close navigation':'Open navigation');}b.addEventListener('click',function(){set(!n.classList.contains('open'));});n.addEventListener('click',function(e){if(e.target.closest('a'))set(false);});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&n.classList.contains('open')){set(false);b.focus();}});})();
-var menuFilters=Array.prototype.slice.call(document.querySelectorAll('.menu-filter'));
-menuFilters.forEach(function(btn,i){btn.addEventListener('click',function(){var c=btn.getAttribute('data-course');menuFilters.forEach(function(b){var on=b===btn;b.classList.toggle('active',on);b.setAttribute('aria-selected',String(on));});document.querySelectorAll('.dish').forEach(function(d){d.classList.toggle('hidden-dish',c!=='all'&&d.getAttribute('data-course')!==c);});});btn.addEventListener('keydown',function(e){var idx=null;if(e.key==='ArrowRight'||e.key==='ArrowDown')idx=(i+1)%menuFilters.length;else if(e.key==='ArrowLeft'||e.key==='ArrowUp')idx=(i-1+menuFilters.length)%menuFilters.length;else if(e.key==='Home')idx=0;else if(e.key==='End')idx=menuFilters.length-1;if(idx!==null){e.preventDefault();menuFilters[idx].focus();menuFilters[idx].click();}});});
-document.getElementById('bookingForm').addEventListener('submit',function(e){e.preventDefault();var summary=['SORELLA TABLE — DEMO RESERVATION ENQUIRY','Name: '+document.getElementById('guest').value,'Contact: '+document.getElementById('contact').value,'Preferred date: '+document.getElementById('date').value,'Party size: '+document.getElementById('party').value,'Note: '+document.getElementById('note').value].join('\n');document.getElementById('output').value=summary;document.getElementById('outputWrap').hidden=false;var s=document.getElementById('status');s.textContent='Enquiry prepared in this browser only. No availability was checked and no reservation was made.';s.style.display='block';});
-</script></body></html>
+<link rel="stylesheet" href="/assets/css/navigation-accessibility.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Karla:wght@400;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <style>
+      :root{
+        --cream:#FBF6EE;
+        --cream-2:#F4EAD9;
+        --paper:#FFFDF8;
+        --tomato:#B4442C;
+        --tomato-deep:#93351F;
+        --olive:#6B7250;
+        --olive-deep:#4E5539;
+        --charcoal:#2B2320;
+        --ink:#2B2320;
+        --muted:#6E5F52;
+        --gold:#C99B5F;
+        --line:rgba(43,35,32,.16);
+        --kraft:#C8A06B;
+        --kraft-deep:#A87F4C;
+        --shadow:0 24px 60px rgba(43,35,32,.16);
+        --fade:850ms cubic-bezier(.22,.61,.21,1);
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --cream:#241C17;
+          --cream-2:#2B2320;
+          --paper:#322820;
+          --ink:#F6ECDC;
+          --muted:#CDBBA3;
+          --line:rgba(246,236,220,.18);
+          --shadow:0 24px 60px rgba(0,0,0,.45);
+        }
+      }
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth}
+      @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+      body{
+        margin:0;background:var(--cream);color:var(--ink);
+        font-family:"Karla",system-ui,sans-serif;font-size:1.0625rem;line-height:1.65;
+        -webkit-font-smoothing:antialiased;overflow-x:hidden;
+      }
+      img{display:block;max-width:100%}
+      h1,h2,h3,.display{font-family:"Playfair Display",Georgia,serif;font-weight:600;line-height:1.08;margin:0}
+      .mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+      a{color:var(--tomato)}
+      :focus-visible{outline:3px solid var(--tomato);outline-offset:3px;border-radius:4px}
+      .skip{position:absolute;top:0;left:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;background:var(--charcoal);color:var(--cream);z-index:200}
+      .skip:focus{width:auto;height:auto;clip-path:none;padding:.8rem 1.2rem;border-radius:0 0 10px 0}
+      .wrap{width:min(1240px,100% - 3rem);margin-inline:auto}
+      @media (max-width:560px){ .wrap{width:calc(100% - 2.5rem)} }
+
+      /* ---------- header ---------- */
+      header.site{
+        position:fixed;inset:0 0 auto 0;z-index:100;
+        background:color-mix(in srgb, var(--cream) 88%, transparent);
+        backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+        border-bottom:1px solid var(--line);
+      }
+      .bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:64px}
+      .wordmark{font-family:"Playfair Display",serif;font-weight:700;font-size:1.35rem;color:var(--ink);text-decoration:none;letter-spacing:.01em}
+      .wordmark em{color:var(--tomato);font-style:italic;font-weight:600}
+      .fiction-tag{font-family:"IBM Plex Mono",monospace;font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:.32rem .7rem;white-space:nowrap}
+      nav.main{display:flex;gap:.25rem}
+      nav.main a{color:var(--ink);text-decoration:none;font-weight:700;font-size:.95rem;padding:.7rem .9rem;border-radius:8px;min-height:44px;display:inline-flex;align-items:center}
+      nav.main a:hover{color:var(--tomato)}
+      .nav-toggle{display:none;background:none;border:1px solid var(--line);border-radius:10px;width:48px;height:48px;cursor:pointer;align-items:center;justify-content:center;flex-direction:column;gap:5px}
+      .nav-toggle span{display:block;width:22px;height:2px;background:var(--ink);border-radius:2px;transition:transform var(--fade),opacity var(--fade)}
+      .nav-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+      .nav-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+      .nav-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+      @media (max-width:820px){
+        .fiction-tag{display:none}
+        .nav-toggle{display:inline-flex}
+        nav.main{
+          display:none;
+          position:absolute;top:64px;left:0;right:0;flex-direction:column;gap:0;
+          background:var(--cream);border-bottom:1px solid var(--line);padding:.5rem 1.25rem 1rem;
+        }
+        nav.main.open{display:flex;animation:navIn var(--fade)}
+        @keyframes navIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+        nav.main a{padding:.85rem .25rem;border-bottom:1px solid var(--line);border-radius:0}
+        nav.main a:last-child{border-bottom:0}
+      }
+
+      /* ---------- hero pan ---------- */
+      .hero-scroll{height:230vh;position:relative}
+      .hero-sticky{position:sticky;top:0;height:100svh;overflow:hidden;background:var(--charcoal)}
+      .hero-track{position:absolute;inset:0;will-change:transform}
+      .hero-track img{
+        position:absolute;top:0;left:0;height:100%;width:auto;max-width:none;
+        min-width:170vw;object-fit:cover;
+      }
+      @media (max-width:700px){ .hero-track img{min-width:260vw} }
+      .hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(24,16,12,.52) 0%,rgba(24,16,12,.06) 34%,rgba(24,16,12,.10) 62%,rgba(24,16,12,.62) 100%);pointer-events:none}
+      .hero-copy{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:0 clamp(1.25rem,5vw,4.5rem) clamp(5.2rem,10vh,7rem);color:#FBF6EE;pointer-events:none}
+      .hero-copy .over{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:#EFD9AE;margin-bottom:1rem}
+      .hero-copy h1{font-size:clamp(3rem,9.5vw,7.5rem);font-weight:600;letter-spacing:-.01em;text-shadow:0 4px 40px rgba(0,0,0,.35)}
+      .hero-copy h1 em{font-style:italic;color:#F0B48F}
+      .hero-copy p.lede{max-width:34rem;font-size:clamp(1.05rem,2vw,1.3rem);line-height:1.55;margin:1.1rem 0 0;color:#F7EEDD}
+      .course-rail{position:absolute;left:clamp(1.25rem,5vw,4.5rem);right:clamp(1.25rem,5vw,4.5rem);bottom:clamp(1.4rem,4vh,2.4rem);display:flex;align-items:flex-end;gap:clamp(.8rem,3vw,2.2rem);color:#FBF6EE}
+      .course-rail .cname{font-family:"Playfair Display",serif;font-style:italic;font-size:clamp(1.05rem,2.6vw,1.7rem);opacity:.32;transition:opacity var(--fade);white-space:nowrap}
+      .course-rail .cname.on{opacity:1}
+      .course-rail .carrow{opacity:.4;font-size:1rem;padding-bottom:.3rem}
+      .course-rail .scroll-hint{margin-left:auto;font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:#EFD9AE;white-space:nowrap;padding-bottom:.45rem}
+      @media (max-width:700px){ .course-rail .scroll-hint{display:none} .course-rail{gap:.55rem} .course-rail .carrow{display:none} }
+      .hero-progress{position:absolute;left:0;bottom:0;height:3px;background:var(--gold);width:100%;transform-origin:0 50%;transform:scaleX(0)}
+
+      /* ---------- intro ---------- */
+      .intro{padding:clamp(4rem,9vw,7rem) 0 clamp(2.5rem,5vw,4rem)}
+      .intro-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:clamp(2rem,6vw,5rem);align-items:start}
+      @media (max-width:820px){ .intro-grid{grid-template-columns:1fr} }
+      .intro h2{font-size:clamp(2rem,4.6vw,3.4rem);font-weight:500}
+      .intro h2 em{color:var(--tomato);font-style:italic}
+      .intro .side{border-top:2px solid var(--gold);padding-top:1.2rem;color:var(--muted)}
+      .intro .side strong{color:var(--ink)}
+      .note-chip{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--gold);color:var(--ink);border-radius:999px;padding:.4rem .85rem;margin-top:1rem}
+
+      /* ---------- menu chapters ---------- */
+      .menu{padding:clamp(3rem,7vw,5.5rem) 0}
+      .menu-head{display:flex;align-items:baseline;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:1.2rem;margin-bottom:1rem}
+      .menu-head h2{font-size:clamp(2.4rem,6vw,4.2rem)}
+      .menu-head p{font-family:"IBM Plex Mono",monospace;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0}
+      .chapter{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,5.5rem);padding:clamp(2.8rem,6vw,4.5rem) 0;border-bottom:1px solid var(--line);align-items:start}
+      .chapter:last-child{border-bottom:0}
+      @media (max-width:860px){ .chapter{grid-template-columns:1fr} }
+      .chapter.flip .chapter-photo{order:2}
+      @media (max-width:860px){ .chapter.flip .chapter-photo{order:0} }
+      .chapter-num{font-family:"IBM Plex Mono",monospace;color:var(--gold);font-size:.85rem;letter-spacing:.2em}
+      .chapter h3{font-size:clamp(2.3rem,5vw,3.6rem);margin:.5rem 0 .4rem}
+      .chapter h3 em{font-style:italic;color:var(--tomato)}
+      .chapter .chapter-sub{font-family:"Playfair Display",serif;font-style:italic;font-size:1.15rem;color:var(--muted);margin:0 0 1.6rem}
+      .dish{margin:0 0 1.35rem}
+      .dish-row{display:flex;align-items:baseline;gap:.6rem}
+      .dish-name{font-family:"Playfair Display",serif;font-size:1.28rem;font-weight:600}
+      .dish-dots{flex:1;border-bottom:2px dotted color-mix(in srgb, var(--gold) 65%, transparent);transform:translateY(-4px);min-width:2rem}
+      .dish-price{font-family:"IBM Plex Mono",monospace;color:var(--gold);font-size:1rem;font-weight:500}
+      .dish-desc{margin:.15rem 0 0;color:var(--muted);max-width:30rem}
+      .chapter-photo{position:relative}
+      .chapter-photo img{width:100%;aspect-ratio:4/3.4;object-fit:cover;border-radius:6px;box-shadow:var(--shadow)}
+      .chapter-photo figcaption{font-family:"IBM Plex Mono",monospace;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:.8rem}
+      .chapter-nophoto{display:flex;flex-direction:column;justify-content:center;background:var(--cream-2);border:1px solid var(--line);border-radius:6px;padding:clamp(1.6rem,4vw,2.6rem);min-height:100%}
+      .chapter-nophoto .big{font-family:"Playfair Display",serif;font-style:italic;font-size:clamp(1.5rem,3vw,2rem);line-height:1.35}
+      .chapter-nophoto .small{color:var(--muted);margin-top:1rem}
+
+      /* ---------- story ---------- */
+      .story{background:var(--charcoal);color:#F6ECDC;padding:clamp(4rem,9vw,7rem) 0}
+      .story-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(2.5rem,6vw,5.5rem);align-items:center}
+      @media (max-width:860px){ .story-grid{grid-template-columns:1fr} }
+      .story img{width:100%;aspect-ratio:4/3.2;object-fit:cover;border-radius:6px;box-shadow:0 24px 60px rgba(0,0,0,.4)}
+      .story .season{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+      .story h2{font-size:clamp(2.2rem,5vw,3.6rem);margin:.8rem 0 1.2rem;color:#FBF6EE}
+      .story h2 em{font-style:italic;color:#F0B48F}
+      .story p{color:#E4D5BE;max-width:34rem}
+      .story .dish-line{border-left:2px solid var(--gold);padding-left:1.2rem;margin-top:2rem}
+      .story .dish-line .mono{color:var(--gold);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase}
+      .story .dish-line p{font-family:"Playfair Display",serif;font-style:italic;font-size:1.3rem;color:#FBF6EE;margin:.4rem 0 0}
+
+      /* ---------- build the table ---------- */
+      .build{padding:clamp(4rem,9vw,7rem) 0}
+      .build-head{max-width:44rem;margin-bottom:2.5rem}
+      .build-head h2{font-size:clamp(2.4rem,6vw,4rem)}
+      .build-head h2 em{font-style:italic;color:var(--tomato)}
+      .build-head p{color:var(--muted)}
+      .build-grid{display:grid;grid-template-columns:380px 1fr;gap:clamp(1.8rem,4vw,3rem);align-items:start}
+      @media (max-width:940px){ .build-grid{grid-template-columns:1fr} }
+      .panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:1.6rem;box-shadow:var(--shadow)}
+      .panel h3{font-size:1.4rem;margin-bottom:1rem}
+      fieldset{border:0;margin:0 0 1.6rem;padding:0}
+      legend,.field-label{font-family:"IBM Plex Mono",monospace;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:.7rem;display:block;padding:0}
+      .stepper{display:flex;align-items:center;gap:1rem}
+      .stepper button{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--tomato);background:none;color:var(--tomato);font-size:1.4rem;cursor:pointer;line-height:1;display:inline-flex;align-items:center;justify-content:center}
+      .stepper button:hover{background:var(--tomato);color:#fff}
+      .stepper button:disabled{opacity:.35;cursor:not-allowed}
+      .stepper button:disabled:hover{background:none;color:var(--tomato)}
+      .party-num{font-family:"Playfair Display",serif;font-size:2.2rem;font-weight:700;min-width:2.2rem;text-align:center}
+      .party-word{color:var(--muted)}
+      .seg{display:flex;gap:.5rem;flex-wrap:wrap}
+      .seg label{position:relative;cursor:pointer}
+      .seg input{position:absolute;opacity:0;inset:0;cursor:pointer}
+      .seg .pill{display:inline-flex;align-items:center;min-height:48px;padding:.6rem 1.15rem;border:1.5px solid var(--line);border-radius:999px;font-weight:700;transition:border-color var(--fade),background var(--fade),color var(--fade)}
+      .seg input:checked + .pill{background:var(--olive);border-color:var(--olive);color:#FBF6EE}
+      .seg input:focus-visible + .pill{outline:3px solid var(--tomato);outline-offset:3px}
+      .checks{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+      .checks label{display:flex;align-items:center;gap:.6rem;min-height:48px;padding:.55rem .8rem;border:1px solid var(--line);border-radius:10px;cursor:pointer;font-size:.95rem}
+      .checks input{width:20px;height:20px;accent-color:var(--tomato);flex:none;cursor:pointer}
+      .stage-col{display:flex;flex-direction:column;gap:1.5rem}
+      .table-stage{background:var(--cream-2);border:1px solid var(--line);border-radius:14px;padding:clamp(1rem,3vw,2rem);transition:opacity var(--fade)}
+      .table-stage.fading{opacity:.25}
+      .table-stage svg{width:100%;height:auto;display:block}
+      .stage-caption{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-top:1rem;font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+      .suggest h3{font-size:1.4rem}
+      .suggest ul{list-style:none;margin:1rem 0;padding:0}
+      .suggest li{display:flex;align-items:baseline;gap:.6rem;padding:.55rem 0;border-bottom:1px solid var(--line)}
+      .suggest li:last-child{border-bottom:0}
+      .suggest .qty{font-family:"IBM Plex Mono",monospace;color:var(--muted);font-size:.85rem;white-space:nowrap}
+      .suggest .s-name{font-family:"Playfair Display",serif;font-size:1.1rem;font-weight:600}
+      .suggest .s-dots{flex:1;border-bottom:2px dotted color-mix(in srgb, var(--gold) 65%, transparent);transform:translateY(-3px);min-width:1.5rem}
+      .suggest .s-price{font-family:"IBM Plex Mono",monospace;color:var(--gold)}
+      .suggest-total{display:flex;justify-content:space-between;align-items:baseline;border-top:2px solid var(--ink);padding-top:.9rem;margin-top:.4rem}
+      .suggest-total .t-label{font-weight:700}
+      .suggest-total .t-num{font-family:"IBM Plex Mono",monospace;font-size:1.3rem;color:var(--gold)}
+      .suggest .per{color:var(--muted);font-size:.9rem;margin-top:.3rem;text-align:right}
+      .diet-note{background:color-mix(in srgb, var(--olive) 12%, transparent);border:1px solid color-mix(in srgb, var(--olive) 45%, transparent);border-radius:10px;padding:.8rem 1rem;font-size:.93rem;margin-top:1rem}
+
+      /* ---------- reservation ---------- */
+      .reserve{margin-top:1.5rem}
+      .reserve .demo-label{background:var(--tomato);color:#FFF6EA;border-radius:10px;padding:.85rem 1.1rem;font-weight:700;display:flex;gap:.6rem;align-items:flex-start;margin-bottom:1.3rem}
+      .reserve .demo-label .mono{font-weight:500;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;background:rgba(255,255,255,.18);border-radius:6px;padding:.2rem .5rem;flex:none;margin-top:.15rem}
+      .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+      @media (max-width:560px){ .form-grid{grid-template-columns:1fr} }
+      .form-grid .full{grid-column:1/-1}
+      label.flabel{display:block;font-weight:700;font-size:.92rem;margin-bottom:.35rem}
+      input[type="text"],input[type="date"],select,textarea{
+        width:100%;min-height:48px;border:1.5px solid var(--line);border-radius:10px;background:var(--cream);
+        color:var(--ink);font:inherit;padding:.6rem .85rem;
+      }
+      textarea{min-height:84px;resize:vertical}
+      .btn{
+        display:inline-flex;align-items:center;justify-content:center;gap:.6rem;min-height:52px;
+        background:var(--tomato);color:#FFF6EA;border:0;border-radius:999px;padding:.8rem 1.9rem;
+        font:inherit;font-weight:700;font-size:1.02rem;cursor:pointer;transition:background var(--fade);
+      }
+      .btn:hover{background:var(--tomato-deep)}
+      .confirm{display:none;border:1.5px solid var(--olive);background:color-mix(in srgb, var(--olive) 10%, var(--paper));border-radius:14px;padding:1.6rem;margin-top:1.5rem}
+      .confirm.show{display:block}
+      .confirm h3{font-size:1.6rem;margin-bottom:.5rem}
+      .confirm .demo-label{margin:1rem 0 0}
+
+      /* ---------- brand applications ---------- */
+      .brand{background:var(--cream-2);border-top:1px solid var(--line);padding:clamp(4rem,9vw,7rem) 0}
+      @media (prefers-color-scheme: dark){ .brand{background:#1D1611} }
+      .brand h2{font-size:clamp(2.2rem,5vw,3.6rem);max-width:20em}
+      .brand h2 em{font-style:italic;color:var(--tomato)}
+      .brand .lede{color:var(--muted);max-width:38rem;margin:1rem 0 3rem}
+      .brand-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1.2rem,3vw,2rem);align-items:start}
+      @media (max-width:940px){ .brand-grid{grid-template-columns:1fr;max-width:520px} }
+      .brand-item .cap{font-family:"IBM Plex Mono",monospace;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:1rem}
+      .brand-item .cap strong{display:block;font-family:"Playfair Display",serif;font-size:1.25rem;letter-spacing:0;text-transform:none;color:var(--ink);margin-bottom:.2rem}
+      /* folded A3 menu */
+      .menu-art{background:var(--paper);border-radius:4px;box-shadow:var(--shadow);padding:2rem 1.8rem;position:relative;overflow:hidden;transform:rotate(-1.2deg)}
+      .menu-art::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:1px;background:linear-gradient(180deg,transparent,rgba(43,35,32,.22),transparent)}
+      .menu-art .ma-head{text-align:center;border-bottom:2px solid var(--gold);padding-bottom:1rem;margin-bottom:1.1rem}
+      .menu-art .ma-head .name{font-family:"Playfair Display",serif;font-weight:700;font-size:1.7rem;color:#2B2320}
+      .menu-art .ma-head .sub{font-family:"IBM Plex Mono",monospace;font-size:.62rem;letter-spacing:.24em;text-transform:uppercase;color:#6B7250}
+      .menu-art h4{font-family:"Playfair Display",serif;font-style:italic;font-weight:600;font-size:1.05rem;color:#B4442C;margin:1rem 0 .45rem}
+      .menu-art .ma-row{display:flex;align-items:baseline;gap:.45rem;font-size:.86rem;color:#2B2320;padding:.18rem 0}
+      .menu-art .ma-row .dots{flex:1;border-bottom:2px dotted rgba(201,155,95,.7);transform:translateY(-3px)}
+      .menu-art .ma-row .pr{font-family:"IBM Plex Mono",monospace;color:#C99B5F;font-size:.8rem}
+      .menu-art .ma-foot{text-align:center;font-family:"IBM Plex Mono",monospace;font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:#6E5F52;margin-top:1.2rem}
+      /* tabletop tent card */
+      .tent-wrap{perspective:700px;padding-top:.6rem}
+      .tent{background:var(--paper);border-radius:4px 4px 0 0;box-shadow:var(--shadow);padding:1.7rem 1.6rem 1.4rem;transform:rotateX(6deg);border-bottom:10px solid var(--cream-2);text-align:center}
+      @media (prefers-color-scheme: dark){ .tent{border-bottom-color:#241C17} }
+      .tent .t-rule{width:44px;height:2px;background:var(--gold);margin:0 auto 1rem}
+      .tent h4{font-family:"Playfair Display",serif;font-size:1.3rem;color:var(--ink);margin:0 0 .5rem}
+      .tent p{font-size:.92rem;color:var(--muted);margin:0 0 .8rem}
+      .tent .t-story{font-family:"Playfair Display",serif;font-style:italic;font-size:1.02rem;color:var(--ink)}
+      .tent .mono{font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;color:var(--tomato)}
+      /* takeaway box */
+      .box-scene{background:linear-gradient(180deg,transparent 62%,rgba(43,35,32,.10) 62.2%);padding:1.4rem .5rem 1.8rem;display:flex;justify-content:center}
+      .takeaway{position:relative;width:min(300px,86%);aspect-ratio:1.28;background:linear-gradient(160deg,#D3AB74,var(--kraft) 55%,var(--kraft-deep));border-radius:6px;box-shadow:var(--shadow);transform:rotate(1.6deg)}
+      .takeaway::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 49.4%,rgba(90,60,25,.35) 49.4%,rgba(90,60,25,.35) 50.6%,transparent 50.6%),linear-gradient(0deg,transparent 30%,rgba(90,60,25,.28) 30%,rgba(90,60,25,.28) 31.2%,transparent 31.2%);border-radius:6px}
+      .stamp{position:absolute;top:16%;left:8%;width:104px;height:104px;border:3px solid var(--tomato);border-radius:50%;color:var(--tomato);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transform:rotate(-11deg);opacity:.92;background:rgba(251,246,238,.14)}
+      .stamp .s1{font-family:"Playfair Display",serif;font-weight:700;font-size:.98rem;line-height:1.05}
+      .stamp .s2{font-family:"IBM Plex Mono",monospace;font-size:.5rem;letter-spacing:.2em;text-transform:uppercase;margin-top:.25rem}
+      .stamp::after{content:"";position:absolute;inset:5px;border:1.5px solid var(--tomato);border-radius:50%}
+      .seal{position:absolute;top:12%;right:9%;width:58px;height:58px;border-radius:50%;background:var(--olive);color:#FBF6EE;display:flex;align-items:center;justify-content:center;font-family:"Playfair Display",serif;font-style:italic;font-size:1.3rem;box-shadow:0 6px 16px rgba(43,35,32,.3);transform:rotate(9deg)}
+      .seal::after{content:"";position:absolute;inset:4px;border:1.5px dashed rgba(251,246,238,.65);border-radius:50%}
+      .box-label{position:absolute;bottom:12%;left:50%;transform:translateX(-50%);font-family:"IBM Plex Mono",monospace;font-size:.58rem;letter-spacing:.22em;text-transform:uppercase;color:rgba(43,35,32,.75);white-space:nowrap}
+
+      /* ---------- footer ---------- */
+      footer.site{background:var(--charcoal);color:#EDE0CB;padding:clamp(3.5rem,7vw,5.5rem) 0 2.5rem}
+      footer.site .f-name{font-family:"Playfair Display",serif;font-size:clamp(2rem,5vw,3.2rem);color:#FBF6EE}
+      footer.site .f-name em{font-style:italic;color:#F0B48F}
+      .f-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:clamp(2rem,5vw,4rem);margin-top:2.5rem}
+      @media (max-width:860px){ .f-grid{grid-template-columns:1fr} }
+      .f-col h3{font-family:"IBM Plex Mono",monospace;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:0 0 1rem;font-weight:500}
+      .f-col a{color:#FBF6EE;text-decoration:none;font-size:1.12rem;display:inline-block;padding:.35rem 0;min-height:44px}
+      .f-col a:hover{color:#F0B48F;text-decoration:underline}
+      .f-col p{color:#C9B696;margin:.2rem 0}
+      .f-col .role{font-family:"Playfair Display",serif;font-style:italic;color:#EDE0CB}
+      .f-bottom{border-top:1px solid rgba(246,236,220,.18);margin-top:3rem;padding-top:1.5rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.88rem;color:#C9B696}
+      .f-bottom a{color:#EFD9AE}
+
+      @media (prefers-reduced-motion: reduce){
+        *,*::before,*::after{transition-duration:.01ms !important;animation-duration:.01ms !important}
+        .hero-scroll{height:auto}
+        .hero-sticky{position:relative;height:88svh}
+        .hero-track{transform:none !important}
+        .course-rail .cname{opacity:.85}
+        .table-stage.fading{opacity:1}
+      }
+    </style>
+  </head>
+  <body id="top">
+<a class="mirah-skip" href="#main">Skip to main content</a>
+    <a class="skip" href="#menu">Skip to the menu</a>
+
+    <header class="site">
+      <div class="wrap bar">
+        <a class="wordmark" href="#top">Sorella <em>Table</em></a>
+        <span class="fiction-tag">A fictional concept by MIRAH Digital</span>
+        <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+        <nav class="main" id="mainNav" aria-label="Main">
+          <a href="#menu">Menu</a>
+          <a href="#story">Seasonal story</a>
+          <a href="#build">Build the table</a>
+          <a href="#brand">The brand</a>
+          <a href="#visit">Visit</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <!-- ============ HERO: THE PAN ============ -->
+      <section class="hero-scroll" id="heroScroll" aria-label="A shared table, course by course">
+        <div class="hero-sticky">
+          <div class="hero-track" id="heroTrack">
+            <img src="assets/hero-tabletop.webp" alt="Overhead view of a long shared table in evening light — pasta, grilled vegetables, bread, olives, wine, and hands reaching in to share" fetchpriority="high" />
+          </div>
+          <div class="hero-shade"></div>
+          <div class="hero-copy">
+            <p class="over">Sorella Table · A fictional restaurant concept</p>
+            <h1>One table.<br />Every course, <em>shared.</em></h1>
+            <p class="lede">Sorella means <em>sister</em> — the one who passes the bread without being asked. Dinner here is a single long table and a meal that arrives the way a story does: one chapter at a time. Keep scrolling; the table unfolds.</p>
+          </div>
+          <div class="course-rail" aria-hidden="true">
+            <span class="cname" data-course="0">Antipasti</span><span class="carrow">→</span>
+            <span class="cname" data-course="1">Primi</span><span class="carrow">→</span>
+            <span class="cname" data-course="2">Secondi</span><span class="carrow">→</span>
+            <span class="cname" data-course="3">Dolci</span>
+            <span class="scroll-hint">Scroll — the meal unfolds</span>
+          </div>
+          <div class="hero-progress" id="heroProgress"></div>
+        </div>
+      </section>
+
+      <!-- ============ INTRO ============ -->
+      <section class="intro">
+        <div class="wrap intro-grid">
+          <h2>A restaurant imagined the way a family eats — <em>nothing on the table belongs to one person.</em></h2>
+          <div class="side">
+            <p><strong>How to read this page.</strong> The menu below is written as four chapters, not a price list. Further down, you can build the table yourself — set the places, choose the occasion, and watch the kitchen's suggestion change with you.</p>
+            <span class="note-chip">All prices on this page are illustrative</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ MENU ============ -->
+      <section class="menu" id="menu" aria-label="Menu">
+        <div class="wrap">
+          <div class="menu-head">
+            <h2>The Menu</h2>
+            <p>Four chapters · Prices illustrative</p>
+          </div>
+
+          <article class="chapter">
+            <div>
+              <p class="chapter-num">CHAPTER 01</p>
+              <h3>Antipasti — <em>to wake the table</em></h3>
+              <p class="chapter-sub">Small plates, set down in the middle, gone before the wine is poured twice.</p>
+              <div class="dish"><div class="dish-row"><span class="dish-name">Burrata &amp; Blistered Tomatoes</span><span class="dish-dots"></span><span class="dish-price">16</span></div><p class="dish-desc">Basil oil, grilled bread, the tomatoes still warm from the pan.</p></div>
+              <div class="dish"><div class="dish-row"><span class="dish-name">Whipped Ricotta &amp; Charred Lemon</span><span class="dish-dots"></span><span class="dish-price">13</span></div><p class="dish-desc">Hot honey, thyme, bread from the morning bake.</p></div>
+              <div class="dish"><div class="dish-row"><span class="dish-name">Little Gem, Green Olive &amp; Lemon</span><span class="dish-dots"></span><span class="dish-price">12</span></div><p class="dish-desc">A cold, sharp salad to reset the palate between bites.</p></div>
+              <div class="dish"><div class="dish-row"><span class="dish-name">Cured Meats &amp; House Pickles</span><span class="dish-dots"></span><span class="dish-price">19</span></div><p class="dish-desc">For the end of the table that arrives hungry.</p></div>
+            </div>
+            <figure class="chapter-photo" style="margin:0">
+              <img src="assets/dish-antipasti.webp" alt="Burrata with blistered cherry tomatoes, basil and grilled bread in candlelight" loading="lazy" />
+              <figcaption>Chapter 01 · Burrata &amp; blistered tomatoes</figcaption>
+            </figure>
+          </article>
+
+          <article class="chapter flip">
+            <div>
+              <p class="chapter-num">CHAPTER 02</p>
+              <h3>Primi — <em>the heart of it</em></h3>
+              <p class="chapter-sub">Pasta rolled the same afternoon, sauced the way the season insists.</p>
+              <div class="dish"><div class="dish-row"><span class="dish-name">Tagliatelle al Ragù</span><span class="dish-dots"></span><span class="dish-price">24</span></div><p class="dish-desc">Slow ragù, hand-cut ribbons, parmesan shaved at the table.</p></div>
+              <div class="dish"><div class="dish-row"><span class="dish-name">Hand-Torn Pasta, Tomato &amp; Basil</span><span class="dish-dots"></span><span class="dish-price">21</span></div><p class="dish-desc">This autumn's dish — read its story below.</p></div>
+              <div class="dish"><div class="dish-row"><span class="dish-name">Risotto of Late-Summer Corn</span><span class="dish-dots"></span><span class="dish-price">23</span></div><p class="dish-desc">Stirred to order; allow the table twenty unhurried minutes.</p></div>
+              <div class="dish"><div class="dish-row"><span class="dish-name">Gnudi, Brown Butter &amp; Sage</span><span class="dish-dots"></span><span class="dish-price">22</span></div><p class="dish-desc">Ricotta dumplings, light enough to leave room for what follows.</p></div>
+            </div>
+            <figure class="chapter-photo" style="margin:0">
+              <img src="assets/dish-primi.webp" alt="A steaming bowl of tagliatelle with slow tomato ragù and shaved parmesan, lit by a candle" loading="lazy" />
+              <figcaption>Chapter 02 · Tagliatelle al ragù</figcaption>
+            </figure>
+          </article>
+
+          <article class="chapter">
+            <div>
+              <p class="chapter-num">CHAPTER 03</p>
+              <h3>Secondi — <em>from the fire</em></h3>
+              <p class="chapter-sub">Cooked over wood, carved in the kitchen, carried out on one board for everyone.</p>
+              <div class="dish"><div class="dish-row"><span class="dish-name">Herb-Roasted Chicken al Mattone</span><span class="dish-dots"></span><span class="dish-price">32</span></div><p class="dish-desc">Under a brick, with charred lemon and rosemary potatoes.</p></div>
+              <div class="dish"><div class="dish-row"><span class="dish-name">Wood-Grilled Branzino</span><span class="dish-dots"></span><span class="dish-price">36</span></div><p class="dish-desc">Whole fish, fennel, salsa verde — filleted at the table.</p></div>
+              <div class="dish"><div class="dish-row"><span class="dish-name">Slow Pork Shoulder, Fennel &amp; Orange</span><span class="dish-dots"></span><span class="dish-price">29</span></div><p class="dish-desc">Six hours in the oven, thirty seconds on the table.</p></div>
+              <div class="dish"><div class="dish-row"><span class="dish-name">Charred Cauliflower, Romesco</span><span class="dish-dots"></span><span class="dish-price">24</span></div><p class="dish-desc">The vegetable that eats like a roast; almond romesco, herb oil.</p></div>
+            </div>
+            <figure class="chapter-photo" style="margin:0">
+              <img src="assets/dish-secondi.webp" alt="A family-style platter of herb-roasted chicken with charred lemon and rosemary potatoes in evening light" loading="lazy" />
+              <figcaption>Chapter 03 · Herb-roasted chicken, for the middle of the table</figcaption>
+            </figure>
+          </article>
+
+          <article class="chapter flip">
+            <div>
+              <p class="chapter-num">CHAPTER 04</p>
+              <h3>Dolci — <em>the long goodbye</em></h3>
+              <p class="chapter-sub">Coffee is ordered when the plates are cleared. Nobody is in a hurry.</p>
+              <div class="dish"><div class="dish-row"><span class="dish-name">Olive Oil Cake, Citrus &amp; Cream</span><span class="dish-dots"></span><span class="dish-price">11</span></div><p class="dish-desc">The house signature — one slice is never the end of the discussion.</p></div>
+              <div class="dish"><div class="dish-row"><span class="dish-name">Roasted Plums &amp; Almond</span><span class="dish-dots"></span><span class="dish-price">12</span></div><p class="dish-desc">While the orchard lasts; amaretti crumb, bay leaf cream.</p></div>
+              <div class="dish"><div class="dish-row"><span class="dish-name">Chocolate Budino</span><span class="dish-dots"></span><span class="dish-price">12</span></div><p class="dish-desc">Dark, dense, finished with olive oil and flaked salt.</p></div>
+              <div class="dish"><div class="dish-row"><span class="dish-name">Affogato</span><span class="dish-dots"></span><span class="dish-price">8</span></div><p class="dish-desc">Vanilla gelato drowned in hot espresso, poured by whoever is closest.</p></div>
+            </div>
+            <div class="chapter-nophoto">
+              <p class="big">“Dolci is not a course. It is the part of the evening where the table stops eating and starts remembering.”</p>
+              <p class="small">— from the Sorella Table kitchen notebook, a fictional house rule: dessert is ordered for the table, forks are not counted.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ============ STORY ============ -->
+      <section class="story" id="story" aria-label="Seasonal story">
+        <div class="wrap story-grid">
+          <div>
+            <img src="assets/story-market.webp" alt="A grower's hands arranging heirloom tomatoes in a wooden crate at an evening market, basil and bread beside them" loading="lazy" />
+          </div>
+          <div>
+            <p class="season">This season · Early autumn</p>
+            <h2>One season. One grower. <em>One tomato.</em></h2>
+            <p>Every autumn, the menu narrows to a single crate: the last heirloom tomatoes of the year, grown in the late rows of a small market garden and picked the same morning they are cooked. When the crate is empty, the dish leaves the menu — no substitute, no apology tour. It is the house's way of keeping the calendar on the plate.</p>
+            <p>The grower's hands choose each fruit the way this kitchen cooks it: nothing under-ripe, nothing forced. Basil is cut, never torn ahead of time. The bread on the stall is the same loaf that lands, grilled, beside the burrata.</p>
+            <div class="dish-line">
+              <p class="mono">The dish of the season</p>
+              <p>Hand-torn pasta with the last tomatoes, basil, and the oil from the first pressing.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ BUILD THE TABLE ============ -->
+      <section class="build" id="build" aria-label="Build the table">
+        <div class="wrap">
+          <div class="build-head">
+            <h2>Build <em>the table</em></h2>
+            <p>Tell us who is coming and why. The setting below is drawn as you choose — plates, glasses and the kitchen's suggested sharing menu, priced per plate, all of it illustrative.</p>
+          </div>
+
+          <div class="build-grid">
+            <div class="panel" aria-label="Table settings">
+              <h3>Your table</h3>
+
+              <fieldset>
+                <legend>Party size</legend>
+                <div class="stepper">
+                  <button type="button" id="partyMinus" aria-label="One fewer guest">−</button>
+                  <span class="party-num" id="partyNum" aria-live="polite">4</span>
+                  <button type="button" id="partyPlus" aria-label="One more guest">+</button>
+                  <span class="party-word" id="partyWord">guests</span>
+                </div>
+              </fieldset>
+
+              <fieldset>
+                <legend>The occasion</legend>
+                <div class="seg" role="radiogroup" aria-label="Occasion">
+                  <label><input type="radio" name="occasion" value="date" /><span class="pill">A date</span></label>
+                  <label><input type="radio" name="occasion" value="family" checked /><span class="pill">Family</span></label>
+                  <label><input type="radio" name="occasion" value="celebration" /><span class="pill">Celebration</span></label>
+                </div>
+              </fieldset>
+
+              <fieldset style="margin-bottom:0">
+                <legend>Dietary notes</legend>
+                <div class="checks">
+                  <label><input type="checkbox" id="dietVeg" /> Vegetarian</label>
+                  <label><input type="checkbox" id="dietGf" /> Gluten-free</label>
+                  <label><input type="checkbox" id="dietNuts" /> No nuts</label>
+                  <label><input type="checkbox" id="dietAlc" /> No alcohol</label>
+                </div>
+              </fieldset>
+            </div>
+
+            <div class="stage-col">
+              <div class="table-stage" id="tableStage">
+                <svg id="tableSvg" viewBox="0 0 640 420" role="img" aria-label="A drawing of your table setting, updated as you choose"></svg>
+                <div class="stage-caption">
+                  <span id="stageLeft">Family table · 4 guests</span>
+                  <span id="stageRight">Set from above · drawn, not photographed</span>
+                </div>
+              </div>
+
+              <div class="panel suggest" aria-live="polite">
+                <h3>The kitchen suggests, for sharing</h3>
+                <ul id="suggestList"></ul>
+                <div class="suggest-total">
+                  <span class="t-label">Illustrative total</span>
+                  <span class="t-num" id="suggestTotal">$0</span>
+                </div>
+                <p class="per" id="suggestPer"></p>
+                <div class="diet-note" id="dietNote" hidden></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ============ DEMO RESERVATION ============ -->
+          <div class="panel reserve" id="visit">
+            <h3 style="font-size:1.7rem;margin-bottom:1rem">Ask for this table</h3>
+            <p class="demo-label"><span class="mono">Demo</span><span>Demonstration only — no table is booked and nothing is sent. This form exists to show how a reservation would feel on the real site.</span></p>
+            <form id="resForm" novalidate>
+              <div class="form-grid">
+                <div>
+                  <label class="flabel" for="resName">Your name</label>
+                  <input type="text" id="resName" name="name" autocomplete="name" placeholder="e.g. Alex Haddad" required />
+                </div>
+                <div>
+                  <label class="flabel" for="resDate">Evening</label>
+                  <input type="date" id="resDate" name="date" required />
+                </div>
+                <div>
+                  <label class="flabel" for="resTime">Time</label>
+                  <select id="resTime" name="time">
+                    <option>5:30 PM</option>
+                    <option selected>7:00 PM</option>
+                    <option>7:30 PM</option>
+                    <option>8:30 PM</option>
+                    <option>9:15 PM</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="flabel" for="resGuests">Guests</label>
+                  <select id="resGuests" name="guests">
+                    <option>2</option><option>3</option><option selected>4</option>
+                    <option>5</option><option>6</option><option>7</option><option>8</option>
+                  </select>
+                </div>
+                <div class="full">
+                  <label class="flabel" for="resNotes">Anything the kitchen should know? <span style="color:var(--muted);font-weight:400">(optional)</span></label>
+                  <textarea id="resNotes" name="notes" placeholder="A quiet corner, a birthday, a window seat…"></textarea>
+                </div>
+              </div>
+              <p style="margin:1.4rem 0 0"><button class="btn" type="submit">Request this table — demonstration</button></p>
+            </form>
+            <div class="confirm" id="resConfirm" role="status" tabindex="-1">
+              <h3>The table is imagined, and it looks lovely.</h3>
+              <p id="confirmText" style="margin:0"></p>
+              <p class="demo-label"><span class="mono">Demo</span><span>Demonstration only — no table is booked and nothing is sent. On a live restaurant site, this is where a real confirmation would arrive.</span></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ BRAND APPLICATIONS ============ -->
+      <section class="brand" id="brand" aria-label="Brand applications">
+        <div class="wrap">
+          <h2>The identity, <em>off the screen</em></h2>
+          <p class="lede">A restaurant lives on paper and cardboard as much as on a page. The same Playfair headings and mono prices carry onto the folded menu, the tabletop card, and the box that goes home with the leftovers. These are concept mockups, drawn in the browser — not photographs of printed pieces.</p>
+          <div class="brand-grid">
+
+            <div class="brand-item">
+              <div class="menu-art" role="img" aria-label="Mockup of the folded A3 menu: Playfair headings, dotted leaders and mono prices">
+                <div class="ma-head">
+                  <div class="name">Sorella Table</div>
+                  <div class="sub">The Shared Table · Menu</div>
+                </div>
+                <h4>Antipasti</h4>
+                <div class="ma-row"><span>Burrata &amp; blistered tomatoes</span><span class="dots"></span><span class="pr">16</span></div>
+                <div class="ma-row"><span>Whipped ricotta, charred lemon</span><span class="dots"></span><span class="pr">13</span></div>
+                <h4>Primi</h4>
+                <div class="ma-row"><span>Tagliatelle al ragù</span><span class="dots"></span><span class="pr">24</span></div>
+                <div class="ma-row"><span>Hand-torn pasta, tomato &amp; basil</span><span class="dots"></span><span class="pr">21</span></div>
+                <h4>Secondi</h4>
+                <div class="ma-row"><span>Chicken al mattone</span><span class="dots"></span><span class="pr">32</span></div>
+                <div class="ma-row"><span>Wood-grilled branzino</span><span class="dots"></span><span class="pr">36</span></div>
+                <h4>Dolci</h4>
+                <div class="ma-row"><span>Olive oil cake, citrus &amp; cream</span><span class="dots"></span><span class="pr">11</span></div>
+                <div class="ma-row"><span>Affogato</span><span class="dots"></span><span class="pr">8</span></div>
+                <p class="ma-foot">Prices illustrative · A3, folded in three</p>
+              </div>
+              <p class="cap"><strong>The folded menu</strong>A3 sheet, folded in three — Playfair chapter headings, dotted leaders, prices in IBM Plex Mono, gold rules.</p>
+            </div>
+
+            <div class="brand-item">
+              <div class="tent-wrap">
+                <div class="tent" role="img" aria-label="Mockup of the tabletop tent card with tonight's story of the day">
+                  <div class="t-rule"></div>
+                  <p class="mono">Tonight at the table</p>
+                  <h4>The story of the day</h4>
+                  <p class="t-story">“The last tomatoes of the year arrived this morning. When the crate is empty, the dish leaves the menu.”</p>
+                  <p>Ask your server about the dish of the season — or scan the evening's menu from your seat.</p>
+                  <p class="mono" style="color:var(--olive)">Reservations · At the host stand</p>
+                </div>
+              </div>
+              <p class="cap"><strong>The tabletop card</strong>A tent card on every table: tonight's story, the seasonal dish, and the way to book the next visit.</p>
+            </div>
+
+            <div class="brand-item">
+              <div class="box-scene">
+                <div class="takeaway" role="img" aria-label="Mockup of a kraft takeaway box with a tomato-red Sorella Table stamp and an olive wax seal">
+                  <div class="stamp"><span class="s1">Sorella<br />Table</span><span class="s2">Est. concept</span></div>
+                  <div class="seal">S</div>
+                  <span class="box-label">Leftovers, honoured</span>
+                </div>
+              </div>
+              <p class="cap"><strong>The takeaway box</strong>Unbleached kraft, a tomato-red hand stamp, and an olive wax seal — because what goes home should still feel like dinner.</p>
+            </div>
+
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="site">
+      <div class="wrap">
+        <p class="f-name">Sorella <em>Table</em></p>
+        <p style="color:#C9B696;max-width:36rem;margin:.6rem 0 0">A fictional concept by MIRAH Digital — an independent studio sample showing how a restaurant's website, menu, and printed pieces can share one voice. Sorella Table is not a real restaurant; no table can be booked here.</p>
+        <div class="f-grid">
+          <div class="f-col">
+            <h3>About this concept</h3>
+            <p>Designed and built as a portfolio sample — every dish, price, and story on this page is illustrative.</p>
+            <p style="margin-top:1rem"><a href="https://mirahdigital.com">← Back to MIRAH Digital</a></p>
+          </div>
+          <div class="f-col">
+            <h3>Company</h3>
+            <p class="role">MIRAH Digital</p>
+            <a href="tel:+19733704413">+1 (973) 370-4413</a><br />
+            <a href="mailto:info@mirahdigital.com">info@mirahdigital.com</a>
+          </div>
+          <div class="f-col">
+            <h3>Direct</h3>
+            <p class="role">Founder &amp; Managing Director</p>
+            <a href="tel:+19733307727">+1 (973) 330-7727</a><br />
+            <a href="mailto:sam@mirahdigital.com">sam@mirahdigital.com</a>
+          </div>
+        </div>
+        <div class="f-bottom">
+          <span>Sorella Table — The Shared Table · A fictional concept by MIRAH Digital</span>
+          <span>Prices illustrative · Imagery generated for this concept</span>
+        </div>
+      </div>
+    <nav class="mirah-footer-nav" aria-label="Footer navigation"><a href="/">MIRAH Digital</a> · <a href="/#services">Services</a> · <a href="/#portfolio">Portfolio</a> · <a href="/#contact">Contact</a></nav></footer>
+
+    <script>
+      (function(){
+        "use strict";
+        var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        /* ---------- mobile nav ---------- */
+        var toggle = document.getElementById("navToggle");
+        var nav = document.getElementById("mainNav");
+        function closeNav(){
+          nav.classList.remove("open");
+          toggle.setAttribute("aria-expanded","false");
+          toggle.setAttribute("aria-label","Open menu");
+        }
+        toggle.addEventListener("click", function(){
+          var open = nav.classList.toggle("open");
+          toggle.setAttribute("aria-expanded", open ? "true" : "false");
+          toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        });
+        nav.addEventListener("click", function(e){ if(e.target.closest("a")) closeNav(); });
+        document.addEventListener("keydown", function(e){
+          if(e.key === "Escape" && nav.classList.contains("open")){ closeNav(); toggle.focus(); }
+        });
+
+        /* ---------- hero pan ---------- */
+        var heroScroll = document.getElementById("heroScroll");
+        var track = document.getElementById("heroTrack");
+        var progressBar = document.getElementById("heroProgress");
+        var cnames = Array.prototype.slice.call(document.querySelectorAll(".cname"));
+        var heroImg = track.querySelector("img");
+        var ticking = false;
+        function updateHero(){
+          ticking = false;
+          if(reduced) return;
+          var rect = heroScroll.getBoundingClientRect();
+          var total = heroScroll.offsetHeight - window.innerHeight;
+          var p = total > 0 ? Math.min(1, Math.max(0, -rect.top / total)) : 0;
+          var overflow = Math.max(0, heroImg.getBoundingClientRect().width - window.innerWidth);
+          track.style.transform = "translateX(" + (-overflow * p) + "px)";
+          progressBar.style.transform = "scaleX(" + p + ")";
+          var idx = Math.min(3, Math.floor(p * 4));
+          cnames.forEach(function(el, i){ el.classList.toggle("on", i === idx); });
+        }
+        function onScroll(){
+          if(!ticking){ ticking = true; requestAnimationFrame(updateHero); }
+        }
+        window.addEventListener("scroll", onScroll, { passive:true });
+        window.addEventListener("resize", onScroll);
+        if(heroImg.complete) updateHero(); else heroImg.addEventListener("load", updateHero);
+        updateHero();
+
+        /* ---------- build the table ---------- */
+        var party = 4;
+        var partyNum = document.getElementById("partyNum");
+        var partyWord = document.getElementById("partyWord");
+        var minus = document.getElementById("partyMinus");
+        var plus = document.getElementById("partyPlus");
+        var stage = document.getElementById("tableStage");
+        var svg = document.getElementById("tableSvg");
+        var stageLeft = document.getElementById("stageLeft");
+        var suggestList = document.getElementById("suggestList");
+        var suggestTotal = document.getElementById("suggestTotal");
+        var suggestPer = document.getElementById("suggestPer");
+        var dietNote = document.getElementById("dietNote");
+        var resGuests = document.getElementById("resGuests");
+
+        var NS = "http://www.w3.org/2000/svg";
+        function el(name, attrs){
+          var n = document.createElementNS(NS, name);
+          for(var k in attrs) n.setAttribute(k, attrs[k]);
+          return n;
+        }
+        /* seat positions around the table (top row, bottom row, ends) */
+        var SEATS = [
+          {x:320,y:78,side:"top"},
+          {x:320,y:342,side:"bottom"},
+          {x:170,y:78,side:"top"},
+          {x:470,y:342,side:"bottom"},
+          {x:470,y:78,side:"top"},
+          {x:170,y:342,side:"bottom"},
+          {x:66,y:210,side:"left"},
+          {x:574,y:210,side:"right"}
+        ];
+        var OCC_LABEL = { date:"A date", family:"Family table", celebration:"Celebration" };
+
+        function drawTable(){
+          while(svg.firstChild) svg.removeChild(svg.firstChild);
+          var occasion = document.querySelector('input[name="occasion"]:checked').value;
+          /* tabletop */
+          svg.appendChild(el("rect",{x:60,y:70,width:520,height:280,rx:20,fill:"#8A6642"}));
+          svg.appendChild(el("rect",{x:72,y:82,width:496,height:256,rx:14,fill:"#9C774E"}));
+          svg.appendChild(el("rect",{x:120,y:110,width:400,height:200,rx:10,fill:"#F1E6D2",opacity:.55}));
+          /* centrepiece by occasion */
+          if(occasion === "date"){
+            svg.appendChild(el("ellipse",{cx:320,cy:210,rx:86,ry:44,fill:"#FBF6EE",stroke:"#C99B5F","stroke-width":2}));
+            svg.appendChild(el("rect",{x:306,y:158,width:10,height:44,rx:4,fill:"#3E4A2E"}));
+            svg.appendChild(el("path",{d:"M306 158 h10 l4 14 h-18 z",fill:"#2B2320"}));
+            candle(svg,262,196); candle(svg,378,224);
+            svg.appendChild(el("circle",{cx:320,cy:222,r:16,fill:"#E8DCC4",stroke:"#C99B5F","stroke-width":1.5}));
+          } else if(occasion === "celebration"){
+            svg.appendChild(el("ellipse",{cx:320,cy:210,rx:96,ry:48,fill:"#FBF6EE",stroke:"#C99B5F","stroke-width":2}));
+            svg.appendChild(el("ellipse",{cx:320,cy:204,rx:58,ry:27,fill:"#EFD9AE"}));
+            svg.appendChild(el("ellipse",{cx:320,cy:198,rx:34,ry:15,fill:"#B4442C"}));
+            candle(svg,238,182); candle(svg,402,182); candle(svg,320,256);
+            var confetti=[[268,244],[372,240],[292,168],[352,168],[248,210],[394,214]];
+            confetti.forEach(function(c,i){
+              svg.appendChild(el("circle",{cx:c[0],cy:c[1],r:3.4,fill: i%2 ? "#C99B5F" : "#6B7250"}));
+            });
+          } else {
+            /* family: big bread board + sharing bowl */
+            svg.appendChild(el("rect",{x:238,y:172,width:164,height:76,rx:12,fill:"#7A5636"}));
+            [262,296,330,364].forEach(function(x){
+              svg.appendChild(el("ellipse",{cx:x,cy:210,rx:15,ry:30,fill:"#E9CF9F",stroke:"#C99B5F","stroke-width":1.2,transform:"rotate(24 "+x+" 210)"}));
+            });
+            svg.appendChild(el("ellipse",{cx:320,cy:140,rx:52,ry:22,fill:"#FBF6EE",stroke:"#C99B5F","stroke-width":2}));
+            svg.appendChild(el("ellipse",{cx:320,cy:136,rx:40,ry:14,fill:"#B4442C",opacity:.85}));
+            svg.appendChild(el("ellipse",{cx:320,cy:284,rx:52,ry:22,fill:"#FBF6EE",stroke:"#C99B5F","stroke-width":2}));
+            svg.appendChild(el("ellipse",{cx:320,cy:280,rx:40,ry:14,fill:"#6B7250",opacity:.8}));
+            candle(svg,196,210); candle(svg,444,210);
+          }
+          /* place settings */
+          for(var i=0;i<party;i++){
+            var s = SEATS[i];
+            var g = el("g",{});
+            var plateR = 27;
+            var px = s.x, py = s.y;
+            if(s.side === "top") py = 108;
+            if(s.side === "bottom") py = 312;
+            if(s.side === "left"){ px = 98; py = 210; }
+            if(s.side === "right"){ px = 542; py = 210; }
+            g.appendChild(el("circle",{cx:px,cy:py,r:plateR,fill:"#FFFDF8",stroke:"#D8C6A4","stroke-width":2}));
+            g.appendChild(el("circle",{cx:px,cy:py,r:plateR-9,fill:"none",stroke:"#C99B5F","stroke-width":1.4}));
+            /* glass */
+            var gx = px + (s.side === "left" ? -38 : 38), gy = py - 14;
+            if(s.side === "top") gy = py + 34;
+            if(s.side === "bottom") gy = py - 40;
+            g.appendChild(el("circle",{cx:gx,cy:gy,r:9.5,fill: occasion === "date" ? "#7E2A1B" : "#8E3B26",opacity:.88}));
+            g.appendChild(el("circle",{cx:gx,cy:gy,r:9.5,fill:"none",stroke:"#FFFDF8","stroke-width":1.4,opacity:.8}));
+            /* cutlery */
+            var cx1 = px - plateR - 9, cx2 = px + plateR + 9;
+            g.appendChild(el("line",{x1:cx1,y1:py-13,x2:cx1,y2:py+13,stroke:"#8d8378","stroke-width":2.6,"stroke-linecap":"round"}));
+            g.appendChild(el("line",{x1:cx2,y1:py-13,x2:cx2,y2:py+13,stroke:"#8d8378","stroke-width":2.6,"stroke-linecap":"round"}));
+            svg.appendChild(g);
+          }
+          stageLeft.textContent = OCC_LABEL[occasion] + " · " + party + (party === 1 ? " guest" : " guests");
+        }
+        function candle(parent,x,y){
+          parent.appendChild(el("circle",{cx:x,cy:y,r:11,fill:"#F6D98B",opacity:.5}));
+          parent.appendChild(el("rect",{x:x-4.5,y:y-6,width:9,height:14,rx:2,fill:"#FFF6E0",stroke:"#D8C6A4","stroke-width":1}));
+          parent.appendChild(el("ellipse",{cx:x,cy:y-9,rx:2.6,ry:4.4,fill:"#E8A33D"}));
+        }
+
+        function buildSuggestion(){
+          var occasion = document.querySelector('input[name="occasion"]:checked').value;
+          var veg = document.getElementById("dietVeg").checked;
+          var gf = document.getElementById("dietGf").checked;
+          var nuts = document.getElementById("dietNuts").checked;
+          var noalc = document.getElementById("dietAlc").checked;
+          var n = party;
+          var items = [];
+          function q(per){ return Math.max(1, Math.ceil(n / per)); }
+          items.push({ name:"Burrata & blistered tomatoes", qty:q(3), price:16 });
+          items.push(gf
+            ? { name:"Grilled bread & olive oil — gluten-free loaf", qty:q(4), price:7 }
+            : { name:"Grilled bread & olive oil, for the table", qty:q(4), price:7 });
+          items.push(veg
+            ? { name:"Hand-torn pasta, tomato & basil", qty:q(2), price:21 }
+            : { name:"Tagliatelle al ragù", qty:q(2), price:24 });
+          items.push(veg
+            ? { name:"Charred cauliflower, romesco" + (nuts ? " — nut-free herb sauce" : ""), qty:q(3), price:24 }
+            : { name:"Herb-roasted chicken al mattone", qty:q(3), price:32 });
+          if(occasion === "celebration"){
+            items.push({ name:"Olive oil cake, citrus & cream — whole, for the table", qty:1, price:34 });
+          } else {
+            items.push({ name:"Olive oil cake, citrus & cream", qty:q(4), price:11 });
+          }
+          if(!nuts && occasion !== "celebration"){
+            items.push({ name:"Roasted plums & almond", qty:q(4), price:12 });
+          }
+          items.push(noalc
+            ? { name:"Sparkling water, citrus & herbs — carafe", qty:q(4), price:6 }
+            : { name:"House red — carafe to share", qty:q(4), price:28 });
+
+          suggestList.innerHTML = "";
+          var total = 0;
+          items.forEach(function(it){
+            total += it.qty * it.price;
+            var li = document.createElement("li");
+            li.innerHTML = '<span class="qty">×' + it.qty + '</span><span class="s-name"></span><span class="s-dots"></span><span class="s-price">' + (it.qty * it.price) + '</span>';
+            li.querySelector(".s-name").textContent = it.name;
+            suggestList.appendChild(li);
+          });
+          suggestTotal.textContent = "$" + total;
+          suggestPer.textContent = "≈ $" + Math.round(total / n) + " per guest · illustrative prices";
+
+          var notes = [];
+          if(veg) notes.push("Vegetarian table: the ragù and chicken step aside for the tomato pasta and the cauliflower roast.");
+          if(gf) notes.push("Gluten-free: the shared bread is swapped for the gluten-free loaf, grilled the same way.");
+          if(nuts) notes.push("No nuts: the almond dessert is off the list, and the romesco becomes a nut-free herb sauce.");
+          if(noalc) notes.push("No alcohol: the carafe of house red becomes sparkling water with citrus and herbs.");
+          if(notes.length){
+            dietNote.hidden = false;
+            dietNote.textContent = notes.join(" ");
+          } else {
+            dietNote.hidden = true;
+            dietNote.textContent = "";
+          }
+        }
+
+        var fadeTimer = null;
+        function refresh(fade){
+          function apply(){ drawTable(); buildSuggestion(); stage.classList.remove("fading"); }
+          if(fade && !reduced){
+            stage.classList.add("fading");
+            clearTimeout(fadeTimer);
+            fadeTimer = setTimeout(apply, 260);
+          } else { apply(); }
+          partyNum.textContent = party;
+          partyWord.textContent = party === 1 ? "guest" : "guests";
+          minus.disabled = party <= 2;
+          plus.disabled = party >= 8;
+          resGuests.value = String(party);
+        }
+        minus.addEventListener("click", function(){ if(party > 2){ party--; refresh(true); } });
+        plus.addEventListener("click", function(){ if(party < 8){ party++; refresh(true); } });
+        document.querySelectorAll('input[name="occasion"]').forEach(function(r){
+          r.addEventListener("change", function(){ refresh(true); });
+        });
+        ["dietVeg","dietGf","dietNuts","dietAlc"].forEach(function(id){
+          document.getElementById(id).addEventListener("change", function(){ refresh(true); });
+        });
+        refresh(false);
+
+        /* ---------- demo reservation ---------- */
+        var form = document.getElementById("resForm");
+        var confirmBox = document.getElementById("resConfirm");
+        var confirmText = document.getElementById("confirmText");
+        form.addEventListener("submit", function(e){
+          e.preventDefault();
+          var name = document.getElementById("resName").value.trim();
+          var date = document.getElementById("resDate").value;
+          var time = document.getElementById("resTime").value;
+          var guests = document.getElementById("resGuests").value;
+          var notes = document.getElementById("resNotes").value.trim();
+          var when = "an evening soon";
+          if(date){
+            var d = new Date(date + "T12:00:00");
+            if(!isNaN(d)) when = d.toLocaleDateString("en-US", { weekday:"long", month:"long", day:"numeric" });
+          }
+          confirmText.textContent =
+            (name ? name + ", imagine" : "Imagine") + " it: a table for " + guests + " on " + when +
+            " at " + time + ", set the way you built it above." +
+            (notes ? " Your note — “" + notes + "” — would travel with the request." : "");
+          confirmBox.classList.add("show");
+          confirmBox.focus();
+        });
+      })();
+    </script>
+  </body>
+</html>

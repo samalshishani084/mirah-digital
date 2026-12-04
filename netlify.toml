@@ -2,3 +2,8 @@
   command = "node scripts/build-public.mjs"
   publish = "dist"
   functions = "netlify/functions"
+
+[[redirects]]
+  from = "/samples/technology/synapto/"
+  to = "/samples/technology/synapto-muse/"
+  status = 301

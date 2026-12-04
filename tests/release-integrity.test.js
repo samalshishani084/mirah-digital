@@ -11,23 +11,29 @@ function htmlFiles(directory) {
   return fs.readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
     if (entry.name === ".git" || entry.name === "node_modules" || entry.name === "qa-artifacts" || entry.name === "dist") return [];
     const full = path.join(directory, entry.name);
+    if (path.resolve(full) === path.join(root, "samples", "technology", "synapto")) return [];
     return entry.isDirectory() ? htmlFiles(full) : entry.name.endsWith(".html") ? [full] : [];
   });
 }
 
-function routeFor(file) {
-  const relative = path.relative(root, file).replaceAll(path.sep, "/");
+function routeFor(file, base = root) {
+  const relative = path.relative(base, file).replaceAll(path.sep, "/");
   return relative === "index.html" ? "/" : `/${relative.replace(/index\.html$/, "")}`;
 }
 
-test("sitemap routes exactly match all existing public HTML pages", () => {
-  const pages = htmlFiles(root).map(routeFor).sort();
+test("sitemap routes exactly match the 14 built public HTML pages", () => {
+  const publicRoot = path.join(root, "dist");
+  const pages = htmlFiles(publicRoot).map(file => routeFor(file, publicRoot)).sort();
   const sitemap = fs.readFileSync(path.join(root, "sitemap.xml"), "utf8");
   const listed = [...sitemap.matchAll(/<loc>https:\/\/mirahdigital\.com([^<]+)<\/loc>/g)]
     .map((match) => match[1])
     .sort();
 
+  assert.equal(pages.length, 14, "the public build must contain exactly 14 canonical HTML routes");
   assert.deepEqual(listed, pages, "sitemap.xml must not contain missing or omit existing HTML routes");
+  assert.equal(fs.existsSync(path.join(publicRoot, "samples", "technology", "synapto", "index.html")), false, "legacy Synapto must not be published as a duplicate route");
+  const config = fs.readFileSync(path.join(root, "netlify.toml"), "utf8");
+  assert.ok(config.includes('from = "/samples/technology/synapto/"') && config.includes('to = "/samples/technology/synapto-muse/"') && config.includes('status = 301'));
   for (const [, date] of sitemap.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)) {
     assert.match(date, /^\d{4}-\d{2}-\d{2}$/);
     assert.ok(!Number.isNaN(Date.parse(`${date}T00:00:00Z`)), `Invalid sitemap date: ${date}`);
@@ -68,19 +74,19 @@ test("every page has one matching canonical and Open Graph URL", () => {
 });
 
 test("service pages provide Twitter metadata that matches their Open Graph copy", () => {
-  for (const route of ["website-design", "website-improvement", "local-seo", "ai-workflow-automation"]) {
+  for (const route of ["website-design", "website-improvement", "local-seo", "ai-workflow-automation", "brand-digital-identity", "website-care-support", "printing-fabrication"]) {
     const file = path.join(root, "services", route, "index.html");
     const html = fs.readFileSync(file, "utf8");
     const ogTitle = html.match(/<meta\s+property="og:title"\s+content="([^"]+)"/i)?.[1];
     const ogDescription = html.match(/<meta\s+property="og:description"\s+content="([^"]+)"/i)?.[1];
-    assert.match(html, /<meta\s+name="twitter:card"\s+content="summary"/i, route);
+    assert.match(html, /<meta\s+name="twitter:card"\s+content="summary(_large_image)?"/i, route);
     assert.ok(ogTitle && html.includes(`<meta name="twitter:title" content="${ogTitle}">`), `${route} twitter title should match Open Graph`);
     assert.ok(ogDescription && html.includes(`<meta name="twitter:description" content="${ogDescription}">`), `${route} twitter description should match Open Graph`);
   }
 });
 
 test("service pages include a keyboard-accessible skip link and main landmark target", () => {
-  for (const route of ["website-design", "website-improvement", "local-seo", "ai-workflow-automation"]) {
+  for (const route of ["website-design", "website-improvement", "local-seo", "ai-workflow-automation", "brand-digital-identity", "website-care-support", "printing-fabrication"]) {
     const html = fs.readFileSync(path.join(root, "services", route, "index.html"), "utf8");
     assert.match(html, /<a class="mirah-skip" href="#main">Skip to main content<\/a>/, route);
     assert.match(html, /<main class="wrap" id="main" tabindex="-1">/, route);
@@ -101,10 +107,10 @@ test("all pages share mobile navigation targets and official MIRAH contact detai
     assert.match(html, /href="\/assets\/css\/navigation-accessibility\.css"/, `${relative} must load shared responsive affordances`);
     assert.match(html, /mailto:info@mirahdigital\.com/i, `${relative} must show the company email`);
     assert.match(html, /tel:\+19733704413/i, `${relative} must show the company phone`);
-    assert.match(html, /mailto:sam@mirahdigital\.com/i, `${relative} must show the General Manager direct email`);
-    assert.match(html, /tel:\+19733307727/i, `${relative} must show the General Manager direct phone`);
+    assert.match(html, /mailto:sam@mirahdigital\.com/i, `${relative} must show the direct email`);
+    assert.match(html, /tel:\+19733307727/i, `${relative} must show the direct phone`);
     assert.match(html, /Company/i, `${relative} must label Company contact`);
-    assert.match(html, /General Manager/i, `${relative} must label General Manager direct contact`);
+    assert.match(html, /Founder(?: &amp;| &| &#38;) Managing Director/i, `${relative} must label Founder & Managing Director direct contact`);
     assert.match(html, /class="mirah-footer-nav"[^>]*aria-label="Footer navigation"|aria-label="Footer navigation"[^>]*class="mirah-footer-nav"/i, `${relative} must have the common MIRAH footer navigation`);
   }
 });

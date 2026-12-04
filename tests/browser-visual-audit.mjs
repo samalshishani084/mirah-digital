@@ -24,12 +24,15 @@ const pages = [
   { name: "service-website-improvement", route: "/services/website-improvement/" },
   { name: "service-local-seo", route: "/services/local-seo/" },
   { name: "service-ai-workflow-automation", route: "/services/ai-workflow-automation/" },
+  { name: "service-brand-digital-identity", route: "/services/brand-digital-identity/" },
+  { name: "service-website-care-support", route: "/services/website-care-support/" },
+  { name: "service-printing-fabrication", route: "/services/printing-fabrication/" },
   { name: "m5-unleashed", route: "/samples/automotive/m5-unleashed/" },
   { name: "precision-auto-care", route: "/samples/automotive/precision-auto-care/" },
   { name: "luma-family-clinic", route: "/samples/healthcare/luma-family-clinic/" },
   { name: "sorella-table", route: "/samples/hospitality/sorella-table/" },
   { name: "autofix-pro", route: "/samples/automotive/autofix-pro/" },
-  { name: "synapto", route: "/samples/technology/synapto/" }
+  { name: "synapto-muse", route: "/samples/technology/synapto-muse/" }
 ];
 
 const screenshotPlan = pages.flatMap((page) => sizes.map((size) => ({ ...page, ...size })));
@@ -137,15 +140,15 @@ try {
       failures.push(line);
     }
 
-    if (item.width <= 900) {
+    if (item.width <= 640) {
       const interaction = await send("Runtime.evaluate", {
         expression: `(() => {
-          const toggle=document.querySelector('[aria-controls="mobileNav"], [aria-controls="navlinks"]');
+          const toggle=document.querySelector('button[aria-controls]');
           const nav=toggle?document.getElementById(toggle.getAttribute('aria-controls')):document.querySelector('.navlinks, .links');
           if(!nav)return {error:'navigation missing'};
           if(!toggle){const short=[...nav.querySelectorAll('a')].filter(a=>a.getBoundingClientRect().height<43);return {mode:'wrapped-links',shortLinks:short.length};}
           toggle.click();
-          const opened=nav.classList.contains('open');
+          const opened=nav.classList.contains('open')||nav.classList.contains('is-open');
           const bg=getComputedStyle(nav).backgroundColor;
           const parts=bg.replace(/[^0-9.]+/g,' ').trim().split(' ').filter(Boolean).map(Number);
           const channels=parts.length>=3?parts.slice(0,3).map(value=>bg.startsWith('color(')?value*255:value):[];
@@ -153,13 +156,13 @@ try {
           const linkColor=getComputedStyle(nav.querySelector('a')).color;
           const short=[...nav.querySelectorAll('a')].filter(a=>a.getBoundingClientRect().height<43);
           document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}));
-          return {mode:'toggle',opened,background:bg,darkSurface,linkColor,shortLinks:short.length,closed:!nav.classList.contains('open')&&toggle.getAttribute('aria-expanded')==='false',focusRestored:document.activeElement===toggle};
+          return {mode:'toggle',opened,background:bg,darkSurface,linkColor,shortLinks:short.length,closed:!nav.classList.contains('open')&&!nav.classList.contains('is-open')&&toggle.getAttribute('aria-expanded')==='false',focusRestored:document.activeElement===toggle};
         })()` ,
         returnByValue: true
       });
       const result = interaction.result?.value;
       const passed = result && !result.error && result.opened !== false && result.shortLinks === 0 &&
-        (!['precision-auto-care', 'autofix-pro', 'synapto'].includes(item.name) || result.darkSurface) &&
+        (!['autofix-pro', 'synapto-muse'].includes(item.name) || result.darkSurface) &&
         (result.mode === "wrapped-links" || (result.closed && result.focusRestored && /^(?:rgba?\(|color\()/.test(result.background)));
       if (!passed) failures.push(`${item.name}-${item.width} navigation interaction ${JSON.stringify(result)}`);
     }

@@ -33,7 +33,12 @@ for (const dir of PUBLIC_DIRS) {
   const src = path.join(root, dir);
   const dest = path.join(outDir, dir);
   if (!fs.existsSync(src)) throw new Error(`Missing required public directory: ${dir}`);
-  fs.cpSync(src, dest, { recursive: true });
+  const copyOptions = { recursive: true };
+  if (dir === "samples") {
+    const legacySynapto = path.join(root, "samples", "technology", "synapto");
+    copyOptions.filter = (source) => path.resolve(source) !== legacySynapto;
+  }
+  fs.cpSync(src, dest, copyOptions);
 }
 
 console.log(`Staged public site into ${outDir}`);

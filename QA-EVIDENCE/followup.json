@@ -1,0 +1,94 @@
+{
+  "homepage_mobile_innerwidth": {
+    "innerWidth": 441,
+    "clientWidth": 390,
+    "visualViewport": 390,
+    "scrollWidth": 441
+  },
+  "failed_requests_homepage": [
+    "https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap :: net::ERR_TUNNEL_CONNECTION_FAILED"
+  ],
+  "loom_tap_canvas": {
+    "before": "3d3177605212e1130814f2554e96f3ea",
+    "snap_300ms": "e5a6068e2eb0ae1214443329c19f3c9f",
+    "settled_2800ms": "bd584dbfb805ca164d3d5b26c526faaf",
+    "tap_changed_pixels": true,
+    "snap_released_by_2800ms": true
+  },
+  "loom_drag_canvas": {
+    "mid_drag": "971ba328a07a752060afc1dfa9320b0d",
+    "after_release": "5d00df198755b12797b9466776ba9cb6",
+    "drag_changed_pixels": true
+  },
+  "m5": {
+    "button_goto2": {
+      "before": {
+        "phase": "APPROACH",
+        "num": "01 / 04",
+        "speed": "118",
+        "gear": "4",
+        "g": "0.38"
+      },
+      "after": {
+        "phase": "EXIT",
+        "num": "03 / 04",
+        "speed": "167",
+        "gear": "5",
+        "g": "0.79",
+        "pressed": "true",
+        "live": "Phase: Exit"
+      }
+    },
+    "arrow_right_on_slider": {
+      "phase": "DETAIL",
+      "speed": "002",
+      "gear": "\u2014",
+      "valuenow": "3"
+    },
+    "figure_click_layer": {
+      "topElementAtFigure": "FIGURE.",
+      "figureHasOnclick": false
+    }
+  },
+  "precision_pins": {
+    "pin1_default": "PIN 01 \u00b7 ENGINE OIL \u2014 PASS \u00b7 Level correct, oil clean. Next change due at 89,000 mi.",
+    "pin3_after": "PIN 03 \u00b7 BATTERY \u2014 PASS \u00b7 Holds 12.6 V under load test. Terminals clean and tight.",
+    "pin5_after": "PIN 05 \u00b7 EXHAUST MOUNT \u2014 NEEDS ATTENTION \u00b7 Rear rubber mount split; exhaust is knocking against the heat shield. Small part, worth doing now."
+  },
+  "lazy_images_m5-unleashed-the-night-run": {
+    "broken_after_full_scroll": []
+  },
+  "lazy_images_luma-family-clinic-a-calmer-way-to-care": {
+    "broken_after_full_scroll": []
+  },
+  "lazy_images_sorella-table-the-shared-table": {
+    "broken_after_full_scroll": []
+  },
+  "lazy_images_precision-auto-care-the-transparent-bay": {
+    "broken_after_full_scroll": []
+  },
+  "lazy_images_autofix-pro-the-stage": {
+    "broken_after_full_scroll": []
+  },
+  "synapto_menu_container": {
+    "before": {
+      "toggle_aria": "false",
+      "controls": "sectionNav",
+      "nav_id": "sectionNav",
+      "nav_class": "",
+      "nav_visible": false
+    },
+    "after_open": {
+      "toggle_aria": "true",
+      "nav_visible": true,
+      "visible_header_links": [
+        "synapto",
+        "MANIFESTO",
+        "CAPABILITIES",
+        "SIGNAL ROUTER",
+        "IDENTITY",
+        "PRINT"
+      ]
+    }
+  }
+}

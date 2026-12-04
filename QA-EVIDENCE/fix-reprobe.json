@@ -1,0 +1,223 @@
+{
+  "source": "http://127.0.0.1:8133/mirah-digital-homepage-evolution/index.html",
+  "combinations": [
+    {
+      "viewport": 360,
+      "tab": 1,
+      "innerWidth": 360,
+      "clientWidth": 360,
+      "visualViewport": 360,
+      "docScrollWidth": 360,
+      "bodyScrollWidth": 360,
+      "ariaSelected": "true",
+      "clipped_text": [],
+      "panel_rect": {
+        "left": 24,
+        "right": 336,
+        "width": 312
+      },
+      "panel_scrollWidth": 310,
+      "panel_clientWidth": 310,
+      "pass": true
+    },
+    {
+      "viewport": 360,
+      "tab": 2,
+      "innerWidth": 360,
+      "clientWidth": 360,
+      "visualViewport": 360,
+      "docScrollWidth": 360,
+      "bodyScrollWidth": 360,
+      "ariaSelected": "true",
+      "clipped_text": [],
+      "panel_rect": {
+        "left": 24,
+        "right": 336,
+        "width": 312
+      },
+      "panel_scrollWidth": 310,
+      "panel_clientWidth": 310,
+      "pass": true
+    },
+    {
+      "viewport": 360,
+      "tab": 3,
+      "innerWidth": 360,
+      "clientWidth": 360,
+      "visualViewport": 360,
+      "docScrollWidth": 360,
+      "bodyScrollWidth": 360,
+      "ariaSelected": "true",
+      "clipped_text": [],
+      "panel_rect": {
+        "left": 24,
+        "right": 336,
+        "width": 312
+      },
+      "panel_scrollWidth": 310,
+      "panel_clientWidth": 310,
+      "pass": true
+    },
+    {
+      "viewport": 360,
+      "tab": 4,
+      "innerWidth": 360,
+      "clientWidth": 360,
+      "visualViewport": 360,
+      "docScrollWidth": 360,
+      "bodyScrollWidth": 360,
+      "ariaSelected": "true",
+      "clipped_text": [],
+      "panel_rect": {
+        "left": 24,
+        "right": 336,
+        "width": 312
+      },
+      "panel_scrollWidth": 310,
+      "panel_clientWidth": 310,
+      "pass": true
+    },
+    {
+      "viewport": 390,
+      "tab": 1,
+      "innerWidth": 390,
+      "clientWidth": 390,
+      "visualViewport": 390,
+      "docScrollWidth": 390,
+      "bodyScrollWidth": 390,
+      "ariaSelected": "true",
+      "clipped_text": [],
+      "panel_rect": {
+        "left": 24,
+        "right": 366,
+        "width": 342
+      },
+      "panel_scrollWidth": 340,
+      "panel_clientWidth": 340,
+      "pass": true
+    },
+    {
+      "viewport": 390,
+      "tab": 2,
+      "innerWidth": 390,
+      "clientWidth": 390,
+      "visualViewport": 390,
+      "docScrollWidth": 390,
+      "bodyScrollWidth": 390,
+      "ariaSelected": "true",
+      "clipped_text": [],
+      "panel_rect": {
+        "left": 24,
+        "right": 366,
+        "width": 342
+      },
+      "panel_scrollWidth": 340,
+      "panel_clientWidth": 340,
+      "pass": true
+    },
+    {
+      "viewport": 390,
+      "tab": 3,
+      "innerWidth": 390,
+      "clientWidth": 390,
+      "visualViewport": 390,
+      "docScrollWidth": 390,
+      "bodyScrollWidth": 390,
+      "ariaSelected": "true",
+      "clipped_text": [],
+      "panel_rect": {
+        "left": 24,
+        "right": 366,
+        "width": 342
+      },
+      "panel_scrollWidth": 340,
+      "panel_clientWidth": 340,
+      "pass": true
+    },
+    {
+      "viewport": 390,
+      "tab": 4,
+      "innerWidth": 390,
+      "clientWidth": 390,
+      "visualViewport": 390,
+      "docScrollWidth": 390,
+      "bodyScrollWidth": 390,
+      "ariaSelected": "true",
+      "clipped_text": [],
+      "panel_rect": {
+        "left": 24,
+        "right": 366,
+        "width": 342
+      },
+      "panel_scrollWidth": 340,
+      "panel_clientWidth": 340,
+      "pass": true
+    }
+  ],
+  "nav": {
+    "360": {
+      "burger_present": true,
+      "burger_aria": "false",
+      "menu_visible_before": false,
+      "burger_aria_after": "true",
+      "menu_visible": true,
+      "menu_rect": {
+        "right": 360
+      },
+      "visible_links": [
+        "Services",
+        "Work",
+        "Process",
+        "Contact",
+        "Start a project"
+      ]
+    },
+    "390": {
+      "burger_present": true,
+      "burger_aria": "false",
+      "menu_visible_before": false,
+      "burger_aria_after": "true",
+      "menu_visible": true,
+      "menu_rect": {
+        "right": 390
+      },
+      "visible_links": [
+        "Services",
+        "Work",
+        "Process",
+        "Contact",
+        "Start a project"
+      ]
+    }
+  },
+  "hero": {
+    "360": {
+      "canvas_present": true,
+      "canvas_visible": true,
+      "canvas_css_size": {
+        "w": 312,
+        "h": 320
+      },
+      "canvas_attr": {
+        "w": 624,
+        "h": 640
+      },
+      "m_present": true,
+      "m_visible": true
+    },
+    "390": {
+      "canvas_present": true,
+      "canvas_visible": true,
+      "canvas_css_size": {
+        "w": 342,
+        "h": 320
+      },
+      "canvas_attr": {
+        "w": 684,
+        "h": 640
+      },
+      "m_present": true,
+      "m_visible": true
+    }
+  }
+}

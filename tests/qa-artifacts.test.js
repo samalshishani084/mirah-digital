@@ -5,7 +5,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const test = require("node:test");
 
-test("responsive browser screenshots cover the homepage, four services, and six portfolio concepts", () => {
+test("responsive browser screenshots cover the homepage, seven services, and six portfolio concepts", () => {
   const artifacts = path.join(__dirname, "..", "qa-artifacts");
   const heights = { 360: 800, 390: 844, 768: 1024, 1024: 900, 1440: 1000, 1920: 1080 };
   const pageWidths = {
@@ -14,12 +14,15 @@ test("responsive browser screenshots cover the homepage, four services, and six 
     "service-website-improvement": Object.keys(heights),
     "service-local-seo": Object.keys(heights),
     "service-ai-workflow-automation": Object.keys(heights),
+    "service-brand-digital-identity": Object.keys(heights),
+    "service-website-care-support": Object.keys(heights),
+    "service-printing-fabrication": Object.keys(heights),
     "m5-unleashed": Object.keys(heights),
     "precision-auto-care": Object.keys(heights),
     "luma-family-clinic": Object.keys(heights),
     "sorella-table": Object.keys(heights),
     "autofix-pro": Object.keys(heights),
-    synapto: Object.keys(heights)
+    "synapto-muse": Object.keys(heights)
   };
 
   for (const [page, widths] of Object.entries(pageWidths)) {

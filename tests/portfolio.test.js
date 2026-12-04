@@ -12,7 +12,7 @@ const portfolio = [
   ["Luma Family Clinic", "samples/healthcare/luma-family-clinic/index.html", "/samples/healthcare/luma-family-clinic/"],
   ["Sorella Table", "samples/hospitality/sorella-table/index.html", "/samples/hospitality/sorella-table/"],
   ["AutoFix Pro", "samples/automotive/autofix-pro/index.html", "/samples/automotive/autofix-pro/"],
-  ["Synapto", "samples/technology/synapto/index.html", "/samples/technology/synapto/"]
+  ["Synapto", "samples/technology/synapto-muse/index.html", "/samples/technology/synapto-muse/"]
 ];
 
 test("all six portfolio concepts are linked, indexable, and clearly marked as concepts", () => {
@@ -85,7 +85,8 @@ test("all local navigation links resolve to a route and existing section", () =>
 });
 
 test("AutoFix Pro and Synapto include responsive, keyboard, and reduced-motion support", () => {
-  for (const [, relativeFile] of portfolio.slice(-2)) {
+  // AutoFix Pro and the preserved original Synapto share the corporate template.
+  for (const relativeFile of ["samples/automotive/autofix-pro/index.html", "samples/technology/synapto/index.html"]) {
     const html = fs.readFileSync(path.join(root, relativeFile), "utf8");
     assert.match(html, /@media\s*\(max-width:\s*640px\)/i);
     assert.match(html, /:focus-visible/);
@@ -95,6 +96,17 @@ test("AutoFix Pro and Synapto include responsive, keyboard, and reduced-motion s
     assert.match(html, /aria-label="Open navigation"/);
     assert.match(html, /aria-expanded="false"/);
   }
+
+  // The approved redesigned Synapto (Aperture Lattice) has its own responsive
+  // layout and navigation, so it is checked against its own affordances.
+  const synaptoMuse = fs.readFileSync(path.join(root, "samples/technology/synapto-muse/index.html"), "utf8");
+  assert.match(synaptoMuse, /@media\s*\(max-width:\s*\d+px\)/i);
+  assert.match(synaptoMuse, /:focus-visible/);
+  assert.match(synaptoMuse, /grid-template-columns:.*minmax\(0,/);
+  assert.match(synaptoMuse, /prefers-reduced-motion:\s*reduce/);
+  assert.match(synaptoMuse, /aria-label="Open menu"/);
+  assert.match(synaptoMuse, /aria-expanded="false"/);
+  assert.match(synaptoMuse, /Escape/);
 
   const autofix = fs.readFileSync(path.join(root, "samples/automotive/autofix-pro/index.html"), "utf8");
   assert.match(autofix, /id="formStatus" role="status" aria-live="polite"/);

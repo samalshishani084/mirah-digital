@@ -1,0 +1,178 @@
+{
+ "checks": {
+  "desktop_animate_early": {
+   "t0.5s": {
+    "sum": 683979,
+    "nz": 91,
+    "w": 513,
+    "h": 520,
+    "cssW": 513,
+    "cssH": 520
+   },
+   "t2s": {
+    "sum": 691630,
+    "nz": 85,
+    "w": 513,
+    "h": 520,
+    "cssW": 513,
+    "cssH": 520
+   },
+   "pass": true
+  },
+  "desktop_idle_sleep": {
+   "t6s": {
+    "sum": 770829,
+    "nz": 90,
+    "w": 513,
+    "h": 520,
+    "cssW": 513,
+    "cssH": 520
+   },
+   "t8s": {
+    "sum": 770829,
+    "nz": 90,
+    "w": 513,
+    "h": 520,
+    "cssW": 513,
+    "cssH": 520
+   },
+   "pass": true
+  },
+  "desktop_overflow": {
+   "measured": {
+    "innerWidth": 1440,
+    "scrollWidth": 1440
+   },
+   "pass": true
+  },
+  "wake_pointer": {
+   "after_move_0.6s": {
+    "sum": 615994,
+    "nz": 77,
+    "w": 513,
+    "h": 520,
+    "cssW": 513,
+    "cssH": 520
+   },
+   "after_move_1.5s": {
+    "sum": 668497,
+    "nz": 87,
+    "w": 513,
+    "h": 520,
+    "cssW": 513,
+    "cssH": 520
+   },
+   "pass": true,
+   "note": "pixels must change vs the slept frame, or keep changing while awake"
+  },
+  "braid_click": {
+   "pre_click": {
+    "sum": 668497,
+    "nz": 87,
+    "w": 513,
+    "h": 520,
+    "cssW": 513,
+    "cssH": 520
+   },
+   "plus0.7s": {
+    "sum": 800170,
+    "nz": 99,
+    "w": 513,
+    "h": 520,
+    "cssW": 513,
+    "cssH": 520
+   },
+   "plus1.5s": {
+    "sum": 793254,
+    "nz": 97,
+    "w": 513,
+    "h": 520,
+    "cssW": 513,
+    "cssH": 520
+   },
+   "pass": true
+  },
+  "offscreen_return": {
+   "sample_after_return": {
+    "sum": 796751,
+    "nz": 93,
+    "w": 513,
+    "h": 520,
+    "cssW": 513,
+    "cssH": 520
+   },
+   "pass": true,
+   "note": "canvas must render (non-blank) after returning to hero"
+  },
+  "brief_form_empty_blocked": {
+   "observed": {
+    "valid": false,
+    "active": "name",
+    "reviewVisible": true
+   },
+   "pass": true,
+   "note": "empty submit must be blocked by validation; nothing submitted"
+  },
+  "mobile_animate_early": {
+   "t0.5s": {
+    "sum": 509286,
+    "nz": 60,
+    "w": 513,
+    "h": 480,
+    "cssW": 342,
+    "cssH": 320
+   },
+   "t2s": {
+    "sum": 515268,
+    "nz": 58,
+    "w": 513,
+    "h": 480,
+    "cssW": 342,
+    "cssH": 320
+   },
+   "pass": true
+  },
+  "mobile_idle_sleep": {
+   "t6s": {
+    "sum": 427507,
+    "nz": 53,
+    "w": 513,
+    "h": 480,
+    "cssW": 342,
+    "cssH": 320
+   },
+   "t8s": {
+    "sum": 427507,
+    "nz": 53,
+    "w": 513,
+    "h": 480,
+    "cssW": 342,
+    "cssH": 320
+   },
+   "pass": true
+  },
+  "mobile_overflow": {
+   "measured": {
+    "innerWidth": 390,
+    "scrollWidth": 390
+   },
+   "pass": true
+  },
+  "mobile_nav": {
+   "observed": {
+    "expanded": "true"
+   },
+   "pass": true
+  }
+ },
+ "console_errors": [
+  "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+ ],
+ "notes": [],
+ "console_errors_all": [
+  "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+ ],
+ "mobile_console_errors": [
+  "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+ ]
+}

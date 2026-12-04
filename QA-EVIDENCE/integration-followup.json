@@ -1,0 +1,636 @@
+{
+  "m5_correct_controls": {
+    "mobile": {
+      "before": {
+        "phase": "APPROACH",
+        "num": "01 / 04",
+        "speed": "118",
+        "gear": "4",
+        "g": "0.38"
+      },
+      "after_phase_button_Exit": {
+        "phase": "EXIT",
+        "num": "03 / 04",
+        "speed": "176",
+        "gear": "5",
+        "g": "0.74",
+        "lineOut": "EXIT",
+        "pressed": "true"
+      },
+      "after_ArrowRight": {
+        "phase": "DETAIL",
+        "num": "04 / 04",
+        "speed": "000",
+        "gear": "\u2014",
+        "g": "0.00"
+      },
+      "after_ArrowLeft": {
+        "phase": "EXIT",
+        "speed": "176"
+      },
+      "page_errors": []
+    },
+    "desktop": {
+      "before": {
+        "phase": "APPROACH",
+        "num": "01 / 04",
+        "speed": "118",
+        "gear": "4",
+        "g": "0.38"
+      },
+      "after_phase_button_Exit": {
+        "phase": "EXIT",
+        "num": "03 / 04",
+        "speed": "176",
+        "gear": "5",
+        "g": "0.74",
+        "lineOut": "EXIT",
+        "pressed": "true"
+      },
+      "after_ArrowRight": {
+        "phase": "DETAIL",
+        "num": "04 / 04",
+        "speed": "000",
+        "gear": "\u2014",
+        "g": "0.00"
+      },
+      "after_ArrowLeft": {
+        "phase": "EXIT",
+        "speed": "176"
+      },
+      "page_errors": []
+    }
+  },
+  "images_after_scroll_and_bytes": {
+    "homepage": {
+      "mobile": {
+        "brokenImgsAfterScroll": [
+          "/assets/images/showcase-automotive.webp",
+          "/assets/images/showcase-technology.webp",
+          "/assets/images/showcase-hospitality.webp",
+          "/assets/images/showcase-healthcare.webp",
+          "/assets/images/showcase-fabrication.webp",
+          "/assets/images/autofix-coupe.webp"
+        ],
+        "totalTransferredKB": 302,
+        "requestCount": 8,
+        "largestAssetsKB": [
+          {
+            "name": "images/showcase-automotive.webp",
+            "kb": 119
+          },
+          {
+            "name": "images/m5-concept.webp",
+            "kb": 91
+          },
+          {
+            "name": "images/autofix-coupe-isolated.webp",
+            "kb": 52
+          }
+        ]
+      },
+      "desktop": {
+        "brokenImgsAfterScroll": [
+          "/assets/images/synapto-preview.webp",
+          "/assets/images/showcase-automotive.webp",
+          "/assets/images/showcase-technology.webp",
+          "/assets/images/showcase-hospitality.webp",
+          "/assets/images/showcase-healthcare.webp",
+          "/assets/images/showcase-fabrication.webp",
+          "/assets/images/autofix-coupe.webp"
+        ],
+        "totalTransferredKB": 275,
+        "requestCount": 7,
+        "largestAssetsKB": [
+          {
+            "name": "images/showcase-automotive.webp",
+            "kb": 119
+          },
+          {
+            "name": "images/m5-concept.webp",
+            "kb": 91
+          },
+          {
+            "name": "images/autofix-coupe-isolated.webp",
+            "kb": 52
+          }
+        ]
+      }
+    },
+    "svc-website-design": {
+      "mobile": {
+        "brokenImgsAfterScroll": [],
+        "totalTransferredKB": 3,
+        "requestCount": 2,
+        "largestAssetsKB": [
+          {
+            "name": "css/navigation-accessibility.css",
+            "kb": 3
+          },
+          {
+            "name": "fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap",
+            "kb": 0
+          }
+        ]
+      },
+      "desktop": {
+        "brokenImgsAfterScroll": [],
+        "totalTransferredKB": 3,
+        "requestCount": 2,
+        "largestAssetsKB": [
+          {
+            "name": "css/navigation-accessibility.css",
+            "kb": 3
+          },
+          {
+            "name": "fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap",
+            "kb": 0
+          }
+        ]
+      }
+    },
+    "svc-website-improvement": {
+      "mobile": {
+        "brokenImgsAfterScroll": [],
+        "totalTransferredKB": 3,
+        "requestCount": 2,
+        "largestAssetsKB": [
+          {
+            "name": "css/navigation-accessibility.css",
+            "kb": 3
+          },
+          {
+            "name": "fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap",
+            "kb": 0
+          }
+        ]
+      },
+      "desktop": {
+        "brokenImgsAfterScroll": [],
+        "totalTransferredKB": 3,
+        "requestCount": 2,
+        "largestAssetsKB": [
+          {
+            "name": "css/navigation-accessibility.css",
+            "kb": 3
+          },
+          {
+            "name": "fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap",
+            "kb": 0
+          }
+        ]
+      }
+    },
+    "svc-local-seo": {
+      "mobile": {
+        "brokenImgsAfterScroll": [],
+        "totalTransferredKB": 3,
+        "requestCount": 2,
+        "largestAssetsKB": [
+          {
+            "name": "css/navigation-accessibility.css",
+            "kb": 3
+          },
+          {
+            "name": "fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap",
+            "kb": 0
+          }
+        ]
+      },
+      "desktop": {
+        "brokenImgsAfterScroll": [],
+        "totalTransferredKB": 3,
+        "requestCount": 2,
+        "largestAssetsKB": [
+          {
+            "name": "css/navigation-accessibility.css",
+            "kb": 3
+          },
+          {
+            "name": "fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap",
+            "kb": 0
+          }
+        ]
+      }
+    },
+    "svc-ai-workflow": {
+      "mobile": {
+        "brokenImgsAfterScroll": [],
+        "totalTransferredKB": 3,
+        "requestCount": 2,
+        "largestAssetsKB": [
+          {
+            "name": "css/navigation-accessibility.css",
+            "kb": 3
+          },
+          {
+            "name": "fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap",
+            "kb": 0
+          }
+        ]
+      },
+      "desktop": {
+        "brokenImgsAfterScroll": [],
+        "totalTransferredKB": 3,
+        "requestCount": 2,
+        "largestAssetsKB": [
+          {
+            "name": "css/navigation-accessibility.css",
+            "kb": 3
+          },
+          {
+            "name": "fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap",
+            "kb": 0
+          }
+        ]
+      }
+    },
+    "svc-brand": {
+      "mobile": {
+        "brokenImgsAfterScroll": [],
+        "totalTransferredKB": 3,
+        "requestCount": 2,
+        "largestAssetsKB": [
+          {
+            "name": "css/navigation-accessibility.css",
+            "kb": 3
+          },
+          {
+            "name": "fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap",
+            "kb": 0
+          }
+        ]
+      },
+      "desktop": {
+        "brokenImgsAfterScroll": [],
+        "totalTransferredKB": 3,
+        "requestCount": 2,
+        "largestAssetsKB": [
+          {
+            "name": "css/navigation-accessibility.css",
+            "kb": 3
+          },
+          {
+            "name": "fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap",
+            "kb": 0
+          }
+        ]
+      }
+    },
+    "svc-care": {
+      "mobile": {
+        "brokenImgsAfterScroll": [],
+        "totalTransferredKB": 3,
+        "requestCount": 2,
+        "largestAssetsKB": [
+          {
+            "name": "css/navigation-accessibility.css",
+            "kb": 3
+          },
+          {
+            "name": "fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap",
+            "kb": 0
+          }
+        ]
+      },
+      "desktop": {
+        "brokenImgsAfterScroll": [],
+        "totalTransferredKB": 3,
+        "requestCount": 2,
+        "largestAssetsKB": [
+          {
+            "name": "css/navigation-accessibility.css",
+            "kb": 3
+          },
+          {
+            "name": "fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap",
+            "kb": 0
+          }
+        ]
+      }
+    },
+    "svc-printing": {
+      "mobile": {
+        "brokenImgsAfterScroll": [],
+        "totalTransferredKB": 3,
+        "requestCount": 2,
+        "largestAssetsKB": [
+          {
+            "name": "css/navigation-accessibility.css",
+            "kb": 3
+          },
+          {
+            "name": "fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap",
+            "kb": 0
+          }
+        ]
+      },
+      "desktop": {
+        "brokenImgsAfterScroll": [],
+        "totalTransferredKB": 3,
+        "requestCount": 2,
+        "largestAssetsKB": [
+          {
+            "name": "css/navigation-accessibility.css",
+            "kb": 3
+          },
+          {
+            "name": "fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap",
+            "kb": 0
+          }
+        ]
+      }
+    },
+    "m5": {
+      "mobile": {
+        "brokenImgsAfterScroll": [],
+        "totalTransferredKB": 2374,
+        "requestCount": 8,
+        "largestAssetsKB": [
+          {
+            "name": "assets/detail.webp",
+            "kb": 642
+          },
+          {
+            "name": "assets/apex.webp",
+            "kb": 487
+          },
+          {
+            "name": "assets/cockpit.webp",
+            "kb": 393
+          }
+        ]
+      },
+      "desktop": {
+        "brokenImgsAfterScroll": [],
+        "totalTransferredKB": 2374,
+        "requestCount": 8,
+        "largestAssetsKB": [
+          {
+            "name": "assets/detail.webp",
+            "kb": 642
+          },
+          {
+            "name": "assets/apex.webp",
+            "kb": 487
+          },
+          {
+            "name": "assets/cockpit.webp",
+            "kb": 393
+          }
+        ]
+      }
+    },
+    "precision": {
+      "mobile": {
+        "brokenImgsAfterScroll": [],
+        "totalTransferredKB": 769,
+        "requestCount": 4,
+        "largestAssetsKB": [
+          {
+            "name": "assets/technician-tablet.webp",
+            "kb": 397
+          },
+          {
+            "name": "assets/tidy-bay.webp",
+            "kb": 369
+          },
+          {
+            "name": "css/navigation-accessibility.css",
+            "kb": 3
+          }
+        ]
+      },
+      "desktop": {
+        "brokenImgsAfterScroll": [],
+        "totalTransferredKB": 769,
+        "requestCount": 4,
+        "largestAssetsKB": [
+          {
+            "name": "assets/technician-tablet.webp",
+            "kb": 397
+          },
+          {
+            "name": "assets/tidy-bay.webp",
+            "kb": 369
+          },
+          {
+            "name": "css/navigation-accessibility.css",
+            "kb": 3
+          }
+        ]
+      }
+    },
+    "autofix": {
+      "mobile": {
+        "brokenImgsAfterScroll": [],
+        "totalTransferredKB": 1329,
+        "requestCount": 9,
+        "largestAssetsKB": [
+          {
+            "name": "assets/workshop-night.webp",
+            "kb": 346
+          },
+          {
+            "name": "assets/coupe-rear.webp",
+            "kb": 243
+          },
+          {
+            "name": "assets/coupe-threequarter.webp",
+            "kb": 234
+          }
+        ]
+      },
+      "desktop": {
+        "brokenImgsAfterScroll": [],
+        "totalTransferredKB": 1329,
+        "requestCount": 9,
+        "largestAssetsKB": [
+          {
+            "name": "assets/workshop-night.webp",
+            "kb": 346
+          },
+          {
+            "name": "assets/coupe-rear.webp",
+            "kb": 243
+          },
+          {
+            "name": "assets/coupe-threequarter.webp",
+            "kb": 234
+          }
+        ]
+      }
+    },
+    "luma": {
+      "mobile": {
+        "brokenImgsAfterScroll": [],
+        "totalTransferredKB": 816,
+        "requestCount": 4,
+        "largestAssetsKB": [
+          {
+            "name": "assets/waiting-room.webp",
+            "kb": 580
+          },
+          {
+            "name": "assets/hands-card.webp",
+            "kb": 233
+          },
+          {
+            "name": "css/navigation-accessibility.css",
+            "kb": 3
+          }
+        ]
+      },
+      "desktop": {
+        "brokenImgsAfterScroll": [],
+        "totalTransferredKB": 816,
+        "requestCount": 4,
+        "largestAssetsKB": [
+          {
+            "name": "assets/waiting-room.webp",
+            "kb": 580
+          },
+          {
+            "name": "assets/hands-card.webp",
+            "kb": 233
+          },
+          {
+            "name": "css/navigation-accessibility.css",
+            "kb": 3
+          }
+        ]
+      }
+    },
+    "sorella": {
+      "mobile": {
+        "brokenImgsAfterScroll": [],
+        "totalTransferredKB": 2487,
+        "requestCount": 7,
+        "largestAssetsKB": [
+          {
+            "name": "assets/hero-tabletop.webp",
+            "kb": 749
+          },
+          {
+            "name": "assets/dish-secondi.webp",
+            "kb": 482
+          },
+          {
+            "name": "assets/story-market.webp",
+            "kb": 434
+          }
+        ]
+      },
+      "desktop": {
+        "brokenImgsAfterScroll": [],
+        "totalTransferredKB": 2487,
+        "requestCount": 7,
+        "largestAssetsKB": [
+          {
+            "name": "assets/hero-tabletop.webp",
+            "kb": 749
+          },
+          {
+            "name": "assets/dish-secondi.webp",
+            "kb": 482
+          },
+          {
+            "name": "assets/story-market.webp",
+            "kb": 434
+          }
+        ]
+      }
+    },
+    "synapto-muse": {
+      "mobile": {
+        "brokenImgsAfterScroll": [],
+        "totalTransferredKB": 3,
+        "requestCount": 2,
+        "largestAssetsKB": [
+          {
+            "name": "css/navigation-accessibility.css",
+            "kb": 3
+          },
+          {
+            "name": "fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap",
+            "kb": 0
+          }
+        ]
+      },
+      "desktop": {
+        "brokenImgsAfterScroll": [],
+        "totalTransferredKB": 3,
+        "requestCount": 2,
+        "largestAssetsKB": [
+          {
+            "name": "css/navigation-accessibility.css",
+            "kb": 3
+          },
+          {
+            "name": "fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap",
+            "kb": 0
+          }
+        ]
+      }
+    },
+    "synapto-orig": {
+      "mobile": {
+        "brokenImgsAfterScroll": [],
+        "totalTransferredKB": 88,
+        "requestCount": 4,
+        "largestAssetsKB": [
+          {
+            "name": "images/showcase-technology.webp",
+            "kb": 59
+          },
+          {
+            "name": "images/synapto-preview.webp",
+            "kb": 27
+          },
+          {
+            "name": "css/navigation-accessibility.css",
+            "kb": 3
+          }
+        ]
+      },
+      "desktop": {
+        "brokenImgsAfterScroll": [],
+        "totalTransferredKB": 88,
+        "requestCount": 4,
+        "largestAssetsKB": [
+          {
+            "name": "images/showcase-technology.webp",
+            "kb": 59
+          },
+          {
+            "name": "images/synapto-preview.webp",
+            "kb": 27
+          },
+          {
+            "name": "css/navigation-accessibility.css",
+            "kb": 3
+          }
+        ]
+      }
+    }
+  },
+  "reduced_motion_homepage_canvas": {
+    "canvas_identical_after_2_5s": true,
+    "ticker_animation": "none / running",
+    "matchMedia_reduced": true
+  },
+  "dialog_focus_keyboard": {
+    "dialog_open": true,
+    "tab_stops": [
+      "BODY#top inDialog=false",
+      "BUTTON# inDialog=true",
+      "BODY#top inDialog=false",
+      "BUTTON# inDialog=true",
+      "BODY#top inDialog=false",
+      "BUTTON# inDialog=true",
+      "BODY#top inDialog=false",
+      "BUTTON# inDialog=true"
+    ],
+    "focus_inside_dialog_throughout": false
+  }
+}

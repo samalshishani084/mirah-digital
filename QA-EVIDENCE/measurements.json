@@ -1,0 +1,620 @@
+{
+  "homepage": {
+    "url": "http://127.0.0.1:8131/mirah-digital-homepage-evolution/index.html",
+    "viewports": {
+      "mobile": {
+        "url": "http://127.0.0.1:8131/mirah-digital-homepage-evolution/index.html",
+        "title": "MIRAH Digital \u2014 We Transform Businesses for the Digital Age",
+        "innerWidth": 441,
+        "innerHeight": 955,
+        "devicePixelRatio": 2,
+        "scrollWidth": 441,
+        "scrollHeight": 16818,
+        "h1": "Make your next digital move count.",
+        "imgCount": 0,
+        "brokenImgs": [],
+        "wideElements": [
+          "DIV.ticker-track right=2943",
+          "SPAN. right=681",
+          "I. right=667",
+          "SPAN. right=932",
+          "I. right=918",
+          "SPAN. right=1174"
+        ],
+        "horizontalOverflow": false,
+        "console_messages": [
+          "console.error: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+        ]
+      },
+      "desktop": {
+        "url": "http://127.0.0.1:8131/mirah-digital-homepage-evolution/index.html",
+        "title": "MIRAH Digital \u2014 We Transform Businesses for the Digital Age",
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "devicePixelRatio": 1,
+        "scrollWidth": 1440,
+        "scrollHeight": 11029,
+        "h1": "Make your next digital move count.",
+        "imgCount": 0,
+        "brokenImgs": [],
+        "wideElements": [
+          "DIV.ticker-track right=2947",
+          "SPAN. right=1731",
+          "I. right=1717",
+          "SPAN. right=1962",
+          "I. right=1948",
+          "SPAN. right=2207"
+        ],
+        "horizontalOverflow": false,
+        "console_messages": [
+          "console.error: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+        ]
+      }
+    },
+    "interactions": {
+      "mobile": {
+        "nav_open": {
+          "menu_visible": true,
+          "aria_expanded": "true"
+        },
+        "tap_M": {
+          "before": {
+            "cls": "loom-stage",
+            "m": "loom-m"
+          },
+          "after_600ms": {
+            "cls": "loom-stage",
+            "m": "loom-m"
+          }
+        },
+        "drag_thread": {
+          "no_error": true,
+          "canvas_present": true
+        }
+      },
+      "desktop": {
+        "capability_tab_2": {
+          "before": {
+            "tab2_selected": "false",
+            "panel2_active": false
+          },
+          "after": {
+            "tab2_selected": "true",
+            "panel2_active": true,
+            "panel2_visible": true
+          }
+        },
+        "tap_M_desktop": {
+          "clicked_ok": true
+        }
+      }
+    }
+  },
+  "m5": {
+    "url": "http://127.0.0.1:8131/m5-unleashed-the-night-run/index.html",
+    "viewports": {
+      "mobile": {
+        "url": "http://127.0.0.1:8131/m5-unleashed-the-night-run/index.html",
+        "title": "M5 Unleashed \u2014 The Night Run",
+        "innerWidth": 390,
+        "innerHeight": 844,
+        "devicePixelRatio": 2,
+        "scrollWidth": 390,
+        "scrollHeight": 9534,
+        "h1": "MAKE YOUR NEXT MOVE.",
+        "imgCount": 5,
+        "brokenImgs": [
+          "assets/cockpit.webp"
+        ],
+        "wideElements": [],
+        "horizontalOverflow": false,
+        "console_messages": [
+          "console.error: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+        ]
+      },
+      "desktop": {
+        "url": "http://127.0.0.1:8131/m5-unleashed-the-night-run/index.html",
+        "title": "M5 Unleashed \u2014 The Night Run",
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "devicePixelRatio": 1,
+        "scrollWidth": 1440,
+        "scrollHeight": 7689,
+        "h1": "MAKE YOUR NEXT MOVE.",
+        "imgCount": 5,
+        "brokenImgs": [
+          "assets/cockpit.webp"
+        ],
+        "wideElements": [],
+        "horizontalOverflow": false,
+        "console_messages": [
+          "console.error: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+        ]
+      }
+    },
+    "interactions": {
+      "desktop": {
+        "DRIVER_ERROR": "Page.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"[data-phase=\\\"2\\\"]\")\n    - locator resolved to <figure data-phase=\"2\">\u2026</figure>\n  - attempting click action\n    2 \u00d7 waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <h1 id=\"driveHeadline\" class=\"drive-headline\">\u2026</h1> from <div class=\"drive-bottom\">\u2026</div> subtree intercepts pointer events\n    - retrying click action\n    - waiting 20ms\n    2 \u00d7 waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <h1 id=\"driveHeadline\" class=\"drive-headline\">\u2026</h1> from <div class=\"drive-bottom\">\u2026</div> subtree intercepts pointer events\n    - retrying click action\n      - waiting 100ms\n    58 \u00d7 waiting for element to be visible, enabled and stable\n       - element is visible, enabled and stable\n       - scrolling into view if needed\n       - done scrolling\n       - <h1 id=\"driveHeadline\" class=\"drive-headline\">\u2026</h1> from <div class=\"drive-bottom\">\u2026</div> subtree intercepts pointer events\n     - retrying click action\n       - waiting 500ms\n"
+      }
+    }
+  },
+  "precision": {
+    "url": "http://127.0.0.1:8131/precision-auto-care-the-transparent-bay/index.html",
+    "viewports": {
+      "mobile": {
+        "url": "http://127.0.0.1:8131/precision-auto-care-the-transparent-bay/index.html",
+        "title": "Precision Auto Care \u2014 The Transparent Bay",
+        "innerWidth": 390,
+        "innerHeight": 844,
+        "devicePixelRatio": 2,
+        "scrollWidth": 390,
+        "scrollHeight": 9055,
+        "h1": "Diagnosis you can read, before you pay for it.",
+        "imgCount": 2,
+        "brokenImgs": [],
+        "wideElements": [],
+        "horizontalOverflow": false,
+        "console_messages": [
+          "console.error: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+        ]
+      },
+      "desktop": {
+        "url": "http://127.0.0.1:8131/precision-auto-care-the-transparent-bay/index.html",
+        "title": "Precision Auto Care \u2014 The Transparent Bay",
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "devicePixelRatio": 1,
+        "scrollWidth": 1440,
+        "scrollHeight": 5618,
+        "h1": "Diagnosis you can read, before you pay for it.",
+        "imgCount": 2,
+        "brokenImgs": [],
+        "wideElements": [],
+        "horizontalOverflow": false,
+        "console_messages": [
+          "console.error: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+        ]
+      }
+    },
+    "interactions": {
+      "desktop": {
+        "symptom_noise": {
+          "before": {
+            "rows": 0,
+            "total": "$0.00",
+            "empty_visible": true
+          },
+          "after": {
+            "rows": 4,
+            "total": "$281.00",
+            "empty_visible": false,
+            "first_row": "INSP-ROAD\nRoad test & brake inspection\nWe drive it, brake it, and put it on the lift to find the noise before naming a part.\nRemove\t0.5 hr labour\t$45.00"
+          }
+        },
+        "pin_1": {
+          "readout_before": "PIN 01 \u00b7 ENGINE OIL \u2014 PASS \u00b7 Level correct, oil clean. Next change due at 89,000 mi.",
+          "readout_after": "PIN 01 \u00b7 ENGINE OIL \u2014 PASS \u00b7 Level correct, oil clean. Next change due at 89,000 mi."
+        }
+      }
+    }
+  },
+  "autofix": {
+    "url": "http://127.0.0.1:8131/autofix-pro-the-stage/index.html",
+    "viewports": {
+      "mobile": {
+        "url": "http://127.0.0.1:8131/autofix-pro-the-stage/index.html",
+        "title": "AutoFix Pro \u2014 The Stage",
+        "innerWidth": 390,
+        "innerHeight": 844,
+        "devicePixelRatio": 2,
+        "scrollWidth": 390,
+        "scrollHeight": 13241,
+        "h1": null,
+        "imgCount": 5,
+        "brokenImgs": [],
+        "wideElements": [],
+        "horizontalOverflow": false,
+        "console_messages": [
+          "console.error: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+        ]
+      },
+      "desktop": {
+        "url": "http://127.0.0.1:8131/autofix-pro-the-stage/index.html",
+        "title": "AutoFix Pro \u2014 The Stage",
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "devicePixelRatio": 1,
+        "scrollWidth": 1440,
+        "scrollHeight": 6823,
+        "h1": null,
+        "imgCount": 5,
+        "brokenImgs": [],
+        "wideElements": [],
+        "horizontalOverflow": false,
+        "console_messages": [
+          "console.error: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+        ]
+      }
+    },
+    "interactions": {
+      "mobile": {
+        "mobile_menu": {
+          "nav_visible": true,
+          "aria_expanded": "true"
+        }
+      },
+      "desktop": {
+        "rotate_next": {
+          "before": {
+            "angle": "VIEW 1 / 4 \u2014 FRONT"
+          },
+          "after": {
+            "angle": "VIEW 2 / 4 \u2014 THREE-QUARTER"
+          }
+        },
+        "bay_brakes": {
+          "before": {
+            "side": "01 \u2014 DIAGNOSTICS",
+            "spec": "DIAGNOSTICS",
+            "fBay": "diagnostics"
+          },
+          "after": {
+            "side": "02 \u2014 BRAKES",
+            "spec": "BRAKES",
+            "fBay": "brakes",
+            "spec_price": "FROM $149",
+            "spec_time": "\u2248 3 hrs"
+          }
+        }
+      }
+    }
+  },
+  "luma": {
+    "url": "http://127.0.0.1:8131/luma-family-clinic-a-calmer-way-to-care/index.html",
+    "viewports": {
+      "mobile": {
+        "url": "http://127.0.0.1:8131/luma-family-clinic-a-calmer-way-to-care/index.html",
+        "title": "Luma Family Clinic \u2014 A Calmer Way to Care",
+        "innerWidth": 390,
+        "innerHeight": 844,
+        "devicePixelRatio": 2,
+        "scrollWidth": 390,
+        "scrollHeight": 11824,
+        "h1": "Good care starts with being heard.",
+        "imgCount": 2,
+        "brokenImgs": [
+          "assets/hands-card.webp"
+        ],
+        "wideElements": [],
+        "horizontalOverflow": false,
+        "console_messages": [
+          "console.error: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+        ]
+      },
+      "desktop": {
+        "url": "http://127.0.0.1:8131/luma-family-clinic-a-calmer-way-to-care/index.html",
+        "title": "Luma Family Clinic \u2014 A Calmer Way to Care",
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "devicePixelRatio": 1,
+        "scrollWidth": 1440,
+        "scrollHeight": 8291,
+        "h1": "Good care starts with being heard.",
+        "imgCount": 2,
+        "brokenImgs": [
+          "assets/hands-card.webp"
+        ],
+        "wideElements": [],
+        "horizontalOverflow": false,
+        "console_messages": [
+          "console.error: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+        ]
+      }
+    },
+    "interactions": {
+      "desktop": {
+        "q3_options": [
+          "thisweek",
+          "nextweek",
+          "flexible"
+        ],
+        "navigator_answers": {
+          "when_chosen": "thisweek",
+          "progress": "3 OF 3 ANSWERED",
+          "plan_title": "Your visit plan for your child",
+          "plan_sub": "You chose: this week. In this concept, the clinic would look for the earliest quiet slot this week.",
+          "plan_service": "A routine check-up visit.",
+          "plan_visible": true
+        }
+      }
+    }
+  },
+  "sorella": {
+    "url": "http://127.0.0.1:8131/sorella-table-the-shared-table/index.html",
+    "viewports": {
+      "mobile": {
+        "url": "http://127.0.0.1:8131/sorella-table-the-shared-table/index.html",
+        "title": "Sorella Table \u2014 The Shared Table",
+        "innerWidth": 390,
+        "innerHeight": 844,
+        "devicePixelRatio": 2,
+        "scrollWidth": 390,
+        "scrollHeight": 14853,
+        "h1": "One table.\nEvery course, shared.",
+        "imgCount": 5,
+        "brokenImgs": [
+          "assets/dish-primi.webp",
+          "assets/dish-secondi.webp",
+          "assets/story-market.webp"
+        ],
+        "wideElements": [
+          "IMG. right=1969"
+        ],
+        "horizontalOverflow": false,
+        "console_messages": [
+          "console.error: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+        ]
+      },
+      "desktop": {
+        "url": "http://127.0.0.1:8131/sorella-table-the-shared-table/index.html",
+        "title": "Sorella Table \u2014 The Shared Table",
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "devicePixelRatio": 1,
+        "scrollWidth": 1440,
+        "scrollHeight": 10674,
+        "h1": "One table.\nEvery course, shared.",
+        "imgCount": 5,
+        "brokenImgs": [
+          "assets/dish-secondi.webp",
+          "assets/story-market.webp"
+        ],
+        "wideElements": [
+          "IMG. right=2448"
+        ],
+        "horizontalOverflow": false,
+        "console_messages": [
+          "console.error: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+        ]
+      }
+    },
+    "interactions": {
+      "desktop": {
+        "party_stepper_4_to_6": {
+          "before": {
+            "party": "4",
+            "per": "\u2248 $51 per guest \u00b7 illustrative prices"
+          },
+          "after": {
+            "party": "6",
+            "per": "\u2248 $47 per guest \u00b7 illustrative prices"
+          }
+        },
+        "hero_pan_midscroll": {
+          "transform": "matrix(1, 0, 0, 1, -1008, 0)",
+          "rect": {
+            "x": -1008,
+            "width": 1440
+          },
+          "progress": ""
+        }
+      }
+    }
+  },
+  "brand": {
+    "url": "http://127.0.0.1:8132/services/brand-digital-identity/index.html",
+    "viewports": {
+      "mobile": {
+        "url": "http://127.0.0.1:8132/services/brand-digital-identity/index.html",
+        "title": "Brand & Digital Identity for Small Businesses | MIRAH Digital",
+        "innerWidth": 390,
+        "innerHeight": 844,
+        "devicePixelRatio": 2,
+        "scrollWidth": 390,
+        "scrollHeight": 4812,
+        "h1": "One identity, everywhere.",
+        "imgCount": 0,
+        "brokenImgs": [],
+        "wideElements": [],
+        "horizontalOverflow": false,
+        "console_messages": [
+          "console.error: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+        ]
+      },
+      "desktop": {
+        "url": "http://127.0.0.1:8132/services/brand-digital-identity/index.html",
+        "title": "Brand & Digital Identity for Small Businesses | MIRAH Digital",
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "devicePixelRatio": 1,
+        "scrollWidth": 1440,
+        "scrollHeight": 2777,
+        "h1": "One identity, everywhere.",
+        "imgCount": 0,
+        "brokenImgs": [],
+        "wideElements": [],
+        "horizontalOverflow": false,
+        "console_messages": [
+          "console.error: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+        ]
+      }
+    },
+    "interactions": {
+      "desktop": {
+        "lockup_explorer": {
+          "lockup_name": "Alshishani Bakery"
+        },
+        "accent_swatch_magenta": {
+          "lockup_color_before": "rgb(16, 22, 45)",
+          "after": {
+            "lockup_color": "rgb(223, 57, 167)",
+            "root_accent": ""
+          }
+        }
+      }
+    }
+  },
+  "care": {
+    "url": "http://127.0.0.1:8132/services/website-care-support/index.html",
+    "viewports": {
+      "mobile": {
+        "url": "http://127.0.0.1:8132/services/website-care-support/index.html",
+        "title": "Website Care & Support for Small Businesses | MIRAH Digital",
+        "innerWidth": 390,
+        "innerHeight": 844,
+        "devicePixelRatio": 2,
+        "scrollWidth": 390,
+        "scrollHeight": 5039,
+        "h1": "It stays good.",
+        "imgCount": 0,
+        "brokenImgs": [],
+        "wideElements": [],
+        "horizontalOverflow": false,
+        "console_messages": [
+          "console.error: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+        ]
+      },
+      "desktop": {
+        "url": "http://127.0.0.1:8132/services/website-care-support/index.html",
+        "title": "Website Care & Support for Small Businesses | MIRAH Digital",
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "devicePixelRatio": 1,
+        "scrollWidth": 1440,
+        "scrollHeight": 3043,
+        "h1": "It stays good.",
+        "imgCount": 0,
+        "brokenImgs": [],
+        "wideElements": [],
+        "horizontalOverflow": false,
+        "console_messages": [
+          "console.error: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+        ]
+      }
+    },
+    "interactions": {
+      "desktop": {
+        "plan_tab_standard": {
+          "panel_before": "Essential \u2014 keep it running.",
+          "panel_after": "Standard \u2014 keep it current.",
+          "aria_pressed": "true",
+          "items": 4
+        }
+      }
+    }
+  },
+  "printing": {
+    "url": "http://127.0.0.1:8132/services/printing-fabrication/index.html",
+    "viewports": {
+      "mobile": {
+        "url": "http://127.0.0.1:8132/services/printing-fabrication/index.html",
+        "title": "Printing & Fabrication for Small Businesses | MIRAH Digital",
+        "innerWidth": 390,
+        "innerHeight": 844,
+        "devicePixelRatio": 2,
+        "scrollWidth": 390,
+        "scrollHeight": 4225,
+        "h1": "From screen to physical.",
+        "imgCount": 0,
+        "brokenImgs": [],
+        "wideElements": [],
+        "horizontalOverflow": false,
+        "console_messages": [
+          "console.error: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+        ]
+      },
+      "desktop": {
+        "url": "http://127.0.0.1:8132/services/printing-fabrication/index.html",
+        "title": "Printing & Fabrication for Small Businesses | MIRAH Digital",
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "devicePixelRatio": 1,
+        "scrollWidth": 1440,
+        "scrollHeight": 2692,
+        "h1": "From screen to physical.",
+        "imgCount": 0,
+        "brokenImgs": [],
+        "wideElements": [],
+        "horizontalOverflow": false,
+        "console_messages": [
+          "console.error: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+        ]
+      }
+    },
+    "interactions": {
+      "desktop": {
+        "material_tab_vinyl": {
+          "before": {
+            "title": "Explore the materials.",
+            "detail": "Business cards. The piece someone keeps. Thick stock, a single clear mark, and contact details that are easy to find \u2014 designed from your brand system, not from a template."
+          },
+          "after": {
+            "title": "Explore the materials.",
+            "detail": "Vinyl & signage. Window vinyl, wall graphics, and signs that read clearly from the street \u2014 bold marks, honest hours, nothing cluttered."
+          },
+          "stage_text": "OPEN \u00b7 9\u20136\nWindow vinyl \u00b7 bold at a distance"
+        }
+      }
+    }
+  },
+  "synapto": {
+    "url": "http://127.0.0.1:8132/samples/technology/synapto-muse/index.html",
+    "viewports": {
+      "mobile": {
+        "url": "http://127.0.0.1:8132/samples/technology/synapto-muse/index.html",
+        "title": "Synapto \u2014 The Aperture Lattice \u00b7 A MIRAH Digital concept",
+        "innerWidth": 390,
+        "innerHeight": 844,
+        "devicePixelRatio": 2,
+        "scrollWidth": 390,
+        "scrollHeight": 12168,
+        "h1": "Intelligence,\nfocused.",
+        "imgCount": 0,
+        "brokenImgs": [],
+        "wideElements": [],
+        "horizontalOverflow": false,
+        "console_messages": [
+          "console.error: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+        ]
+      },
+      "desktop": {
+        "url": "http://127.0.0.1:8132/samples/technology/synapto-muse/index.html",
+        "title": "Synapto \u2014 The Aperture Lattice \u00b7 A MIRAH Digital concept",
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "devicePixelRatio": 1,
+        "scrollWidth": 1440,
+        "scrollHeight": 9271,
+        "h1": "Intelligence,\nfocused.",
+        "imgCount": 0,
+        "brokenImgs": [],
+        "wideElements": [],
+        "horizontalOverflow": false,
+        "console_messages": [
+          "console.error: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+        ]
+      }
+    },
+    "interactions": {
+      "mobile": {
+        "mobile_nav_toggle": {
+          "aria_expanded": "true",
+          "visible_links": [
+            "MANIFESTO",
+            "CAPABILITIES",
+            "SIGNAL ROUTER",
+            "IDENTITY",
+            "PRINT"
+          ],
+          "menu_visible": false
+        },
+        "mobile_nav_escape": {
+          "aria_expanded_after_esc": "false"
+        }
+      },
+      "desktop": {
+        "router_present": true
+      }
+    }
+  }
+}

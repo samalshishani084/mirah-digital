@@ -83,7 +83,7 @@
       status.textContent="Thank you — your project brief has been sent to MIRAH Digital. We'll review it and reply to your email.";
       form.reset();updateService();showQuestions();progress.style.width="50%";step.textContent="STEP 1 OF 2";
     }catch(error){
-      status.classList.add("error");status.textContent=(error&&error.message)||"We couldn't send your brief. Please try again, or email info@mirahdigital.com or sam@mirahdigital.com.";
+      status.classList.add("error");status.textContent="We couldn't send your brief. Please try again, or email info@mirahdigital.com or sam@mirahdigital.com.";
     }finally{submit.disabled=false;submit.removeAttribute("aria-busy");submit.innerHTML=buttonLabel;}
   });
 })();
