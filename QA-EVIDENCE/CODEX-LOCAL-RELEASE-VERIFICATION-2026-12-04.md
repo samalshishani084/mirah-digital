@@ -36,6 +36,7 @@ Date: 2026-12-04 (UTC)
 - Protected Netlify deploy: `https://6b125cf6acf909ca8dd1aa83--mirah-digital.netlify.app/`.
 - Deploy ID: `6b125cf6acf909ca8dd1aa83` (ready, deploy-preview context; 59 public files and two functions).
 - The deploy is on the existing `mirah-digital` Netlify project. Its non-production SSO protection remained enabled during verification.
+- The same deployment is now served by the stable Netlify site URL `https://mirah-digital.netlify.app/` (HTTP 200, `Server: Netlify`). Netlify still reports `deploy-preview` context and no Git commit reference for this upload.
 - Public build inspection found 14 canonical routes, no duplicate Synapto page, no external Unsplash references, and no internal Markdown/PDF documentation or QA evidence. Internal QA artifacts remain in the repository only.
 
 ## Lighthouse 13.7.0 — local candidate
@@ -53,6 +54,8 @@ The final M5 Lighthouse checks report no accessibility findings. The local Light
 
 ## Remaining issues and rollback
 
+- The custom production URL `https://mirahdigital.com/` still returns the earlier Vercel site (HTTP 200, `Server: Vercel`, old homepage title, and external Unsplash references). Its Synapto redesigned URL is not present on that host.
+- Read-only DNS results show apex A records `64.29.17.1` and `216.198.79.1`, `www` CNAME `21c52ace10425a82.vercel-dns-017.com`, and Porkbun authoritative nameservers. DNS has not been cut over to Netlify; no DNS records were modified.
 - The live assistant currently uses its disclosed non-AI guidance fallback because the NVIDIA model is unavailable; this fallback answered the verification question.
 - Lighthouse scores above are from the local candidate build. A browser-side hosted Lighthouse run was not recorded.
-- Production has not yet been changed. Current production deploy `6b11fd58c4afb05accd1ad8d` remains available for rollback. In Netlify, open the existing `mirah-digital` project’s Deploys, select that deploy, then publish/restore it if rollback is needed.
+- Prior Netlify production deploy `6b11fd58c4afb05accd1ad8d` remains available for rollback. To restore that Netlify version, open the existing `mirah-digital` project’s Deploys, select that deploy, and republish it. This does not change DNS.
