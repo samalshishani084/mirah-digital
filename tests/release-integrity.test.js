@@ -178,7 +178,22 @@ test("Netlify build stages only public assets into dist", () => {
   assert.match(config, /command\s*=\s*"node scripts\/build-public\.mjs"/);
   assert.match(config, /publish\s*=\s*"dist"/);
   const script = fs.readFileSync(path.join(root, "scripts/build-public.mjs"), "utf8");
-  for (const dir of ["api", "docs", "tests", "qa-artifacts"]) {
-    assert.doesNotMatch(script, new RegExp(`["']${dir}["']`), `build-public.mjs must not copy ${dir}`);
+  for (const dir of ["api", "tests"]) {
+    assert.doesNotMatch(script, new RegExp(`PUBLIC_DIRS[\\s\\S]*?["']${dir}["']`), `build-public.mjs must not copy ${dir}`);
   }
+  const stagedFiles = [];
+  const collect = (directory) => {
+    for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
+      const full = path.join(directory, entry.name);
+      if (entry.isDirectory()) collect(full);
+      else stagedFiles.push(path.relative(path.join(root, "dist"), full).replaceAll(path.sep, "/"));
+    }
+  };
+  collect(path.join(root, "dist"));
+  const leaked = stagedFiles.filter((file) =>
+    /(^|\/)(docs?|qa(?:-evidence|-artifacts)?|evidence|reports)(\/|$)/i.test(file) || /\.(md|pdf)$/i.test(file)
+  );
+  assert.deepEqual(leaked, [], "dist must exclude nested documentation and QA evidence");
+  assert.ok(stagedFiles.includes("samples/technology/synapto-muse/index.html"), "the redesigned Synapto page must be published at its canonical route");
+  assert.ok(!stagedFiles.includes("samples/technology/synapto/index.html"), "the duplicate Synapto route must be excluded from the build");
 });

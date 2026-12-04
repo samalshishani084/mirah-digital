@@ -18,6 +18,16 @@ const PUBLIC_DIRS = [
   "services"
 ];
 
+const INTERNAL_DIRS = new Set(["docs", "qa", "qa-evidence", "qa-artifacts", "evidence", "reports"]);
+
+function isPublicSource(source) {
+  const relative = path.relative(root, path.resolve(source));
+  const segments = relative.split(path.sep).map((segment) => segment.toLowerCase());
+  if (segments.some((segment) => INTERNAL_DIRS.has(segment))) return false;
+  const extension = path.extname(source).toLowerCase();
+  return extension !== ".md" && extension !== ".pdf";
+}
+
 fs.rmSync(outDir, { recursive: true, force: true });
 fs.mkdirSync(outDir, { recursive: true });
 
@@ -33,11 +43,16 @@ for (const dir of PUBLIC_DIRS) {
   const src = path.join(root, dir);
   const dest = path.join(outDir, dir);
   if (!fs.existsSync(src)) throw new Error(`Missing required public directory: ${dir}`);
-  const copyOptions = { recursive: true };
-  if (dir === "samples") {
-    const legacySynapto = path.join(root, "samples", "technology", "synapto");
-    copyOptions.filter = (source) => path.resolve(source) !== legacySynapto;
-  }
+  const legacySynapto = path.join(root, "samples", "technology", "synapto");
+  const copyOptions = {
+    recursive: true,
+    filter: (source) => {
+      if (!isPublicSource(source)) return false;
+      if (dir !== "samples") return true;
+      const absolute = path.resolve(source);
+      return absolute !== legacySynapto && !absolute.startsWith(`${legacySynapto}${path.sep}`);
+    }
+  };
   fs.cpSync(src, dest, copyOptions);
 }
 

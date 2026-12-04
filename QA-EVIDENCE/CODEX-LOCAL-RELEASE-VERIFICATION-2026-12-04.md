@@ -22,26 +22,37 @@ Date: 2026-12-04 (UTC)
 ## Browser and accessibility checks
 
 - Edge responsive audit: 14 routes × six viewport widths (360, 390, 768, 1024, 1440, 1920 px), 84 screenshots; no horizontal overflow or viewport mismatch.
-- Mobile navigation opened and closed with Escape at phone widths; homepage assistant opened, closed with Escape, and restored focus.
-- Chrome route pass: 14 route titles loaded, no document-width overflow, and 0 console errors. No completed image load reported a broken image; static local-reference scan found no missing local image assets.
-- Automated accessibility checks in the regression suite passed. Shared favicon, skip links, landmarks, touch targets, navigation names, and sample-page SVG labels were checked.
+- Hosted Chrome route pass: all 14 canonical URLs loaded at 1680 px and 390 px; no horizontal overflow, no completed broken image loads, and no browser console errors or warnings. The hosted homepage’s three portfolio cards loaded local images at 1000 px natural width.
+- The corrected M5 hero image and supporting assets loaded. Its phase selector updated the heading, telemetry, and phase state.
+- The mobile navigation opened, followed its Services link, and closed. The hosted homepage and all seven service pages share the same MIRAH SVG mark, 83 × 61 px rendered size, Manrope wordmark, and DM Sans descriptor.
+- `/samples/technology/synapto/` returned to the canonical `/samples/technology/synapto-muse/` route; the page title and canonical link match the redesigned Synapto page.
+- Both official contact channels and “Founder & Managing Director” appear in the hosted contact section and footer.
+- The two-step hosted contact form reached its success state using clearly marked internal test data. The email arrived at `info@mirahdigital.com`; the received `Reply-To` was `qa@example.com`. Received headers reported SPF, DKIM, and DMARC pass. This live delivery check is separate from mocked provider regression tests.
+- MIRAH Assistant answered a public-services question. The live UI identified its mode as “Basic guidance · not AI”; the configured NVIDIA model was unavailable, and the disclosed fallback responded successfully.
+- Automated accessibility checks in the 35-test regression suite passed. Shared favicon, skip links, landmarks, touch targets, navigation names, and sample-page SVG labels were checked.
+
+## Hosted preview
+
+- Protected Netlify deploy: `https://6b125cf6acf909ca8dd1aa83--mirah-digital.netlify.app/`.
+- Deploy ID: `6b125cf6acf909ca8dd1aa83` (ready, deploy-preview context; 59 public files and two functions).
+- The deploy is on the existing `mirah-digital` Netlify project. Its non-production SSO protection remained enabled during verification.
+- Public build inspection found 14 canonical routes, no duplicate Synapto page, no external Unsplash references, and no internal Markdown/PDF documentation or QA evidence. Internal QA artifacts remain in the repository only.
 
 ## Lighthouse 13.7.0 — local candidate
 
-These reports were run against the isolated local build at `http://127.0.0.1:8788/`, not a hosted deploy.
+These reports were run against the isolated local build at `http://127.0.0.1:8788/`, not a hosted deploy. Latest mobile reports are `home-mobile-final-2026-12-04.json` and `service-website-design-mobile-final-2026-12-04.json`.
 
-| Page / device | Performance | Accessibility | Best practices | SEO | LCP | CLS |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Homepage / mobile | 88 | 100 | 100 | 100 | 1.3 s | 0 |
-| Homepage / desktop | 100 | 100 | 100 | 100 | 0.4 s | 0.01 |
-| M5 / mobile | 99 | 100 | 100 | 100 | 1.6 s | 0.004 |
-| M5 / desktop | 100 | 100 | 100 | 100 | 0.5 s | 0.005 |
+| Page / device | Performance | Accessibility | Best practices | SEO | LCP | CLS | TBT |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Homepage / mobile | 96 | 100 | 96 | 100 | 1.6 s | 0 | 190 ms |
+| Website Design / mobile | 95 | 100 | 96 | 100 | 1.4 s | 0 | 0 ms |
+| M5 / mobile | 99 | 100 | 100 | 100 | 1.6 s | 0.004 | — |
+| M5 / desktop | 100 | 100 | 100 | 100 | 0.5 s | 0.005 | — |
 
-The M5 Lighthouse checks initially found two accessibility issues. The M5 action buttons now use dark text on the existing orange, the blue section labels have sufficient contrast, and the brand link uses its visible text as its accessible name. Final M5 Lighthouse runs report no accessibility findings.
+The final M5 Lighthouse checks report no accessibility findings. The local Lighthouse runner could not reach Google Fonts due to its network restriction, and the CLI returned a nonzero cleanup status after Windows denied termination/removal of its temporary Chrome process; the generated JSON reports contain the scores above. The hosted route pass itself reported no console errors or warnings.
 
-## Hosted checks still pending
+## Remaining issues and rollback
 
-- The existing Netlify preview inspected during this work was not this candidate: its `/samples/technology/synapto-muse/` path redirected to the legacy `/samples/technology/synapto/` page and it still displayed “General Manager”. It was excluded from candidate approval.
-- The candidate’s protected Netlify preview, live hosted browser checks, live contact email delivery/Reply-To, and live assistant behavior have not yet been verified in this report.
-- Contact endpoint tests use mocked provider responses; they do not demonstrate actual email delivery.
-- Production has not been changed. The existing production deploy remains available for rollback: `6b11fd58c4afb05accd1ad8d`.
+- The live assistant currently uses its disclosed non-AI guidance fallback because the NVIDIA model is unavailable; this fallback answered the verification question.
+- Lighthouse scores above are from the local candidate build. A browser-side hosted Lighthouse run was not recorded.
+- Production has not yet been changed. Current production deploy `6b11fd58c4afb05accd1ad8d` remains available for rollback. In Netlify, open the existing `mirah-digital` project’s Deploys, select that deploy, then publish/restore it if rollback is needed.

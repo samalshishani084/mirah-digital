@@ -19,6 +19,17 @@ test("all six portfolio concepts are linked, indexable, and clearly marked as co
   const home = fs.readFileSync(path.join(root, "index.html"), "utf8");
   const sitemap = fs.readFileSync(path.join(root, "sitemap.xml"), "utf8");
 
+  const localHomepageAssets = [
+    "/assets/images/showcase-automotive.webp",
+    "/assets/images/showcase-healthcare.webp",
+    "/assets/images/showcase-hospitality.webp"
+  ];
+  assert.doesNotMatch(home, /images\.unsplash\.com/i, "homepage portfolio visuals must not depend on remote Unsplash images");
+  for (const asset of localHomepageAssets) {
+    assert.ok(home.includes(`src=\"${asset}\"`), `homepage must use ${asset}`);
+    assert.ok(fs.existsSync(path.join(root, asset.slice(1))), `homepage asset ${asset} must exist locally`);
+  }
+
   for (const [name, relativeFile, url] of portfolio) {
     assert.ok(home.includes(`href="${url}"`), `${name} is missing from the homepage portfolio`);
     assert.ok(sitemap.includes(`<loc>https://mirahdigital.com${url}</loc>`), `${name} is missing from sitemap.xml`);
